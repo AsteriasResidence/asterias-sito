@@ -1,2 +1,3 @@
+# Anteprima: il sito non va indicizzato finché non è online sul dominio definitivo
 User-agent: *
 Disallow: /

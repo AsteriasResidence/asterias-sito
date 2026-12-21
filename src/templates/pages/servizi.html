@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=680, pb=80) %}
+<h1 class="display rise" id="titolo">Piscina e servizi dell’<em>Asterias Residence</em></h1>
+{% endcall %}
+
+<section class="section" aria-label="I servizi">
+  <div class="wrap split">
+    <div class="stack gap-l reveal" style="flex:1.3 1 480px">
+      <p class="lead">Il Mar Tirreno a pochi metri e, all’Asterias Residence, una piscina circondata da lettini e ombrelloni. Poi il bar, con il Tartufo di Pizzo e la ’nduja.</p>
+      <h2 class="eyebrow mt-s">Inclusi all’Asterias Residence</h2>
+      <ul class="rules">
+        {% for t in home.services_included %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </div>
+    <div class="stack gap-m reveal" style="flex:1 1 360px">
+      <h2 class="eyebrow">Servizi extra</h2>
+      <ul class="xlist">
+        <li><a href="spa.html"><span><span class="xlist__name">Spa privata</span><span class="small">all’Asterias Residence</span></span><span class="xlist__meta">da €70 a sessione</span></a></li>
+        <li><a href="escursioni.html"><span><span class="xlist__name">Escursione in barca</span><span class="small">per entrambe le strutture</span></span><span class="xlist__meta">€200 · 4 ore</span></a></li>
+        <li class="xlist__plain"><span class="xlist__name">Navetta su richiesta</span><span class="small">Aeroporti di Lamezia Terme e Reggio Calabria · stazioni di Pizzo, Vibo‑Pizzo e Lamezia Terme</span></li>
+      </ul>
+      <h2 class="eyebrow mt-m">Formule di soggiorno</h2>
+      <p class="small">Asterias Residence: solo pernottamento o Bed &amp; Breakfast · Asterias Palace Suites: [formula] · pranzo e cena nei ristoranti convenzionati vicini.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" aria-label="Foto dei servizi">
+  <div class="wrap gallery reveal">
+    {{ img('residence-piscina', cls='media ratio-34', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+    {{ img('colazione-buffet', cls='media ratio-34', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+    {{ img('residence-bar-giardino', cls='media ratio-34', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+  </div>
+</section>
+
+{% include 'partials/perks.html' %}
+{% endblock %}

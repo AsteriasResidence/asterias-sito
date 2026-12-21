@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=680, pb=80, shade='linear-gradient(180deg,rgba(8,24,34,.05) 40%,rgba(8,24,34,.62) 100%)') %}
+<h1 class="display rise" id="titolo">La spa dell’<em>Asterias Residence</em></h1>
+{% endcall %}
+
+<section class="section" aria-label="La spa">
+  <div class="wrap layout">
+    <div class="layout__main reveal">
+      <p class="lead">Un ambiente intimo, riservato solo a voi: si prenota una fascia oraria e la spa è tutta vostra, lontano da rumori e distrazioni.</p>
+      <h2 class="sr-only">Cosa trovi nella spa</h2>
+      <ul class="rules lg">
+        {% for t in ['Piscina idromassaggio', 'Sauna', 'Bagno turco', 'Doccia emozionale', 'Poltrona massaggiante', 'Accesso privato su prenotazione'] %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </div>
+    <aside class="layout__aside info-card dark reveal" aria-labelledby="spa-info">
+      <h2 class="label" id="spa-info" style="color:var(--peach)">Info e prenotazioni</h2>
+      <div class="kv"><span>Dove</span><span>Asterias Residence<br>{{ site.residence.street }}</span></div>
+      <div class="kv"><span>Orari</span><span>9:00 – 21:00</span></div>
+      <div class="kv"><span>Ospiti dell’Asterias Residence</span><span class="serif" style="font-size:24px">€70</span></div>
+      <div class="kv"><span>Ospiti esterni</span><span class="serif" style="font-size:24px">€80</span></div>
+      <p class="note" style="color:var(--mist)">Prezzo per sessione. Prenotando il soggiorno sul sito, la spa ti costa meno.</p>
+      <a class="btn btn-light" href="{{ wa('Buongiorno, vorrei prenotare una fascia oraria nella spa dell’Asterias Residence per il giorno: ') }}" target="_blank" rel="noopener">Prenota la tua fascia oraria</a>
+      <a class="link-u sm self-center" href="prenota.html">Soggiorno + spa: verifica le date</a>
+    </aside>
+  </div>
+</section>
+
+<section class="section pt-0" aria-label="Foto della spa">
+  <div class="wrap gallery reveal">
+    {{ img('spa-sauna', cls='media ratio-45', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+    {{ img('spa-idromassaggio', cls='media ratio-45', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+    {{ img('vasca-idromassaggio-esterna', cls='media ratio-45', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+  </div>
+</section>
+
+<section class="band" aria-labelledby="romantica">
+  <div class="wrap band__inner reveal">
+    <div>
+      <p class="eyebrow">Per una fuga romantica</p>
+      <h2 class="h-sm" id="romantica">La Suite ha l’idromassaggio con cromoterapia direttamente in camera</h2>
+    </div>
+    <a class="btn" href="suite.html">Scopri la Suite</a>
+  </div>
+</section>
+{% endblock %}

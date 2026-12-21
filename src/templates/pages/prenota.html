@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=560, pb=130, shade='linear-gradient(180deg,rgba(8,24,34,.1) 30%,rgba(8,24,34,.62) 100%)') %}
+<h1 class="display rise" id="titolo">Prenota il tuo <em>soggiorno sul mare</em></h1>
+{% endcall %}
+
+{% include 'partials/booking.html' %}
+
+<section class="section" aria-labelledby="come">
+  <div class="wrap">
+    <h2 class="h-lg center reveal" id="come" style="margin-bottom:44px">Come preferisci <em>prenotare?</em></h2>
+    <ol class="ways reveal">
+      <li>
+        <span class="ways__n" aria-hidden="true">01</span>
+        <h3 class="ways__title">Online, subito</h3>
+        <p class="small">Disponibilità e prezzi in tempo reale, conferma immediata e pagamento sicuro.</p>
+        <a class="btn self-start" href="{{ site.booking_url }}" target="_blank" rel="noopener">Prenota online</a>
+      </li>
+      <li>
+        <span class="ways__n" aria-hidden="true">02</span>
+        <h3 class="ways__title">Chiedi un preventivo</h3>
+        <p class="small">Soggiorni lunghi, gruppi o le camere delle Palace Suites: ti prepariamo una proposta su misura.</p>
+        <a class="btn btn-outline self-start" href="contatti.html">Richiedi preventivo</a>
+      </li>
+      <li>
+        <span class="ways__n" aria-hidden="true">03</span>
+        <h3 class="ways__title">Scrivici o chiamaci</h3>
+        <p class="small">WhatsApp e telefono: <a class="nowrap" href="{{ tel(site.phone) }}">{{ site.phone }}</a> · <a class="nowrap" href="{{ tel(site.phone2) }}">{{ site.phone2 }}</a>.</p>
+        <a class="btn btn-outline self-start" href="{{ wa() }}" target="_blank" rel="noopener">Apri WhatsApp</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{% include 'partials/perks.html' %}
+
+<section class="section" aria-labelledby="faq">
+  <div class="wrap wrap-sm reveal">
+    <h2 class="h-lg" id="faq" style="margin-bottom:40px">Domande frequenti</h2>
+    <div class="faq">
+      {% for f in home.faq %}
+      <details>
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

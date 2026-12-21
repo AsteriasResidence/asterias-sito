@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=620, pb=80) %}
+<h1 class="display rise" id="titolo">Due indirizzi, <em>a Pizzo Marina</em></h1>
+{% endcall %}
+
+<section class="section" aria-label="Indirizzi e richiesta di informazioni">
+  <div class="wrap split">
+    <div class="stack gap-l reveal" style="flex:1 1 380px">
+      <div class="stack gap-s">
+        <h2 class="eyebrow sm">Asterias Residence</h2>
+        <p class="serif addr">{{ site.residence.street }}<br>{{ site.residence.postal_code }} {{ site.residence.city }} ({{ site.residence.province }})</p>
+        <a class="link-u sm self-start mt-s" href="{{ site.maps_residence }}" target="_blank" rel="noopener">Apri in Google Maps</a>
+      </div>
+      <div class="stack gap-s">
+        <h2 class="eyebrow sm" style="color:var(--bronze)">Asterias Palace Suites</h2>
+        <p class="serif addr">{{ site.palace.building }}<br>{{ site.palace.street }}, {{ site.palace.area }}</p>
+      </div>
+      <div class="stack gap-s contact-list">
+        <h2 class="eyebrow sm">Contatti</h2>
+        <a href="{{ tel(site.phone) }}">{{ site.phone }}</a>
+        <a href="{{ tel(site.phone2) }}">{{ site.phone2 }}</a>
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="btn self-start mt-s" href="{{ wa() }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      </div>
+      <div>
+        <h2 class="eyebrow sm" style="margin-bottom:10px">Come arrivare</h2>
+        <ul class="kvlist">
+          <li><span>Aeroporto di Lamezia Terme</span><span>25 km</span></li>
+          <li><span>Castello Murat</span><span>400 m</span></li>
+          <li><span>Chiesa di Piedigrotta</span><span>3 km</span></li>
+          <li class="kvlist__note">Navetta su richiesta da aeroporti e stazioni di Pizzo, Vibo‑Pizzo e Lamezia Terme</li>
+        </ul>
+      </div>
+    </div>
+
+    <form class="form form-card reveal" action="mailto:{{ site.email }}?subject=Richiesta%20informazioni%20dal%20sito" method="post" enctype="text/plain" aria-labelledby="richiesta" data-form="contatti" novalidate>
+      <h2 class="h-sm" id="richiesta">Vuoi maggiori informazioni?</h2>
+      <p class="small">Ti rispondiamo entro [24 ore]. Per una risposta immediata, scrivici su WhatsApp. I campi con <span class="req" aria-hidden="true">*</span> sono obbligatori.</p>
+      <div class="form-grid">
+        {% for name, label, type, ac in [('nome', 'Nome', 'text', 'given-name'), ('cognome', 'Cognome', 'text', 'family-name'), ('email', 'Email', 'email', 'email'), ('telefono', 'Telefono', 'tel', 'tel'), ('arrivo', 'Data arrivo', 'date', 'off'), ('partenza', 'Data partenza', 'date', 'off')] %}
+        <div class="lbl">
+          <label for="f-{{ name }}">{{ label }} <span class="req" aria-hidden="true">*</span></label>
+          <input class="input" id="f-{{ name }}" name="{{ name }}" type="{{ type }}" autocomplete="{{ ac }}" required aria-describedby="f-{{ name }}-err"{% if type == 'tel' %} inputmode="tel"{% endif %}>
+          <p class="field-error" id="f-{{ name }}-err" hidden></p>
+        </div>
+        {% endfor %}
+        <div class="lbl">
+          <label for="f-adulti">Adulti <span class="req" aria-hidden="true">*</span></label>
+          <select class="input" id="f-adulti" name="adulti">{% for n in range(1, 7) %}<option{% if n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}</select>
+        </div>
+        <div class="lbl">
+          <label for="f-bambini">Bambini</label>
+          <select class="input" id="f-bambini" name="bambini">{% for n in range(0, 5) %}<option>{{ n }}</option>{% endfor %}</select>
+        </div>
+      </div>
+      <div class="lbl">
+        <label for="f-struttura">Struttura</label>
+        <select class="input" id="f-struttura" name="struttura">
+          <option>Asterias Residence</option>
+          <option>Asterias Palace Suites</option>
+          <option>Indifferente</option>
+        </select>
+      </div>
+      <div class="lbl">
+        <label for="f-note">Richieste particolari</label>
+        <textarea class="input" id="f-note" name="richieste" rows="4"></textarea>
+      </div>
+      <label class="check">
+        <input type="checkbox" name="privacy" required aria-describedby="f-privacy-err">
+        <span>Ho preso visione della <a href="privacy.html">privacy policy</a> <span class="req" aria-hidden="true">*</span></span>
+      </label>
+      <p class="field-error" id="f-privacy-err" hidden></p>
+      <label class="check">
+        <input type="checkbox" name="newsletter">
+        <span>Iscrivimi alla newsletter e inviami il codice sconto</span>
+      </label>
+      <button class="btn self-start" type="submit">Prepara la richiesta</button>
+      <div class="form-status" data-form-status hidden aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+{% endblock %}

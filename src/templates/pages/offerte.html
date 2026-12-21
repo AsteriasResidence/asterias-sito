@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=620, pb=80) %}
+<h1 class="display rise" id="titolo">Offerte <em>riservate al sito</em></h1>
+{% endcall %}
+
+<section class="section" aria-label="Le offerte">
+  <div class="wrap">
+    <ul class="offers">
+      {% for o in home.offers %}
+      <li class="offer reveal">
+        <div class="offer__media">
+          {{ img(o.img, alt='', cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+          <span class="cap sm offer__tag">{{ o.tag }}</span>
+        </div>
+        <div class="offer__body">
+          <h2 class="offer__title">{{ o.title }}</h2>
+          <p class="small">{{ o.desc }}</p>
+          <p class="note offer__valid">{{ o.valid }}</p>
+          <a class="btn self-start" href="prenota.html">Prenota con l’offerta</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section pt-0" aria-labelledby="newsletter">
+  <div class="wrap">
+    <div class="nl dark reveal">
+      <div class="stack gap-m" style="flex:1 1 420px">
+        <p class="eyebrow">Newsletter</p>
+        <h2 class="h-md" id="newsletter">Iscriviti e ricevi subito un codice sconto del [X%]</h2>
+        <p class="small" style="color:var(--mist)">Valido sulla tua prossima prenotazione fatta sul sito. Le offerte arrivano prima agli iscritti.</p>
+      </div>
+      <form class="form nl__form" action="mailto:{{ site.email }}?subject=Iscrizione%20alla%20newsletter" method="post" enctype="text/plain" data-form="newsletter" novalidate>
+        <label class="lbl" for="nl-mail" style="color:var(--mist)">La tua email</label>
+        <div class="nl__row">
+          <input class="input" id="nl-mail" name="email" type="email" placeholder="nome@email.it" autocomplete="email" required aria-describedby="nl-mail-err">
+          <button class="btn btn-light" type="submit">Ricevi il codice</button>
+        </div>
+        <p class="field-error" id="nl-mail-err" hidden></p>
+        <label class="check" style="color:var(--mist)">
+          <input type="checkbox" name="privacy" required aria-describedby="nl-privacy-err">
+          <span>Ho preso visione della <a href="privacy.html">privacy policy</a></span>
+        </label>
+        <p class="field-error" id="nl-privacy-err" hidden></p>
+        <div class="form-status" data-form-status hidden aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% include 'partials/perks.html' %}
+{% endblock %}

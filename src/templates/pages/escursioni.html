@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=680, pb=80) %}
+<h1 class="display rise" id="titolo">La Costa degli Dei, <em>vista dal mare</em></h1>
+{% endcall %}
+
+<section class="section" aria-label="L’escursione">
+  <div class="wrap layout">
+    <div class="layout__main reveal">
+      <p class="lead">Mezza giornata tra calette nascoste, tuffi in acque cristalline e borghi a picco sul mare, con un aperitivo a bordo per finire.</p>
+      <p class="text">Si parte dal porto di Vibo Marina e si scoprono angoli della costa raggiungibili solo via mare. Un’esperienza privata, perfetta per emozionare tutta la famiglia.</p>
+      <h2 class="eyebrow mt-s">L’itinerario</h2>
+      <ol class="stops">
+        {% for s in home.trip_stops %}<li><span class="stops__n" aria-hidden="true">{{ '%02d'|format(loop.index) }}</span><span class="stops__name">{{ s }}</span></li>{% endfor %}
+      </ol>
+    </div>
+    <aside class="layout__aside info-card reveal" aria-labelledby="info-utili">
+      <h2 class="label" id="info-utili">Info utili</h2>
+      <p class="price">€200 <small>escursione privata</small></p>
+      <div class="kv"><span>Durata</span><span>4 ore</span></div>
+      <div class="kv"><span>Persone</span><span>fino a 5</span></div>
+      <div class="kv"><span>Partenza</span><span>Porto di Vibo Marina</span></div>
+      <p class="note">Su prenotazione, in base alle condizioni meteo.</p>
+      <a class="btn btn-lg" href="{{ wa('Buongiorno, vorrei prenotare l’escursione in barca lungo la Costa degli Dei per il giorno: ') }}" target="_blank" rel="noopener">Prenota l’escursione</a>
+      <a class="link-u sm self-center" href="contatti.html">Richiedi informazioni</a>
+    </aside>
+  </div>
+</section>
+
+<section class="strip reveal" aria-label="Foto dell’escursione">
+  {{ img('pizzo-panorama', cls='media ratio-11', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+  {{ img('pizzo-porto-dall-alto', cls='media ratio-11', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+  {{ img('tramonto-in-barca', cls='media ratio-11', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
+</section>
+
+<section class="closing reveal" aria-labelledby="abbina">
+  <p class="eyebrow">Abbinala al soggiorno</p>
+  <h2 class="h-md" id="abbina">Prenota il soggiorno sul sito e organizziamo noi la tua giornata in barca</h2>
+  <a class="btn" href="prenota.html">Verifica disponibilità</a>
+</section>
+{% endblock %}

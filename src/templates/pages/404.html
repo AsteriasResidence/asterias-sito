@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{# GitHub Pages mostra questa pagina per qualsiasi indirizzo sbagliato, anche in sottocartelle: i percorsi partono dalla radice del sito #}
+{% block base %}<base href="{{ site.base_url }}">{% endblock %}
+{% block main %}
+<section class="legal center" aria-labelledby="titolo">
+  <p class="eyebrow">Errore 404</p>
+  <h1 class="h-xl" id="titolo">Questa pagina <em>non c’è</em></h1>
+  <p>Forse il link è cambiato o c’è un errore di battitura. Puoi ripartire da qui:</p>
+  <div class="btn-row" style="justify-content:center">
+    <a class="btn" href="{{ site.base_url }}">Torna alla home</a>
+    <a class="btn btn-outline" href="{{ site.base_url }}prenota.html">Verifica disponibilità</a>
+  </div>
+</section>
+{% endblock %}

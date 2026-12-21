@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block main %}
+<article class="legal">
+  {{ m.crumbs(page) }}
+  <p class="eyebrow">Informativa</p>
+  <h1 class="h-xl" id="titolo">Privacy</h1>
+  <p class="note">Bozza da far verificare a un consulente · ultimo aggiornamento: 21 dicembre 2026</p>
+  <p>Questa informativa spiega come trattiamo i dati personali di chi visita il sito di Asterias Residence e Asterias Palace Suites e di chi ci contatta, ai sensi del Regolamento (UE) 2016/679 (GDPR).</p>
+
+  <h2>Chi è il titolare</h2>
+  <p>[Ragione sociale / nome della ditta], [indirizzo], P.IVA [numero].<br>Email: <a href="mailto:{{ site.email }}">{{ site.email }}</a> · Telefono: <a href="{{ tel(site.phone) }}">{{ site.phone }}</a></p>
+
+  <h2>Quali dati raccogliamo</h2>
+  <p>Il sito non ha un database e non salva i dati che scrivi nei moduli. Quando prepari una richiesta dalla pagina <a href="contatti.html">Contatti</a> o ti iscrivi alla newsletter dalla pagina <a href="offerte.html">Offerte</a>, il testo viene aperto in WhatsApp o nel tuo programma di posta: ci arriva solo se decidi di inviarlo. In quel caso riceviamo i dati che hai scritto (nome, cognome, email, telefono, date e numero di ospiti, eventuali richieste).</p>
+
+  <h2>Perché li usiamo e su quale base</h2>
+  <ul>
+    <li>Rispondere alle tue richieste e preparare un preventivo o una prenotazione: misure precontrattuali richieste da te (art. 6.1.b GDPR).</li>
+    <li>Inviarti la newsletter con offerte e codici sconto, solo se ti iscrivi: tuo consenso (art. 6.1.a GDPR), che puoi ritirare in ogni momento.</li>
+    <li>Adempiere agli obblighi di legge legati al soggiorno, ad esempio la comunicazione degli ospiti alle autorità: obbligo legale (art. 6.1.c GDPR).</li>
+  </ul>
+
+  <h2>Per quanto tempo</h2>
+  <p>[Tempi di conservazione: ad esempio, le richieste senza prenotazione per [12 mesi]; i dati della prenotazione per il tempo previsto dalle norme fiscali; l’iscrizione alla newsletter fino alla cancellazione.]</p>
+
+  <h2>Chi altro tratta i dati</h2>
+  <p>I dati possono passare per i servizi che scegli di usare: WhatsApp (Meta), il tuo provider di posta, il sistema di prenotazione online (secure-reservation.cloud) e GitHub Pages, che ospita il sito. [Elenco dei responsabili del trattamento, ad esempio il gestionale delle prenotazioni e il servizio newsletter.]</p>
+
+  <h2>I tuoi diritti</h2>
+  <p>Puoi chiedere in ogni momento di accedere ai tuoi dati, correggerli, cancellarli, limitarne l’uso, opporti al trattamento o riceverli in un formato leggibile, scrivendo a <a href="mailto:{{ site.email }}">{{ site.email }}</a>. Hai anche il diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+  <h2>Cookie</h2>
+  <p>Per i cookie e gli strumenti simili usati dal sito leggi la <a href="cookie-policy.html">cookie policy</a>.</p>
+</article>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=640, pb=80, mw=1000) %}
+<h1 class="display rise" id="titolo">{{ room.name }}</h1>
+<p class="page-hero__sub cap rise d1">{{ room.guests }}</p>
+{% endcall %}
+
+<section class="section" aria-label="La sistemazione">
+  <div class="wrap layout">
+    <div class="layout__main">
+      <p class="lead">{{ room.lead }}</p>
+      <p class="text">{{ room.body }}</p>
+      {% if room.photo %}
+      {{ img(room.photo, alt=room.photo_alt, cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 60vw') }}
+      {% else %}
+      <div class="photo-missing">[Foto della {{ room.name }} da inserire]</div>
+      {% endif %}
+      <h2 class="eyebrow mt-s">I servizi a disposizione</h2>
+      <ul class="rules">
+        {% for f in room.features %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+      {% if room.note %}<p class="note">{{ room.note }}</p>{% endif %}
+    </div>
+    <aside class="layout__aside info-card" aria-labelledby="prenota-camera">
+      <p class="label" id="prenota-camera">Prenota questa sistemazione</p>
+      <p class="price">da € [prezzo] <small>a notte</small></p>
+      <ul class="ticks">
+        <li>{{ m.tick() }}Miglior prezzo garantito sul sito</li>
+        <li>{{ m.tick() }}Colazione a buffet con la tariffa B&amp;B</li>
+        <li>{{ m.tick() }}Parcheggio, ombrelloni e teli mare gratuiti</li>
+        <li>{{ m.tick() }}[Cancellazione gratuita fino a X giorni]</li>
+      </ul>
+      <a class="btn btn-lg" href="prenota.html">Verifica disponibilità</a>
+      <a class="btn btn-outline" href="{{ wa('Buongiorno, vorrei informazioni sulla sistemazione ' ~ room.name ~ ' dell’Asterias Residence per le date: ') }}" target="_blank" rel="noopener">Chiedi su WhatsApp</a>
+      <p class="note center">Codice sconto newsletter valido su questa sistemazione</p>
+    </aside>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="altre">
+  <div class="wrap">
+    <h2 class="h-md reveal" id="altre" style="margin-bottom:44px">Altre sistemazioni</h2>
+    <ul class="grid-cards" style="list-style:none;margin:0;padding:0">
+      {% for key, r in rooms.items() if key != room_key %}
+      <li>
+        <a class="card" href="{{ r.out }}">
+          <div class="card__media">{{ img(r.hero, alt='', cls='ratio-43', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}</div>
+          <h3 class="card__title">{{ r.name }}</h3>
+          <p class="small">{{ r.guests }}</p>
+          <span class="link-u sm">Scopri</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include 'partials/perks.html' %}
+{% endblock %}

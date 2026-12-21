@@ -1,0 +1,51 @@
+{# Modulo "Verifica disponibilità". Senza JavaScript il pulsante apre comunque il motore di prenotazione. #}
+<div class="booking-wrap{% if booking_home is defined and booking_home %} booking-wrap--home{% endif %}">
+  <div class="booking" data-booking>
+    <form class="booking__form" aria-label="Verifica disponibilità" novalidate>
+      <label class="bb-field bb-field--wide">
+        <span class="cap">Struttura</span>
+        <select class="field" data-bb="struttura">
+          <option value="residence">Asterias Residence</option>
+          <option value="palace">Asterias Palace Suites</option>
+        </select>
+      </label>
+      <label class="bb-field">
+        <span class="cap">Arrivo</span>
+        <input class="field" type="date" data-bb="from" aria-describedby="bb-note">
+      </label>
+      <label class="bb-field">
+        <span class="cap">Partenza</span>
+        <input class="field" type="date" data-bb="to" aria-describedby="bb-note">
+      </label>
+      <label class="bb-field bb-field--num">
+        <span class="cap">Adulti</span>
+        <select class="field" data-bb="adults">
+          {% for n in range(1, 7) %}<option value="{{ n }}"{% if n == 2 %} selected{% endif %}>{{ n }}</option>{% endfor %}
+        </select>
+      </label>
+      <label class="bb-field bb-field--num">
+        <span class="cap">Bambini</span>
+        <select class="field" data-bb="children">
+          {% for n in range(0, 4) %}<option value="{{ n }}">{{ n }}</option>{% endfor %}
+        </select>
+      </label>
+      <a class="btn bb-submit" href="{{ site.booking_url }}" target="_blank" rel="noopener" data-bb="go">
+        <span data-bb="go-label">Verifica disponibilità</span>
+        <small>Miglior prezzo garantito</small>
+      </a>
+      <div class="bb-kids" data-bb="kids" hidden></div>
+      <div class="bb-foot">
+        <label class="bb-promo">Hai un codice sconto?
+          <input type="text" data-bb="promo" placeholder="Es. NEWSLETTER" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="30">
+        </label>
+        <p class="bb-note" id="bb-note" data-bb="note" aria-live="polite">Si apre la prenotazione sicura con date e ospiti già inseriti</p>
+      </div>
+    </form>
+    <ul class="booking__perks" data-bb-perks="residence">
+      {% for t in home.booking_perks.residence %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
+    </ul>
+    <ul class="booking__perks" data-bb-perks="palace" hidden>
+      {% for t in home.booking_perks.palace %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
+    </ul>
+  </div>
+</div>

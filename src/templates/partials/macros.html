@@ -1,0 +1,42 @@
+{# Piccoli componenti riutilizzati in tutte le pagine #}
+
+{% macro tick(color='#9A4E36') -%}
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="{{ color }}" stroke-width="1.6"/></svg>
+{%- endmacro %}
+
+{% macro check_circle() -%}
+<svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="15" cy="15" r="13.5" stroke="#9A4E36"/><path d="M9.5 15.5l3.5 3.5 7.5-8" stroke="#9A4E36" stroke-width="1.5"/></svg>
+{%- endmacro %}
+
+{% macro wa_icon(color='#0F2A3A') -%}
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="{{ color }}" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.2 3.8 4.2 4.3l1.1-1.1 1.7.8-.4 1.6c-3.4.2-7.4-3.6-7.2-7l1.6-.4.8 1.7z" fill="{{ color }}"/></svg>
+{%- endmacro %}
+
+{% macro arrow(color='#0F2A3A', size=22) -%}
+<svg width="{{ size }}" height="{{ size }}" viewBox="0 0 22 22" fill="none" aria-hidden="true"><path d="M5 17L17 5M8 5h9v9" stroke="{{ color }}" stroke-width="1.5"/></svg>
+{%- endmacro %}
+
+{# Percorso ("Home / …") sopra il titolo delle pagine interne #}
+{% macro crumbs(page) -%}
+{% if page.crumbs %}
+<nav class="crumbs cap sm" aria-label="Percorso">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    {% for label, href in page.crumbs %}
+    <li>{% if href %}<a href="{{ href }}">{{ label }}</a>{% else %}<span aria-current="page">{{ label }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</nav>
+{% endif %}
+{%- endmacro %}
+
+{# Testata con foto per le pagine interne. Il titolo arriva dal blocco "call". #}
+{% macro hero(page, h=680, pb=80, pos=None, shade=None, mw=1050) -%}
+<section class="page-hero" style="--hero-h:{{ h }}px;--hero-pb:{{ pb }}px;--hero-mw:{{ mw }}px{% if shade %};--hero-shade:{{ shade }}{% endif %}" aria-labelledby="titolo">
+  {{ img(page.hero, alt='', cls='page-hero__img kb', priority=True, style=('object-position:' ~ pos) if pos else None) }}
+  <div class="page-hero__body">
+    {{ crumbs(page) }}
+    {{ caller() }}
+  </div>
+</section>
+{%- endmacro %}

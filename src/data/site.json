@@ -1,0 +1,39 @@
+{
+  "name": "Asterias Residence & Palace Suites",
+  "short_name": "Asterias",
+  "base_url": "https://asteriasresidence.github.io/asterias-sito/",
+  "indexable": false,
+  "locale": "it_IT",
+  "phone": "+39 333 797 9883",
+  "phone2": "+39 338 706 1001",
+  "email": "appartamentopettinato@gmail.com",
+  "whatsapp": "393337979883",
+  "booking_url": "https://www.secure-reservation.cloud/booking-engine/?portal=asteriasresidence-pizzo&lang=it",
+  "booking_portal": "asteriasresidence-pizzo",
+  "instagram": "https://www.instagram.com/asterias_residence",
+  "facebook": "https://www.facebook.com/asteriasresidence",
+  "maps_residence": "https://www.google.com/maps/search/?api=1&query=Viale+Martiri+d%27Ungheria+1+Pizzo+VV",
+  "residence": {
+    "name": "Asterias Residence",
+    "street": "Viale Martiri d’Ungheria 1–5",
+    "postal_code": "89812",
+    "city": "Pizzo",
+    "province": "VV",
+    "rooms": 15
+  },
+  "palace": {
+    "name": "Asterias Palace Suites",
+    "building": "Palazzo Vacatello",
+    "street": "[indirizzo]",
+    "city": "Pizzo",
+    "province": "VV",
+    "area": "Marina di Pizzo",
+    "rooms": 10
+  },
+  "cin_residence": "[codice]",
+  "cin_palace": "[codice]",
+  "cta": {
+    "eyebrow": "Estate 2027 · prenotazioni aperte",
+    "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime."
+  }
+}

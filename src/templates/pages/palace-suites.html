@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% set wa_info = 'Buongiorno, vorrei informazioni sull’Asterias Palace Suites' %}
+{% block main %}
+{% call m.hero(page, h=860, pb=110, mw=1150, shade='linear-gradient(180deg,rgba(43,33,26,.2) 0%,rgba(43,33,26,0) 35%,rgba(43,33,26,.7) 100%)') %}
+<h1 class="display rise" id="titolo">Asterias <em>Palace Suites</em></h1>
+<p class="page-hero__sub text rise d1" style="color:#F6EEE2;max-width:560px">Dieci camere all’ultimo piano di un palazzo storico della Marina, tra il mare e il Castello Murat.</p>
+<div class="btn-row rise d2 mt-m">
+  <a class="btn btn-light" href="{{ wa(wa_info ~ ' per le date: ') }}" target="_blank" rel="noopener">Richiedi disponibilità</a>
+  <a class="btn btn-ghost" href="#camere">Le camere</a>
+</div>
+{% endcall %}
+
+<section class="section" aria-labelledby="palazzo">
+  <div class="wrap split" style="align-items:center">
+    <div class="stack gap-l reveal" style="flex:1.1 1 460px">
+      <h2 class="eyebrow" id="palazzo">Il palazzo</h2>
+      <p class="lead">Si sale fino all’ultimo piano di Palazzo Vacatello e la Marina si apre sotto le finestre: il porto, le barche, il profilo del Castello Murat.</p>
+      <p class="text">[Breve storia di Palazzo Vacatello e della famiglia Vacatello: testo da inserire, ad esempio dal libricino per le camere.]</p>
+      <dl class="facts mt-s">
+        <div><dt>Camere</dt><dd>10</dd></div>
+        <div><dt>Tipologie</dt><dd>5</dd></div>
+        <div><dt>Affaccio</dt><dd class="sm">Mare o castello</dd></div>
+        <div><dt>Piano</dt><dd class="sm">Ultimo</dd></div>
+      </dl>
+    </div>
+    <div class="unfoldR" style="flex:1 1 460px;perspective:1400px">
+      <figure class="photo-frame tilt" data-tilt>
+        {{ img('castello-murat-tramonto', cls='par', sizes='(max-width: 900px) 100vw, 45vw') }}
+        <figcaption class="cap photo-frame__cap pop">Il Castello Murat, dalla Marina</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="wine section" id="camere" aria-labelledby="camere-titolo">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <h2 class="h-xl" id="camere-titolo">Le camere <em>del palazzo</em></h2>
+      <p>Cinque tipologie, tutte all’ultimo piano. Scegli se svegliarti davanti al mare o alla fortezza.</p>
+    </div>
+    <ul class="pcards">
+      {% for r in home.palace_rooms %}
+      <li class="pcard lift">
+        <div class="pcard__photo">[Foto<br>{{ r.name }}]</div>
+        <div class="pcard__body">
+          <p class="cap sm pcard__view">{{ r.view }}</p>
+          <h3 class="pcard__name">{{ r.name }}</h3>
+          <p class="small">{{ r.guests }} · {{ r.count }}</p>
+          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <a class="link-u sm self-start" href="{{ wa(wa_info ~ ' (' ~ r.name ~ ') per le date: ') }}" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: {{ r.name }}">Richiedi disponibilità</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="diretto">
+  <div class="wrap wrap-md split reveal" style="align-items:center;gap:40px 64px">
+    <div class="stack gap-m" style="flex:1.3 1 420px">
+      <p class="eyebrow">Prenota direttamente</p>
+      <h2 class="h-md" id="diretto">Scrivici le date: ti rispondiamo con disponibilità e prezzo</h2>
+      <p class="small">Prenotando con noi hai il prezzo migliore garantito e parli direttamente con chi ti accoglie. [Collegamento al motore di prenotazione delle Palace Suites, se attivo.]</p>
+    </div>
+    <div class="stack gap-s" style="flex:1 1 280px">
+      <a class="btn btn-wine" href="{{ wa(wa_info ~ ' per le date: ') }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      <a class="btn btn-outline" href="{{ tel(site.phone) }}">{{ site.phone }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band--palace" aria-labelledby="residence-link">
+  <div class="wrap wrap-md band__inner reveal">
+    <div>
+      <p class="eyebrow">Due strutture diverse</p>
+      <h2 class="h-sm" id="residence-link">Cerchi piscina e spa? Sono all’Asterias Residence</h2>
+      <p class="small">Le Palace Suites sono un indirizzo a sé, all’ultimo piano di Palazzo Vacatello. Piscina, giardino, bar e spa privata si trovano all’Asterias Residence, in {{ site.residence.street }}. [Accesso per gli ospiti delle Palace Suites: da definire.]</p>
+    </div>
+    <a class="btn" href="residence.html">Scopri l’Asterias Residence</a>
+  </div>
+</section>
+{% endblock %}

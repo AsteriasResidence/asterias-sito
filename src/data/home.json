@@ -1,0 +1,364 @@
+{
+ "hero_words": "Da qui il mare ti chiama con la sua dolce bellezza",
+ "intro": "Monolocali luminosi con piscina e spa a cinquanta metri dalla spiaggia. Dieci camere in un palazzo storico, affacciate sul mare e sul Castello Murat. Scegli il tuo modo di vivere la Costa degli Dei.",
+ "stats": [
+  [
+   "2",
+   "strutture a Pizzo Marina"
+  ],
+  [
+   "50 m",
+   "dal mare"
+  ],
+  [
+   "400 m",
+   "dal Castello Murat"
+  ],
+  [
+   "Gratis",
+   "parcheggio e teli mare"
+  ]
+ ],
+ "compare": [
+  [
+   "Dove",
+   "{residence_street}, a 50 metri dalla spiaggia",
+   "Palazzo Vacatello, sulla Marina di Pizzo · {palace_street}"
+  ],
+  [
+   "Camere",
+   "15 monolocali con angolo cottura, in 4 tipologie",
+   "10 camere all’ultimo piano, in 5 tipologie"
+  ],
+  [
+   "Piscina esterna",
+   "Sì, con solarium, lettini e ombrelloni",
+   "No"
+  ],
+  [
+   "Spa privata",
+   "Sì: idromassaggio, sauna, bagno turco · €70 a sessione",
+   "No, la spa si trova all’Asterias Residence"
+  ],
+  [
+   "Giardino e bar",
+   "Sì, con prodotti tipici di Pizzo",
+   "[Da definire]"
+  ],
+  [
+   "Colazione",
+   "Buffet in giardino con la tariffa B&B",
+   "[Formula da definire]"
+  ],
+  [
+   "Parcheggio",
+   "Gratuito e riservato",
+   "[Da definire]"
+  ],
+  [
+   "Vista",
+   "Giardino e piscina",
+   "Mare o Castello Murat"
+  ],
+  [
+   "Ideale per",
+   "Famiglie e chi vuole piscina e spa",
+   "Chi cerca un’atmosfera storica sul mare"
+  ]
+ ],
+ "palace_rooms": [
+  {
+   "name": "Matrimoniale fronte mare",
+   "guests": "2 persone",
+   "count": "2 camere",
+   "view": "Fronte mare"
+  },
+  {
+   "name": "Matrimoniale vista castello",
+   "guests": "2 persone",
+   "count": "3 camere",
+   "view": "Vista castello"
+  },
+  {
+   "name": "Fronte mare 2–4 persone",
+   "guests": "Da 2 a 4 persone",
+   "count": "3 camere",
+   "view": "Fronte mare"
+  },
+  {
+   "name": "Matrimoniale fronte mare piccola",
+   "guests": "2 persone",
+   "count": "1 camera",
+   "view": "Fronte mare"
+  },
+  {
+   "name": "Matrimoniale",
+   "guests": "2 persone",
+   "count": "1 camera",
+   "view": "Interna"
+  }
+ ],
+ "stack": [
+  {
+   "n": "01",
+   "kicker": "Spa privata · Asterias Residence",
+   "title": "Il calore, dopo il sale",
+   "text": "Piscina idromassaggio, sauna, bagno turco, doccia emozionale e poltrona massaggiante: tutta per voi, su prenotazione, dalle 9 alle 21.",
+   "price": "€70 a sessione per gli ospiti · €80 per gli esterni",
+   "href": "spa.html",
+   "cta": "Scopri la Spa",
+   "img": "spa-sauna",
+   "alt": "Ospite in sauna",
+   "theme": "sand"
+  },
+  {
+   "n": "02",
+   "kicker": "Esperienze · per gli ospiti di entrambe le strutture",
+   "title": "In barca lungo la Costa degli Dei",
+   "text": "Quattro ore tra Pizzo, Briatico, Zambrone e Tropea: calette raggiungibili solo dal mare, tuffi e aperitivo a bordo.",
+   "price": "Escursione privata fino a 5 persone · €200",
+   "href": "escursioni.html",
+   "cta": "Scopri l’escursione",
+   "img": "barca-costa-degli-dei",
+   "alt": "Barca sul mare blu",
+   "theme": "navy"
+  },
+  {
+   "n": "03",
+   "kicker": "Piscina & servizi · Asterias Residence",
+   "title": "Giornate che iniziano in giardino",
+   "text": "Colazione dolce e salata tra gli alberi, piscina con lettini e ombrelloni, il bar con Tartufo di Pizzo e ’nduja. E per la spiaggia, ombrelloni e teli in omaggio.",
+   "price": "Parcheggio gratuito · navetta su richiesta",
+   "href": "servizi.html",
+   "cta": "Tutti i servizi",
+   "img": "colazione-buffet",
+   "alt": "Colazione in giardino",
+   "theme": "light"
+  }
+ ],
+ "day": [
+  {
+   "time": "08:30",
+   "tag": "Asterias Residence",
+   "title": "Colazione in giardino",
+   "text": "Torte fatte in casa e sfizi salati sotto gli alberi, con la tariffa B&B.",
+   "img": "colazione-in-giardino"
+  },
+  {
+   "time": "10:00",
+   "tag": "Spiaggia di Pizzo",
+   "title": "Cinquanta passi e sei in acqua",
+   "text": "Ombrelloni e teli mare li offriamo noi.",
+   "img": "camera-vista-mare"
+  },
+  {
+   "time": "13:00",
+   "tag": "Asterias Residence",
+   "title": "I sapori di Pizzo",
+   "text": "Tartufo di Pizzo e ’nduja al bar, o i ristoranti convenzionati a due passi.",
+   "img": "residence-bar-giardino"
+  },
+  {
+   "time": "15:30",
+   "tag": "Asterias Residence",
+   "title": "Un tuffo in piscina",
+   "text": "Un lettino, un libro, il rumore dell’acqua.",
+   "img": "residence-piscina"
+  },
+  {
+   "time": "18:30",
+   "tag": "Asterias Residence",
+   "title": "La spa tutta per voi",
+   "text": "Idromassaggio, sauna e bagno turco su prenotazione.",
+   "img": "spa-sauna"
+  },
+  {
+   "time": "20:30",
+   "tag": "Pizzo",
+   "title": "Tramonto al Castello",
+   "text": "Una passeggiata fino al Castello Murat, a 400 metri.",
+   "img": "castello-murat-tramonto"
+  }
+ ],
+ "pins": [
+  {
+   "name": "Asterias Residence",
+   "kind": "La nostra struttura",
+   "x": "52%",
+   "y": "53%",
+   "color": "#0F2A3A",
+   "img": "residence-piscina",
+   "text": "15 monolocali con piscina, giardino, bar e spa privata, a 50 metri dalla spiaggia.",
+   "href": "residence.html",
+   "cta": "Scopri il Residence"
+  },
+  {
+   "name": "Asterias Palace Suites",
+   "kind": "La nostra struttura",
+   "x": "43%",
+   "y": "60%",
+   "color": "#6E2C2C",
+   "img": "pizzo-panorama",
+   "text": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina.",
+   "href": "palace-suites.html",
+   "cta": "Scopri le Palace Suites"
+  },
+  {
+   "name": "Castello Murat",
+   "kind": "Da vedere · 400 m",
+   "x": "37%",
+   "y": "71%",
+   "color": "#9A4E36",
+   "img": "castello-murat-tramonto",
+   "text": "La fortezza a picco sul mare, simbolo di Pizzo, a pochi minuti a piedi dal Residence.",
+   "href": "",
+   "cta": ""
+  },
+  {
+   "name": "Chiesa di Piedigrotta",
+   "kind": "Da vedere · 3 km",
+   "x": "74%",
+   "y": "40%",
+   "color": "#9A4E36",
+   "img": "chiesa-di-piedigrotta",
+   "text": "La chiesetta scavata nella roccia, direttamente sulla spiaggia.",
+   "href": "",
+   "cta": ""
+  },
+  {
+   "name": "Stazione di Pizzo",
+   "kind": "Come arrivare",
+   "x": "60%",
+   "y": "82%",
+   "color": "#5E6A70",
+   "img": "",
+   "text": "Arrivi in treno? La navetta per il Residence è disponibile su richiesta, anche dalle stazioni di Vibo‑Pizzo e Lamezia Terme.",
+   "href": "contatti.html",
+   "cta": "Come arrivare"
+  },
+  {
+   "name": "Porto di Vibo Marina",
+   "kind": "Esperienze",
+   "x": "15%",
+   "y": "90%",
+   "color": "#5E6A70",
+   "img": "pizzo-porto-dall-alto",
+   "text": "Da qui partono le escursioni in barca lungo la Costa degli Dei fino a Tropea.",
+   "href": "escursioni.html",
+   "cta": "Scopri l’escursione"
+  }
+ ],
+ "perks_compare": [
+  "Prezzo migliore garantito",
+  "Codice sconto newsletter",
+  "Contatto diretto con la struttura",
+  "[Omaggio di benvenuto]"
+ ],
+ "perks": [
+  [
+   "Miglior prezzo garantito",
+   "La tariffa più conveniente la trovi qui, sul nostro sito ufficiale."
+  ],
+  [
+   "Codice sconto [−X%]",
+   "Iscriviti alla newsletter e ricevi un codice da inserire al momento della prenotazione."
+  ],
+  [
+   "Colazione in giardino",
+   "All’Asterias Residence: buffet dolce e salato ogni mattina, con la tariffa Bed & Breakfast."
+  ],
+  [
+   "Parcheggio e mare",
+   "All’Asterias Residence: parcheggio gratuito, ombrelloni e teli mare in omaggio."
+  ],
+  [
+   "Spa a prezzo riservato",
+   "La spa privata dell’Asterias Residence: €70 a sessione per gli ospiti, invece di €80."
+  ],
+  [
+   "Parli con noi",
+   "Culla, navetta, orari di arrivo: ci organizziamo direttamente, su WhatsApp."
+  ]
+ ],
+ "booking_perks": {
+  "residence": [
+   "Miglior prezzo garantito",
+   "Piscina e spa privata",
+   "Colazione in giardino con la tariffa B&B",
+   "Parcheggio gratuito",
+   "[Cancellazione gratuita fino a X giorni]"
+  ],
+  "palace": [
+   "Miglior prezzo garantito",
+   "Palazzo storico sulla Marina",
+   "Camere fronte mare o vista castello",
+   "Risposta diretta su WhatsApp"
+  ]
+ },
+ "faq": [
+  {
+   "q": "Il prezzo è davvero più basso che sui portali?",
+   "a": "Sì: sul sito ufficiale garantiamo sempre la tariffa migliore, e con il codice newsletter risparmi ancora di più."
+  },
+  {
+   "q": "Posso cancellare la prenotazione?",
+   "a": "[Condizioni di cancellazione della tariffa flessibile e non rimborsabile]"
+  },
+  {
+   "q": "A che ora sono check-in e check-out?",
+   "a": "[Orari di check-in e check-out]"
+  },
+  {
+   "q": "La colazione è inclusa?",
+   "a": "All’Asterias Residence sì, scegliendo la tariffa Bed & Breakfast: buffet dolce e salato servito in giardino. Per le Palace Suites: [formula di soggiorno]."
+  },
+  {
+   "q": "Viaggio con un neonato: avete la culla?",
+   "a": "Sì, nei monolocali è disponibile una culla da campeggio su richiesta."
+  },
+  {
+   "q": "Organizzate il transfer dall’aeroporto?",
+   "a": "Sì, la navetta è disponibile su richiesta da Lamezia Terme, Reggio Calabria e dalle stazioni di Pizzo, Vibo‑Pizzo e Lamezia."
+  }
+ ],
+ "offers": [
+  {
+   "tag": "Early booking",
+   "title": "[Prenota prima, paghi meno]",
+   "desc": "[Descrizione: sconto per chi prenota l’estate 2027 entro una certa data.]",
+   "valid": "[Valida per prenotazioni entro il …]",
+   "img": "barca-sul-mare"
+  },
+  {
+   "tag": "Soggiorno lungo",
+   "title": "[7 notti al prezzo di …]",
+   "desc": "[Descrizione: vantaggio per soggiorni di una settimana o più.]",
+   "valid": "[Periodo di validità]",
+   "img": "residence-piscina"
+  },
+  {
+   "tag": "Benessere",
+   "title": "[Weekend con spa privata]",
+   "desc": "[Descrizione: soggiorno di 2 notti con una sessione di spa inclusa.]",
+   "valid": "[Periodo di validità]",
+   "img": "spa-sauna"
+  }
+ ],
+ "trip_stops": [
+  "Vibo Marina",
+  "Pizzo",
+  "Briatico",
+  "Zambrone",
+  "Tropea"
+ ],
+ "services_included": [
+  "Piscina esterna",
+  "Solarium con lettini e ombrelloni",
+  "Giardino con piccola area giochi",
+  "Bar interno",
+  "Parcheggio gratuito",
+  "Colazione in giardino (tariffa B&B)",
+  "Wi‑Fi gratuito",
+  "Ombrelloni e teli mare gratuiti"
+ ]
+}

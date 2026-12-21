@@ -1,0 +1,117 @@
+{
+ "barca-costa-degli-dei": {
+  "src": "barca-costa-degli-dei.jpg",
+  "alt": "Una barca lungo la Costa degli Dei"
+ },
+ "barca-sul-mare": {
+  "src": "barca-sul-mare.jpg",
+  "alt": "Una barca sul mare blu"
+ },
+ "camera-vista-mare": {
+  "src": "camera-vista-mare.jpg",
+  "alt": "Tavolo con vista sul mare"
+ },
+ "castello-murat-tramonto": {
+  "src": "castello-murat-tramonto.jpg",
+  "alt": "Il Castello Murat al tramonto"
+ },
+ "chiesa-di-piedigrotta": {
+  "src": "chiesa-di-piedigrotta.jpg",
+  "alt": "La Chiesa di Piedigrotta scavata nella roccia"
+ },
+ "colazione-buffet": {
+  "src": "colazione-buffet.jpg",
+  "alt": "La colazione a buffet in giardino"
+ },
+ "colazione-in-giardino": {
+  "src": "colazione-in-giardino.jpg",
+  "alt": "Colazione servita in giardino"
+ },
+ "giardino-bar": {
+  "src": "giardino-bar.jpg",
+  "alt": "Il giardino con il bar"
+ },
+ "logo-palace-suites": {
+  "src": "logo-palace-suites.png",
+  "alt": "Asterias Palace Suites",
+  "kind": "logo"
+ },
+ "logo-residence": {
+  "src": "logo-residence.png",
+  "alt": "Asterias Residence",
+  "kind": "logo"
+ },
+ "monolocale": {
+  "src": "monolocale.jpg",
+  "alt": "Il Monolocale"
+ },
+ "monolocale-cucina": {
+  "src": "monolocale-cucina.jpg",
+  "alt": "L’angolo cottura del Monolocale"
+ },
+ "monolocale-superior": {
+  "src": "monolocale-superior.jpg",
+  "alt": "Il Monolocale Superior"
+ },
+ "monolocale-superior-interno": {
+  "src": "monolocale-superior-interno.jpg",
+  "alt": "Interno del Monolocale Superior"
+ },
+ "piscina-relax": {
+  "src": "piscina-relax.jpg",
+  "alt": "Una coppia in piscina"
+ },
+ "pizzo-panorama": {
+  "src": "pizzo-panorama.jpg",
+  "alt": "Pizzo e il suo mare"
+ },
+ "pizzo-porto-dall-alto": {
+  "src": "pizzo-porto-dall-alto.jpg",
+  "alt": "Il porto di Pizzo visto dall’alto"
+ },
+ "residence-bar-giardino": {
+  "src": "residence-bar-giardino.jpg",
+  "alt": "Il bar in giardino dell’Asterias Residence"
+ },
+ "residence-piscina": {
+  "src": "residence-piscina.jpg",
+  "alt": "La piscina dell’Asterias Residence"
+ },
+ "spa-idromassaggio": {
+  "src": "spa-idromassaggio.jpg",
+  "alt": "L’acqua della piscina idromassaggio"
+ },
+ "spa-relax": {
+  "src": "spa-relax.jpg",
+  "alt": "Relax nella sauna"
+ },
+ "spa-sauna": {
+  "src": "spa-sauna.jpg",
+  "alt": "Un’ospite nella sauna della spa"
+ },
+ "stella-marina": {
+  "src": "stella-marina.png",
+  "alt": "",
+  "kind": "logo"
+ },
+ "suite-terrazzo": {
+  "src": "suite-terrazzo.jpg",
+  "alt": "Lo spazio esterno della Suite"
+ },
+ "superior-patio": {
+  "src": "superior-patio.jpg",
+  "alt": "Il Superior con patio"
+ },
+ "superior-patio-esterno": {
+  "src": "superior-patio-esterno.jpg",
+  "alt": "Il patio privato del Superior con patio"
+ },
+ "tramonto-in-barca": {
+  "src": "tramonto-in-barca.jpg",
+  "alt": "Tramonto in barca sulla Costa degli Dei"
+ },
+ "vasca-idromassaggio-esterna": {
+  "src": "vasca-idromassaggio-esterna.jpg",
+  "alt": "La vasca idromassaggio esterna"
+ }
+}

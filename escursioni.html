@@ -1,291 +1,205 @@
-<!doctype html>
-<html lang="it"><head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="googlebot" content="noindex, nofollow">
-<link rel="icon" href="favicon.png">
-<style>.js-closed{display:none!important}#dc-root>.sc-host>div{overflow-x:clip}[data-sc-name]>div{min-width:0}</style>
-<style>.sc-placeholder{background:color-mix(in srgb,currentColor 8%,transparent);border:1px solid color-mix(in srgb,currentColor 50%,transparent);border-radius:2px;box-sizing:border-box;overflow:hidden}@keyframes sc-shine{0%{background-position:100% 50%}100%{background-position:0% 50%}}html.sc-dc-streaming .sc-placeholder,html.sc-dc-streaming .sc-interp.sc-missing{position:relative;background:color-mix(in srgb,currentColor 5%,transparent);border-color:transparent}html.sc-dc-streaming .sc-placeholder::before,html.sc-dc-streaming .sc-interp.sc-missing::before{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(217,119,87,0) 25%,rgba(247,225,211,.95) 37%,rgba(217,119,87,0) 63%);background-size:400% 100%;animation:sc-shine 1.4s ease infinite}html.sc-dc-streaming .sc-placeholder:nth-child(n+9 of .sc-placeholder)::before,html.sc-dc-streaming .sc-interp.sc-missing:nth-child(n+9 of .sc-interp.sc-missing)::before{animation:none;background:color-mix(in srgb,currentColor 8%,transparent)}.sc-placeholder-error{padding:4px 8px;font:11px/1.4 ui-monospace,monospace;color:color-mix(in srgb,currentColor 70%,transparent);word-break:break-word}.sc-interp.sc-missing{display:inline-block;width:2em;height:1em;overflow:hidden;vertical-align:text-bottom;background:rgba(255,255,255,.3);border:1px solid rgba(0,0,0,.5);border-radius:2px;box-sizing:border-box;color:transparent;user-select:none}.sc-interp.sc-unresolved{font-family:ui-monospace,monospace;font-size:.85em;color:color-mix(in srgb,currentColor 50%,transparent);background:color-mix(in srgb,currentColor 10%,transparent);border-radius:3px;padding:0 3px}.sc-host.sc-has-error{position:relative}.sc-logic-error{position:absolute;top:8px;left:8px;z-index:2147483647;max-width:60ch;padding:6px 10px;background:#b00020;color:#fff;font:12px/1.4 ui-monospace,monospace;border-radius:4px;white-space:pre-wrap;pointer-events:none}@media print{@page{margin: 0.5cm;}figure,table{break-inside: avoid;}#dc-root,#dc-root > .sc-host{height: auto;}*,*::before,*::after{print-color-adjust: exact;-webkit-print-color-adjust: exact;backdrop-filter: none !important;-webkit-backdrop-filter: none !important;animation-delay: -99s !important;animation-duration: .001s !important;animation-iteration-count: 1 !important;animation-fill-mode: both !important;animation-play-state: running !important;transition-duration: 0s !important;}}</style>
-
-
+<!DOCTYPE html>
+<html lang="it">
+<head>
 <meta charset="utf-8">
-<title>Escursioni in barca</title>
-
-
-
-
-
-
-
-
-<style>x-dc{display:none!important}</style>
-
-<style>.m-only{display:none!important}
-.mbar{display:none}
-.menu-overlay a.big{font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;line-height:1.1;color:#F4EFE6}
-.menu-overlay a.sub{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#BFD9E4}
-@keyframes menuIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-.menu-overlay{animation:menuIn .35s cubic-bezier(.2,.7,.2,1) both}
-@media (max-width:900px){
-.d-only{display:none!important}
-.m-only{display:flex!important}
-.m-hide{display:none!important}
-.mbar{display:flex!important}
-section[style*="padding: 1"]{padding-top:76px!important;padding-bottom:76px!important}
-h1.serif{font-size:clamp(38px,10.4vw,58px)!important;line-height:1.03!important}
-h2.serif{font-size:clamp(32px,8.6vw,46px)!important}
-.hero-h{min-height:100svh!important}
-.hero-pad{padding-bottom:150px!important}
-.hero-sub{font-size:16px!important;margin-top:16px!important;line-height:1.55!important}
-.hero-btns a{flex:1 1 100%}
-.tilt[style*="height: 680px"]{height:520px!important}
-.pinbtn span+span{display:none}
-.bb-field{flex:1 1 40%!important;padding:14px 16px!important}
-.bb-wide{flex:1 1 100%!important}
-}
-</style>
-<style>body{margin:0;background:#F4EFE6}
-a{color:#0F2A3A;text-decoration:none}
-a:hover{color:#9A4E36}
-.serif{font-family:'Cormorant Garamond',Georgia,serif}
-.sans{font-family:'Jost',system-ui,sans-serif}
-.cap{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
-.ul{border-bottom:1px solid currentColor;padding-bottom:4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;box-sizing:border-box;background:#0F2A3A;color:#F4EFE6;font-family:'Jost',system-ui,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:500;border:0;cursor:pointer;text-decoration:none}
-.btn:hover{background:#9A4E36;color:#FFFFFF}
-.btn-light{background:#F4EFE6;color:#0F2A3A}
-.btn-light:hover{background:#FFFFFF;color:#9A4E36}
-.btn-ghost{background:transparent;color:inherit;border:1px solid currentColor}
-.btn-ghost:hover{background:rgba(255,255,255,.12);color:inherit}
-.navlink{color:#FFFFFF;padding:6px 0;border-bottom:1px solid transparent}
-.navlink:hover{color:#FFFFFF;border-bottom-color:#FFFFFF}
-.navlink.on{border-bottom-color:#E8C9B6}
-.flink{color:#E8DCCB}
-.flink:hover{color:#FFFFFF}
-.field{border:0;font:inherit;font-size:17px;color:#0F2A3A;padding:0;background:transparent;width:100%;min-height:28px}
-.input{border:1px solid #C9BCA7;background:#FFFFFF;font:inherit;font-size:16px;color:#0F2A3A;padding:0 16px;min-height:50px;box-sizing:border-box;width:100%}
-.lbl{display:flex;flex-direction:column;gap:8px;font-size:14px;color:#3E4A50}
-.card-img{transition:transform .6s ease}
-.card:hover .card-img{transform:scale(1.04)}
-</style>
-<style>@keyframes kb{from{transform:scale(1.16)}to{transform:scale(1)}}
-@keyframes rise{from{opacity:0;transform:perspective(900px) translate3d(0,60px,0) rotateX(14deg)}to{opacity:1;transform:none}}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(12px)}}
-@keyframes spin3d{from{transform:rotateX(18deg) rotateY(0deg)}to{transform:rotateX(18deg) rotateY(360deg)}}
-@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@keyframes par{from{transform:translateY(-7%) scale(1.16)}to{transform:translateY(7%) scale(1.16)}}
-@keyframes unfold{from{opacity:.2;transform:perspective(1200px) rotateY(-22deg) scale(.9)}to{opacity:1;transform:none}}
-@keyframes unfoldR{from{opacity:.2;transform:perspective(1200px) rotateY(22deg) scale(.9)}to{opacity:1;transform:none}}
-@keyframes glow{0%,100%{opacity:.35}50%{opacity:.8}}
-.kb{animation:kb 18s cubic-bezier(.2,.6,.2,1) both}
-.rise{animation:rise 1.3s cubic-bezier(.2,.7,.2,1) both;transform-origin:50% 100%}
-.d1{animation-delay:.2s}.d2{animation-delay:.45s}.d3{animation-delay:.7s}.d4{animation-delay:1s}
-.floaty{animation:floaty 2.6s ease-in-out infinite}
-.star3d{animation:spin3d 16s linear infinite;transform-style:preserve-3d}
-.slide{display:flex;width:max-content;animation:slide 42s linear infinite}
-.slide.fast{animation-duration:12s}.slide.slow{animation-duration:22s}
-.glow{animation:glow 4s ease-in-out infinite}
-.tilt{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;transform-style:preserve-3d;will-change:transform}
-.tilt:hover{box-shadow:0 50px 90px rgba(15,42,58,.28)}
-.pop{transform:translateZ(70px)}
-.lift{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
-.lift:hover{transform:perspective(900px) translateY(-12px) rotateX(5deg);box-shadow:0 34px 60px rgba(15,42,58,.2)}
-.clip{overflow:hidden}
-@supports (animation-timeline: view()){
-.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 55%}
-.par{animation:par linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
-.unfold{animation:unfold linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-.unfoldR{animation:unfoldR linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-<link rel="stylesheet" href="fonts/fonts.css"><style>
-body{margin:0;background:#F4EFE6}
-a{color:#0F2A3A;text-decoration:none}a:hover{color:#9A4E36}
-.hero{background-image:linear-gradient(180deg,rgba(8,24,34,0) 40%,rgba(8,24,34,.6) 100%),url(assets/f1deda1fa66847b0.jpg);background-size:cover;background-position:center}
-</style><style>body{margin:0}</style><style>body{margin:0}</style></head>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escursione in barca sulla Costa degli Dei · Asterias, Pizzo</title>
+<meta name="description" content="Escursione privata in barca di 4 ore lungo la Costa degli Dei: da Vibo Marina a Pizzo, Briatico, Zambrone e Tropea, fino a 5 persone.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://asteriasresidence.github.io/asterias-sito/escursioni.html">
+<meta name="theme-color" content="#0F2A3A">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Asterias Residence &amp; Palace Suites">
+<meta property="og:title" content="Escursione in barca sulla Costa degli Dei · Asterias, Pizzo">
+<meta property="og:description" content="Escursione privata in barca di 4 ore lungo la Costa degli Dei: da Vibo Marina a Pizzo, Briatico, Zambrone e Tropea, fino a 5 persone.">
+<meta property="og:url" content="https://asteriasresidence.github.io/asterias-sito/escursioni.html">
+<meta property="og:image" content="https://asteriasresidence.github.io/asterias-sito/img/og/barca-costa-degli-dei.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Una barca lungo la Costa degli Dei">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/barca-costa-degli-dei-480.webp 480w, img/barca-costa-degli-dei-768.webp 768w, img/barca-costa-degli-dei-1024.webp 1024w, img/barca-costa-degli-dei-1440.webp 1440w, img/barca-costa-degli-dei-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=378744c4">
+<script src="js/cookie.js?v=65967743" defer></script>
+<script src="js/site.js?v=0df733fb" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://asteriasresidence.github.io/asterias-sito/"}, {"@type": "ListItem", "position": 2, "name": "Escursioni in barca", "item": "https://asteriasresidence.github.io/asterias-sito/escursioni.html"}]}</script>
+</head>
 <body>
-<div id="dc-root"><div class="sc-host" data-sc-name="Main"><div style="width: 100%; font-family: Jost, system-ui, sans-serif; color: rgb(15, 42, 58); background: rgb(244, 239, 230); font-weight: 300;"><header class="hero" style="min-height: 680px; display: flex; flex-direction: column; color: rgb(255, 255, 255);">
-  <div class="sc-host" data-sc-name="Nav"><div style="width: 100%; font-family: Jost, system-ui, sans-serif; background: linear-gradient(rgba(8, 24, 34, 0.62) 0%, rgba(8, 24, 34, 0.25) 70%, rgba(8, 24, 34, 0) 100%);">
-  <div style="background: rgb(234, 226, 212); color: rgb(15, 42, 58); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; padding: 10px 20px; font-size: 13px; text-align: center;">
-    <span class="d-only"><strong style="font-weight: 500;">Due strutture a Pizzo Marina</strong> · Asterias Residence con piscina e spa · Asterias Palace Suites in un palazzo storico · miglior prezzo garantito sul sito</span>
-    <span class="m-only" style="font-size: 12.5px;"><strong style="font-weight: 500;">Miglior prezzo garantito</strong>&nbsp;prenotando sul sito</span>
-    <a href="prenota.html" class="cap ul d-only" style="font-size: 11px; color: rgb(154, 78, 54);">Prenota ora</a>
+<a class="skip-link" href="#contenuto">Vai al contenuto</a>
+<header class="site-header">
+  <div class="topbar">
+    <span class="d-only"><strong>Due strutture a Pizzo Marina</strong> · Asterias Residence con piscina e spa · Asterias Palace Suites in un palazzo storico · miglior prezzo garantito sul sito</span>
+    <span class="m-only"><strong>Miglior prezzo garantito</strong> prenotando sul sito</span>
+    <a class="cap d-only link-u sm" href="prenota.html">Prenota ora</a>
   </div>
-
-  <nav aria-label="Principale" class="d-only" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 28px; padding: 22px clamp(20px, 4vw, 56px) 34px;">
-    <div style="display: flex; gap: 8px 26px; flex-wrap: wrap; flex: 1 1 360px;">
-      
-        <a href="residence.html" class="navlink cap"><span class="sc-interp">Asterias Residence</span></a>
-      
-        <a href="palace-suites.html" class="navlink cap"><span class="sc-interp">Asterias Palace Suites</span></a>
-      
-        <a href="escursioni.html" class="navlink cap on"><span class="sc-interp">Escursioni</span></a>
-      
+  <nav class="nav" aria-label="Principale">
+    <ul class="nav__group">
+      <li><a class="navlink cap" href="residence.html">Asterias Residence</a></li>
+      <li><a class="navlink cap" href="palace-suites.html">Asterias Palace Suites</a></li>
+      <li><a class="navlink cap" href="escursioni.html" aria-current="page">Escursioni</a></li>
+    </ul>
+    <a class="brand" href="index.html" aria-label="Asterias Residence e Palace Suites – home"><img src="img/logo-residence-400.webp" width="400" height="276" alt="" class="logo logo-res" loading="eager" decoding="async"><span class="brand__sep" aria-hidden="true"></span><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
+    <ul class="nav__group nav__group--end">
+      <li><a class="navlink cap" href="offerte.html">Offerte</a></li>
+      <li><a class="navlink cap" href="contatti.html">Contatti</a></li>
+      <li><a class="btn btn-light btn-sm" href="prenota.html">Prenota</a></li>
+    </ul>
+  </nav>
+  <div class="mnav">
+    <button class="round-btn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" data-menu-open>
+      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h12" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    </button>
+    <a class="brand" href="index.html" aria-label="Asterias Residence e Palace Suites – home"><img src="img/logo-residence-400.webp" width="400" height="276" alt="" class="logo logo-res" loading="eager" decoding="async"><span class="brand__sep" aria-hidden="true"></span><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
+    <a class="btn btn-light" href="prenota.html">Prenota</a>
+  </div>
+</header><main id="contenuto" tabindex="-1">
+<section class="page-hero" style="--hero-h:680px;--hero-pb:80px;--hero-mw:1050px" aria-labelledby="titolo">
+  <img src="img/barca-costa-degli-dei-1024.webp" srcset="img/barca-costa-degli-dei-480.webp 480w, img/barca-costa-degli-dei-768.webp 768w, img/barca-costa-degli-dei-1024.webp 1024w, img/barca-costa-degli-dei-1440.webp 1440w, img/barca-costa-degli-dei-1920.webp 1920w" sizes="100vw" width="1920" height="768" alt="" class="page-hero__img kb" fetchpriority="high">
+  <div class="page-hero__body">
+    <nav class="crumbs cap sm" aria-label="Percorso">
+  <ol>
+    <li><a href="index.html">Home</a></li>
+    <li><span aria-current="page">Escursioni in barca</span></li>
+  </ol>
+</nav>
+    <h1 class="display rise" id="titolo">La Costa degli Dei, <em>vista dal mare</em></h1>
+  </div>
+</section>
+<section class="section" aria-label="L’escursione">
+  <div class="wrap layout">
+    <div class="layout__main reveal">
+      <p class="lead">Mezza giornata tra calette nascoste, tuffi in acque cristalline e borghi a picco sul mare, con un aperitivo a bordo per finire.</p>
+      <p class="text">Si parte dal porto di Vibo Marina e si scoprono angoli della costa raggiungibili solo via mare. Un’esperienza privata, perfetta per emozionare tutta la famiglia.</p>
+      <h2 class="eyebrow mt-s">L’itinerario</h2>
+      <ol class="stops">
+<li><span class="stops__n" aria-hidden="true">01</span><span class="stops__name">Vibo Marina</span></li><li><span class="stops__n" aria-hidden="true">02</span><span class="stops__name">Pizzo</span></li><li><span class="stops__n" aria-hidden="true">03</span><span class="stops__name">Briatico</span></li><li><span class="stops__n" aria-hidden="true">04</span><span class="stops__name">Zambrone</span></li><li><span class="stops__n" aria-hidden="true">05</span><span class="stops__name">Tropea</span></li>      </ol>
     </div>
-    <a href="index.html" aria-label="Asterias – home" style="display: flex; align-items: center; gap: 18px;">
-      <img src="assets/933aa54b92c173f0.png" alt="Asterias Residence" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 112px; width: auto; display: block;">
-      <span style="width: 1px; height: 58px; background: rgba(255, 255, 255, 0.55); display: block;"></span>
-      <img src="assets/3ab2cd01665a93a2.png" alt="Asterias Palace Suites" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 124px; width: auto; display: block;">
-      
+    <aside class="layout__aside info-card reveal" aria-labelledby="info-utili">
+      <h2 class="label" id="info-utili">Info utili</h2>
+      <p class="price">€200 <small>escursione privata</small></p>
+      <div class="kv"><span>Durata</span><span>4 ore</span></div>
+      <div class="kv"><span>Persone</span><span>fino a 5</span></div>
+      <div class="kv"><span>Partenza</span><span>Porto di Vibo Marina</span></div>
+      <p class="note">Su prenotazione, in base alle condizioni meteo.</p>
+      <a class="btn btn-lg" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20prenotare%20l%E2%80%99escursione%20in%20barca%20lungo%20la%20Costa%20degli%20Dei%20per%20il%20giorno%3A%20" target="_blank" rel="noopener">Prenota l’escursione</a>
+      <a class="link-u sm self-center" href="contatti.html">Richiedi informazioni</a>
+    </aside>
+  </div>
+</section>
+<section class="strip reveal" aria-label="Foto dell’escursione">
+  <img src="img/pizzo-panorama-1024.webp" srcset="img/pizzo-panorama-480.webp 480w, img/pizzo-panorama-768.webp 768w, img/pizzo-panorama-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="410" alt="Pizzo e il suo mare" class="media ratio-11" loading="lazy" decoding="async">
+  <img src="img/pizzo-porto-dall-alto-951.webp" srcset="img/pizzo-porto-dall-alto-480.webp 480w, img/pizzo-porto-dall-alto-768.webp 768w, img/pizzo-porto-dall-alto-951.webp 951w" sizes="(max-width: 900px) 100vw, 33vw" width="951" height="655" alt="Il porto di Pizzo visto dall’alto" class="media ratio-11" loading="lazy" decoding="async">
+  <img src="img/tramonto-in-barca-951.webp" srcset="img/tramonto-in-barca-480.webp 480w, img/tramonto-in-barca-768.webp 768w, img/tramonto-in-barca-951.webp 951w" sizes="(max-width: 900px) 100vw, 33vw" width="951" height="655" alt="Tramonto in barca sulla Costa degli Dei" class="media ratio-11" loading="lazy" decoding="async">
+</section>
+<section class="closing reveal" aria-labelledby="abbina">
+  <p class="eyebrow">Abbinala al soggiorno</p>
+  <h2 class="h-md" id="abbina">Prenota il soggiorno sul sito e organizziamo noi la tua giornata in barca</h2>
+  <a class="btn" href="prenota.html">Verifica disponibilità</a>
+</section>
+</main>
+<section class="cta" aria-labelledby="cta-titolo">
+  <img src="img/barca-sul-mare-1024.webp" srcset="img/barca-sul-mare-480.webp 480w, img/barca-sul-mare-768.webp 768w, img/barca-sul-mare-1024.webp 1024w, img/barca-sul-mare-1440.webp 1440w, img/barca-sul-mare-1920.webp 1920w" sizes="100vw" width="1920" height="1081" alt="" class="cta__img par" loading="lazy" decoding="async">
+  <div class="cta__inner reveal">
+    <p class="eyebrow">Estate 2027 · prenotazioni aperte</p>
+    <h2 id="cta-titolo">Il tuo posto sul mare <em>ti aspetta</em></h2>
+    <p>Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.</p>
+    <div class="btn-row">
+      <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
+      <a class="btn btn-ghost" href="https://wa.me/393337979883" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+    </div>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="site-footer__cols">
+    <div class="site-footer__about">
+      <div class="site-footer__logos">
+        <a href="residence.html"><img src="img/logo-residence-400.webp" width="400" height="276" alt="Asterias Residence" class="logo" loading="lazy" decoding="async"></a>
+        <a href="palace-suites.html"><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="Asterias Palace Suites" class="logo" loading="lazy" decoding="async"></a>
+      </div>
+      <address>
+        Residence: Viale Martiri d’Ungheria 1–5, Pizzo (VV)<br>
+        Palace Suites: Palazzo Vacatello, [indirizzo], Pizzo (VV)
+      </address>
+      <div class="site-footer__contacts">
+        <a class="flink" href="tel:+393337979883">+39 333 797 9883</a>
+        <a class="flink" href="tel:+393387061001">+39 338 706 1001</a>
+        <a class="flink" href="mailto:appartamentopettinato@gmail.com">appartamentopettinato@gmail.com</a>
+      </div>
+    </div>
+    <nav aria-label="Pagine dell’Asterias Residence">
+      <p class="label">Asterias Residence</p>
+      <a class="flink" href="residence.html">La struttura</a>
+      <a class="flink" href="monolocale.html">Monolocale</a>
+      <a class="flink" href="monolocale-superior.html">Monolocale Superior</a>
+      <a class="flink" href="superior-patio.html">Superior con patio</a>
+      <a class="flink" href="suite.html">Suite in mansarda</a>
+      <a class="flink" href="servizi.html">Piscina &amp; servizi</a>
+      <a class="flink" href="spa.html">Spa privata</a>
+    </nav>
+    <nav aria-label="Pagine dell’Asterias Palace Suites e per tutti gli ospiti">
+      <p class="label label--gold">Asterias Palace Suites</p>
+      <a class="flink" href="palace-suites.html">Il palazzo</a>
+      <a class="flink" href="palace-suites.html#camere">Le 10 camere</a>
+      <p class="label label--peach">Per tutti gli ospiti</p>
+      <a class="flink" href="escursioni.html">Escursioni in barca</a>
+      <a class="flink" href="offerte.html">Offerte</a>
+    </nav>
+    <nav aria-label="Informazioni">
+      <p class="label">Informazioni</p>
+      <a class="flink" href="prenota.html">Prenota</a>
+      <a class="flink" href="contatti.html">Dove siamo &amp; contatti</a>
+      <a class="flink" href="https://www.instagram.com/asterias_residence" target="_blank" rel="noopener">Instagram</a>
+      <a class="flink" href="https://www.facebook.com/asteriasresidence" target="_blank" rel="noopener">Facebook</a>
+    </nav>
+  </div>
+  <div class="site-footer__legal">
+    <p>© 2026 Asterias Residence · Asterias Palace Suites · Pizzo</p>
+    <p>CIN Residence [codice] · CIN Palace Suites [codice] · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
+  </div>
+  <div class="site-footer__mark" aria-hidden="true"></div>
+<div class="mbar-spacer" aria-hidden="true"></div></footer>
+<div class="mbar">
+  <a class="btn" href="prenota.html">Verifica disponibilità</a>
+  <a class="mbar__wa" href="https://wa.me/393337979883" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="#0F2A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.2 3.8 4.2 4.3l1.1-1.1 1.7.8-.4 1.6c-3.4.2-7.4-3.6-7.2-7l1.6-.4.8 1.7z" fill="#0F2A3A"/></svg></a>
+</div>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu__head">
+    <a class="brand" href="index.html" aria-label="Asterias Residence e Palace Suites – home">
+      <img src="img/logo-residence-400.webp" width="400" height="276" alt="" class="logo logo-res" loading="eager" decoding="async"><span class="brand__sep" aria-hidden="true"></span><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async">
     </a>
-    <div style="display: flex; gap: 8px 24px; align-items: center; justify-content: flex-end; flex-wrap: wrap; flex: 1 1 360px;">
-      
-        <a href="offerte.html" class="navlink cap"><span class="sc-interp">Offerte</span></a>
-      
-        <a href="contatti.html" class="navlink cap"><span class="sc-interp">Contatti</span></a>
-      
-      <a href="#" class="navlink cap">IT / EN</a>
-      <a href="prenota.html" class="btn btn-light">Prenota</a>
+    <button class="round-btn" type="button" aria-label="Chiudi il menu" data-menu-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu principale">
+    <div class="menu__group">
+      <a class="menu__big" href="residence.html">Asterias Residence</a>
+      <div class="menu__subs">
+        <a class="menu__sub" href="residence.html">Camere</a>
+        <a class="menu__sub" href="servizi.html">Piscina</a>
+        <a class="menu__sub" href="spa.html">Spa privata</a>
+      </div>
+    </div>
+    <div class="menu__group">
+      <a class="menu__big" href="palace-suites.html">Asterias Palace Suites</a>
+      <div class="menu__subs"><a class="menu__sub menu__sub--gold" href="palace-suites.html#camere">Il palazzo e le 10 camere</a></div>
+    </div>
+    <div class="menu__group menu__group--list">
+      <a class="menu__big" href="escursioni.html" aria-current="page">Escursioni in barca</a>
+      <a class="menu__big" href="offerte.html">Offerte</a>
+      <a class="menu__big" href="contatti.html">Dove siamo &amp; contatti</a>
     </div>
   </nav>
-
-  <div class="m-only" style="align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px 18px;">
-    <button type="button" aria-label="Apri il menu" aria-expanded="false" style="flex: 0 0 auto; width: 46px; height: 46px; border-radius: 23px; border: 1px solid rgba(255, 255, 255, 0.75); background: rgba(8, 24, 34, 0.25); display: flex; align-items: center; justify-content: center; cursor: pointer;">
-      <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h12" stroke="#FFFFFF" stroke-width="1.6"></path></svg>
-    </button>
-    <a href="index.html" aria-label="Asterias – home" style="display: flex; align-items: center; gap: 10px;">
-      <img src="assets/933aa54b92c173f0.png" alt="Asterias Residence" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 66px; width: auto; display: block;">
-      <span style="width: 1px; height: 36px; background: rgba(255, 255, 255, 0.55); display: block;"></span>
-      <img src="assets/3ab2cd01665a93a2.png" alt="Asterias Palace Suites" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 74px; width: auto; display: block;">
-      
-    </a>
-    <a href="prenota.html" class="btn btn-light" style="flex: 0 0 auto; min-height: 44px; padding: 0px 16px; font-size: 11px; letter-spacing: 0.14em;">Prenota</a>
-  </div><div class="menu-overlay js-closed" role="dialog" aria-label="Menu" style="position: fixed; inset: 0px; z-index: 200; background: rgb(15, 42, 58); color: rgb(244, 239, 230); display: flex; flex-direction: column; padding: 18px 22px 30px; overflow-y: auto; box-sizing: border-box;">
-      <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px;">
-        <a href="index.html" style="display: flex; align-items: center; gap: 10px;"><img src="assets/933aa54b92c173f0.png" alt="Asterias Residence" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 60px; width: auto;"><span style="width: 1px; height: 34px; background: rgba(255, 255, 255, 0.45);"></span><img src="assets/3ab2cd01665a93a2.png" alt="Asterias Palace Suites" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 74px; width: auto;"></a>
-        <button type="button" aria-label="Chiudi il menu" style="width: 46px; height: 46px; border-radius: 23px; border: 1px solid rgba(255, 255, 255, 0.75); background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#FFFFFF" stroke-width="1.6"></path></svg></button>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0px; border-top: 1px solid rgba(244, 239, 230, 0.18);">
-        <a href="residence.html" class="big">Asterias Residence</a>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px;"><a href="residence.html" class="sub">Camere</a><a href="servizi.html" class="sub">Piscina</a><a href="spa.html" class="sub">Spa privata</a></div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 10px; padding: 18px 0px; border-top: 1px solid rgba(244, 239, 230, 0.18);">
-        <a href="palace-suites.html" class="big">Asterias Palace Suites</a>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px 18px;"><a href="palace-suites.html" class="sub" style="color: rgb(227, 199, 155);">Il palazzo e le 10 camere</a></div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 14px; padding: 18px 0px; border-top: 1px solid rgba(244, 239, 230, 0.18);">
-        <a href="escursioni.html" class="big" style="font-size: 26px;">Escursioni in barca</a>
-        <a href="offerte.html" class="big" style="font-size: 26px;">Offerte</a>
-        <a href="contatti.html" class="big" style="font-size: 26px;">Dove siamo &amp; contatti</a>
-      </div>
-      <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 22px;">
-        <a href="prenota.html" class="btn btn-light" style="min-height: 56px;">Verifica disponibilità</a>
-        <a href="https://wa.me/393337979883" target="_blank" rel="noopener" class="btn btn-ghost" style="color: rgb(244, 239, 230); min-height: 56px;">Scrivici su WhatsApp</a>
-        <span style="text-align: center; font-size: 13px; color: rgb(191, 217, 228); margin-top: 4px;">IT / EN · +39 333 797 9883</span>
-      </div>
-    </div>
-
-  
-  
-
-  
-
-  
-    <div class="mbar" style="position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 150; gap: 10px; align-items: center;">
-      <a href="prenota.html" class="btn" style="flex: 1 1 0%; min-height: 56px; border-radius: 28px; box-shadow: rgba(8, 24, 34, 0.35) 0px 12px 30px; font-size: 12px;">Verifica disponibilità</a>
-      <a href="https://wa.me/393337979883" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp" style="flex: 0 0 auto; width: 56px; height: 56px; border-radius: 28px; background: rgb(244, 239, 230); display: flex; align-items: center; justify-content: center; box-shadow: rgba(8, 24, 34, 0.3) 0px 12px 30px;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="#0F2A3A" stroke-width="1.6" stroke-linejoin="round"></path><path d="M9 9.5c.3 1.8 2.2 3.8 4.2 4.3l1.1-1.1 1.7.8-.4 1.6c-3.4.2-7.4-3.6-7.2-7l1.6-.4.8 1.7z" fill="#0F2A3A"></path></svg></a>
-    </div>
-  </div></div>
-  <div style="flex: 1 1 0%; display: flex; flex-direction: column; justify-content: flex-end; padding: 0px clamp(20px, 4vw, 56px) 80px; max-width: 1050px;">
-    <p class="cap rise" style="margin: 0px 0px 18px;"><a href="index.html" style="color: rgb(255, 255, 255);">Home</a> / Escursioni in barca</p>
-    <h1 class="serif rise d1" style="margin: 0px; font-weight: 400; font-size: clamp(48px, 6.5vw, 96px); line-height: 1;">La Costa degli Dei, <em>vista dal mare</em></h1>
-  </div></header><section class="reveal" style="max-width: 1320px; margin: 0px auto; padding: 120px clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: 64px; align-items: flex-start;">
-  <div style="flex: 1.5 1 520px; display: flex; flex-direction: column; gap: 28px;">
-    <p class="serif" style="margin: 0px; font-size: clamp(28px, 3vw, 40px); line-height: 1.25;">Mezza giornata tra calette nascoste, tuffi in acque cristalline e borghi a picco sul mare, con un aperitivo a bordo per finire.</p>
-    <p style="margin: 0px; font-size: 17px; line-height: 1.75; color: rgb(62, 74, 80);">Si parte dal porto di Vibo Marina e si scoprono angoli della costa raggiungibili solo via mare. Un’esperienza privata, perfetta per emozionare tutta la famiglia.</p>
-    <h2 class="cap" style="margin: 18px 0px 0px; color: rgb(154, 78, 54); font-size: 12px;">L’itinerario</h2>
-    <ol style="list-style: none; margin: 0px; padding: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-top: 1px solid rgb(15, 42, 58);">
-      
-        <li style="padding: 22px 16px 0px 0px; display: flex; flex-direction: column; gap: 6px;"><span class="serif" style="font-size: 18px; color: rgb(154, 78, 54);"><span class="sc-interp">01</span></span><span class="serif" style="font-size: 28px;"><span class="sc-interp">Vibo Marina</span></span></li>
-      
-        <li style="padding: 22px 16px 0px 0px; display: flex; flex-direction: column; gap: 6px;"><span class="serif" style="font-size: 18px; color: rgb(154, 78, 54);"><span class="sc-interp">02</span></span><span class="serif" style="font-size: 28px;"><span class="sc-interp">Pizzo</span></span></li>
-      
-        <li style="padding: 22px 16px 0px 0px; display: flex; flex-direction: column; gap: 6px;"><span class="serif" style="font-size: 18px; color: rgb(154, 78, 54);"><span class="sc-interp">03</span></span><span class="serif" style="font-size: 28px;"><span class="sc-interp">Briatico</span></span></li>
-      
-        <li style="padding: 22px 16px 0px 0px; display: flex; flex-direction: column; gap: 6px;"><span class="serif" style="font-size: 18px; color: rgb(154, 78, 54);"><span class="sc-interp">04</span></span><span class="serif" style="font-size: 28px;"><span class="sc-interp">Zambrone</span></span></li>
-      
-        <li style="padding: 22px 16px 0px 0px; display: flex; flex-direction: column; gap: 6px;"><span class="serif" style="font-size: 18px; color: rgb(154, 78, 54);"><span class="sc-interp">05</span></span><span class="serif" style="font-size: 28px;"><span class="sc-interp">Tropea</span></span></li>
-      
-    </ol>
+  <div class="menu__foot">
+    <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
+    <a class="btn btn-ghost" href="https://wa.me/393337979883" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+    <p class="menu__meta">Chiamaci: <a href="tel:+393337979883">+39 333 797 9883</a></p>
   </div>
-  <aside aria-label="Info utili" style="flex: 1 1 340px; background: rgb(255, 255, 255); box-shadow: rgba(15, 42, 58, 0.1) 0px 20px 50px; padding: 40px 36px; display: flex; flex-direction: column; gap: 18px; box-sizing: border-box;">
-    <span class="cap" style="font-size: 11px; color: rgb(94, 106, 112);">Info utili</span>
-    <span><span class="serif" style="font-size: 48px;">€200</span> <span style="font-size: 15px; color: rgb(62, 74, 80);">escursione privata</span></span>
-    <div style="display: flex; justify-content: space-between; border-top: 1px solid rgb(230, 222, 209); padding-top: 14px; font-size: 15px;"><span>Durata</span><span>4 ore</span></div>
-    <div style="display: flex; justify-content: space-between; border-top: 1px solid rgb(230, 222, 209); padding-top: 14px; font-size: 15px;"><span>Persone</span><span>fino a 5</span></div>
-    <div style="display: flex; justify-content: space-between; border-top: 1px solid rgb(230, 222, 209); padding-top: 14px; font-size: 15px;"><span>Partenza</span><span>Porto di Vibo Marina</span></div>
-    <p style="margin: 0px; font-size: 14px; line-height: 1.6; color: rgb(62, 74, 80);">Su prenotazione, in base alle condizioni meteo.</p>
-    <a href="https://wa.me/393337979883" target="_blank" rel="noopener" class="btn">Prenota l’escursione</a>
-    <a href="contatti.html" class="cap ul" style="align-self: center; font-size: 11px;">Richiedi informazioni</a>
-  </aside></section><section class="reveal" style="background: rgb(15, 42, 58); padding: 0px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
-  <img src="assets/fcace9d4824b8120.jpg" alt="La costa di Pizzo" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
-  <img src="assets/0c6b2351a1557e2e.jpg" alt="Il porto di Pizzo dall’alto" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;">
-  <img src="assets/a66b6d085378816a.jpg" alt="Tramonto in barca" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block;"></section><section class="reveal" style="max-width: 900px; margin: 0px auto; padding: 120px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px;">
-  <p class="cap" style="margin: 0px; color: rgb(154, 78, 54);">Abbinala al soggiorno</p>
-  <h2 class="serif" style="margin: 0px; font-weight: 400; font-size: clamp(36px, 4vw, 54px); line-height: 1.08;">Prenota il soggiorno sul sito e organizziamo noi la tua giornata in barca</h2>
-  <a href="prenota.html" class="btn">Verifica disponibilità</a></section><div class="sc-host" data-sc-name="Footer"><div style="width: 100%; font-family: Jost, system-ui, sans-serif; font-weight: 300; color: rgb(244, 239, 230); background: rgb(15, 42, 58);">
-  <section aria-label="Prenota" style="position: relative; overflow: hidden; padding: 120px clamp(20px, 4vw, 56px); text-align: center;">
-    <img src="assets/e0b572aa0c198776.jpg" alt="" class="par" style="position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; opacity: 0.35;">
-    <div class="reveal" style="position: relative; max-width: 820px; margin: 0px auto; display: flex; flex-direction: column; align-items: center; gap: 26px;">
-      <p class="cap" style="margin: 0px; color: rgb(232, 201, 182);">Estate 2027 · prenotazioni aperte</p>
-      <h2 class="serif" style="margin: 0px; font-weight: 400; font-size: clamp(44px, 5.4vw, 76px); line-height: 1;">Il tuo posto sul mare <em>ti aspetta</em></h2>
-      <p style="margin: 0px; font-size: 17px; line-height: 1.7; color: rgb(221, 228, 231); max-width: 560px;">Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.</p>
-      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
-        <a href="prenota.html" class="btn btn-light">Verifica disponibilità</a>
-        <a href="https://wa.me/393337979883" target="_blank" rel="noopener" class="btn btn-ghost" style="color: rgb(244, 239, 230);">Scrivici su WhatsApp</a>
-      </div>
-    </div>
-  </section>
-  <footer style="padding: 90px clamp(20px, 4vw, 56px) 36px; border-top: 1px solid rgba(244, 239, 230, 0.15);">
-    <div style="max-width: 1320px; margin: 0px auto; display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between;">
-      <div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 10px;">
-        <div style="display: flex; gap: 22px; align-items: center; flex-wrap: wrap;"><a href="residence.html"><img src="assets/933aa54b92c173f0.png" alt="Asterias Residence" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 130px; width: auto; display: block;"></a><a href="palace-suites.html"><img src="assets/3ab2cd01665a93a2.png" alt="Asterias Palace Suites" style="filter: drop-shadow(rgba(255, 255, 255, 0.9) 0px 0px 1px) drop-shadow(rgba(255, 255, 255, 0.75) 0px 0px 14px); height: 130px; width: auto; display: block;"></a></div>
-        <p style="margin: 22px 0px 0px; font-size: 15px; line-height: 1.7; color: rgb(201, 211, 216);">Residence: Viale Martiri d'Ungheria 1–5, Pizzo (VV)<br>Palace Suites: Palazzo Vacatello, [indirizzo], Pizzo (VV)</p>
-        <div style="display: flex; flex-direction: column; gap: 6px; font-size: 15px; margin-top: 8px;">
-          <a href="tel:+393337979883" class="flink">+39 333 797 9883</a>
-          <a href="tel:+393387061001" class="flink">+39 338 706 1001</a>
-          <a href="mailto:appartamentopettinato@gmail.com" class="flink">appartamentopettinato@gmail.com</a>
-        </div>
-      </div>
-      <nav aria-label="Asterias Residence" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
-        <span class="cap" style="font-size: 11px; color: rgb(191, 217, 228); margin-bottom: 6px;">Asterias Residence</span>
-        <a href="residence.html" class="flink">La struttura</a>
-        <a href="monolocale.html" class="flink">Monolocale</a>
-        <a href="monolocale-superior.html" class="flink">Monolocale Superior</a>
-        <a href="superior-patio.html" class="flink">Superior con patio</a>
-        <a href="suite.html" class="flink">Suite in mansarda</a>
-        <a href="servizi.html" class="flink">Piscina &amp; servizi</a>
-        <a href="spa.html" class="flink">Spa privata</a>
-      </nav>
-      <nav aria-label="Asterias Palace Suites" style="flex: 0 1 220px; display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
-        <span class="cap" style="font-size: 11px; color: rgb(241, 217, 192); margin-bottom: 6px;">Asterias Palace Suites</span>
-        <a href="palace-suites.html" class="flink">Il palazzo</a>
-        <a href="palace-suites.html" class="flink">Le 10 camere</a>
-        <span class="cap" style="font-size: 11px; color: rgb(232, 201, 182); margin: 18px 0px 6px;">Per tutti gli ospiti</span>
-        <a href="escursioni.html" class="flink">Escursioni in barca</a>
-        <a href="offerte.html" class="flink">Offerte</a>
-      </nav>
-      <nav aria-label="Informazioni" style="flex: 0 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 15px;">
-        <span class="cap" style="font-size: 11px; color: rgb(232, 201, 182); margin-bottom: 6px;">Informazioni</span>
-        <a href="prenota.html" class="flink">Prenota</a>
-        <a href="contatti.html" class="flink">Dove siamo &amp; contatti</a>
-        <a href="https://www.instagram.com/asterias_residence" target="_blank" rel="noopener" class="flink">Instagram</a>
-        <a href="https://www.facebook.com/asteriasresidence" target="_blank" rel="noopener" class="flink">Facebook</a>
-      </nav>
-    </div>
-    <div style="max-width: 1320px; margin: 70px auto 0px; padding-top: 26px; border-top: 1px solid rgba(244, 239, 230, 0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-size: 13px; color: rgb(201, 211, 216);">
-      <span>© 2026 Asterias Residence · Asterias Palace Suites · Pizzo</span>
-      <span>CIN Residence [codice] · CIN Palace Suites [codice] · Privacy · <a href="cookie-policy.html" class="flink">Cookie policy</a> · <button type="button" class="flink ck-open" data-cookie-open>Preferenze cookie</button></span>
-    </div>
-    <div aria-hidden="true" class="reveal" style="max-width: 1320px; margin: 40px auto 0px; overflow: hidden; text-align: center; line-height: 0.78;">
-      <span class="serif" style="display: block; font-size: clamp(90px, 17vw, 300px); letter-spacing: 0.06em; padding-left: 0.06em; color: rgba(244, 239, 230, 0.09); white-space: nowrap;">ASTERIAS</span>
-    </div>
-  </footer>
-  <div class="m-only mbar-spacer" aria-hidden="true" style="height: 84px;"></div></div></div></div></div></div>
-
-
-
-<script src="cookie.js"></script>
-<script src="site.js"></script>
-</body></html>
+</div></body>
+</html>

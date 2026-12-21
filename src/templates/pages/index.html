@@ -1,0 +1,235 @@
+{% extends 'base.html' %}
+{% block preload %}{{ preload('barca-sul-mare') }}{% endblock %}
+{% block head %}
+<script>try{if(sessionStorage.getItem('asterias_intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('asterias_intro','1')}catch(e){}</script>
+{% endblock %}
+{% block before_header %}
+<div class="curtain" aria-hidden="true">
+  {{ img('stella-marina', alt='', cls='curtain__star', loading='eager') }}
+  <span class="curtain__word">ASTERIAS</span>
+  <span class="cap">Residence &amp; Palace Suites · Pizzo</span>
+</div>
+{% endblock %}
+{% block main %}
+<section class="home-hero" aria-labelledby="titolo">
+  {{ img('barca-sul-mare', alt='', cls='home-hero__img kb', priority=True) }}
+  <div class="home-hero__body">
+    <p class="cap home-hero__eyebrow rise" style="--d:2.6s">Pizzo Marina · Costa degli Dei</p>
+    <h1 class="home-hero__title" id="titolo">
+      {% for w in home.hero_words.split() %}<span class="rise{% if loop.index0 >= 5 %} it{% endif %}" style="--d:{{ '%.2f' % (2.7 + loop.index0 * 0.09) }}s">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}
+    </h1>
+    <p class="home-hero__sub rise" style="--d:3.7s">Due indirizzi, un’unica accoglienza: l’Asterias Residence con piscina e spa, e l’Asterias Palace Suites all’ultimo piano di un palazzo storico della Marina.</p>
+    <div class="btn-row rise" style="--d:3.9s">
+      <a class="btn btn-light" href="prenota.html">Prenota il soggiorno</a>
+      <a class="btn btn-ghost" href="#strutture">Scopri le strutture</a>
+    </div>
+  </div>
+  <a class="badge" href="prenota.html" aria-label="Prenota diretto · miglior prezzo garantito">
+    <svg class="badge__ring" width="150" height="150" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="badge-cerchio" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text font-family="Jost, sans-serif" font-size="11.5" letter-spacing="3.6" fill="#FFFFFF"><textPath href="#badge-cerchio">PRENOTA DIRETTO · MIGLIOR PREZZO GARANTITO ·</textPath></text></svg>
+    <span class="badge__dot">{{ m.arrow() }}</span>
+  </a>
+  <div class="waves" aria-hidden="true">
+    <div class="waves__layer waves__layer--back"><svg width="2880" height="120" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 70 Q180 20 360 70 T720 70 T1080 70 T1440 70 T1800 70 T2160 70 T2520 70 T2880 70 V120 H0 Z" fill="#F4EFE6"/></svg></div>
+    <div class="waves__layer"><svg width="2880" height="90" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50 Q120 18 240 50 T480 50 T720 50 T960 50 T1200 50 T1440 50 T1680 50 T1920 50 T2160 50 T2400 50 T2640 50 T2880 50 V90 H0 Z" fill="#F4EFE6"/></svg></div>
+  </div>
+</section>
+
+{% set booking_home = True %}
+{% include 'partials/booking.html' %}
+
+{% include 'partials/story.html' %}
+
+<section class="intro" aria-labelledby="benvenuti">
+  <h2 class="eyebrow reveal" id="benvenuti">Benvenuti a Pizzo</h2>
+  <p class="intro__text">{% for w in home.intro.split() %}<span class="wfill">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  <ul class="stats reveal">
+    {% for n, label in home.stats %}
+    <li><span class="stats__n serif">{{ n }}</span><span class="label">{{ label }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section pt-0" id="strutture" aria-labelledby="strutture-titolo">
+  <div class="wrap">
+    <h2 class="h-xl reveal" id="strutture-titolo" style="margin-bottom:clamp(40px,5vw,64px)">Due indirizzi, <em>un solo mare</em></h2>
+    <div class="duo">
+      <div class="duo__item unfold">
+        <a class="duo__card tilt" href="residence.html" data-tilt>
+          <div class="duo__media">{{ img('residence-piscina', cls='par', sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+          <div class="duo__body pop">
+            {{ img('logo-residence', alt='', cls='logo') }}
+            <p class="cap duo__kicker">Asterias Residence · 15 monolocali</p>
+            <h3 class="duo__title">Il mare a cinquanta passi</h3>
+            <p class="duo__text">Piscina, giardino, bar, spa privata e colazione a buffet con la tariffa B&amp;B.</p>
+            <ul class="chips" aria-label="In breve">{% for c in ['Piscina', 'Spa privata', 'Giardino & bar', 'Parcheggio'] %}<li class="chip">{{ c }}</li>{% endfor %}</ul>
+            <span class="link-u">Scopri il Residence</span>
+          </div>
+        </a>
+      </div>
+      <div class="duo__item duo__item--offset unfoldR">
+        <a class="duo__card duo__card--pal tilt" href="palace-suites.html" data-tilt>
+          <div class="duo__media">{{ img('castello-murat-tramonto', cls='par', sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+          <div class="duo__body pop">
+            {{ img('logo-palace-suites', alt='', cls='logo') }}
+            <p class="cap duo__kicker">Asterias Palace Suites · 10 camere</p>
+            <h3 class="duo__title">Un palazzo storico <em>sulla Marina</em></h3>
+            <p class="duo__text">All’ultimo piano di Palazzo Vacatello: camere fronte mare o con vista sul Castello Murat.</p>
+            <ul class="chips" aria-label="In breve">{% for c in ['Palazzo storico', 'Ultimo piano', 'Fronte mare', 'Vista castello'] %}<li class="chip">{{ c }}</li>{% endfor %}</ul>
+            <span class="link-u">Scopri le Palace Suites</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" aria-labelledby="confronto-titolo">
+  <div class="wrap" style="max-width:calc(1240px + 2 * var(--gutter))">
+    <div class="reveal center stack gap-m" style="align-items:center;margin-bottom:50px">
+      <p class="eyebrow">Due strutture diverse</p>
+      <h2 class="h-lg" id="confronto-titolo">Quale fa <em>per te?</em></h2>
+      <p class="small" style="max-width:560px">Piscina e spa si trovano all’Asterias Residence. Le Palace Suites sono un indirizzo separato, in un palazzo storico della Marina.</p>
+    </div>
+    <div class="versus-scroll reveal" role="region" aria-label="Tabella di confronto tra le due strutture" tabindex="0">
+      <table class="versus">
+        <caption>Asterias Residence e Asterias Palace Suites a confronto</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><a href="residence.html">{{ img('logo-residence', alt='Asterias Residence') }}</a></th>
+            <th scope="col" class="pal"><a href="palace-suites.html">{{ img('logo-palace-suites', alt='Asterias Palace Suites') }}</a></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for label, res, pal in home.compare %}
+          <tr>
+            <th scope="row">{{ label }}</th>
+            <td>{{ res.replace('{residence_street}', site.residence.street) }}</td>
+            <td class="pal">{{ pal.replace('{palace_street}', site.palace.street) }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <td></td>
+            <td><a class="btn" href="residence.html">Scopri il Residence</a></td>
+            <td><a class="btn btn-wine" href="palace-suites.html">Scopri le Palace Suites</a></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="bg-sand section" aria-labelledby="sistemazioni-titolo">
+  <h2 class="sr-only" id="sistemazioni-titolo">Le sistemazioni</h2>
+  <div class="wrap split">
+    <div class="roomlist reveal">
+      <h3 class="eyebrow">Asterias Residence</h3>
+      <ul>
+        {% for key, r in rooms.items() %}
+        <li><a href="{{ r.out }}"><span><span class="roomlist__name">{{ r.get("home_name") or r.name }}</span><span class="roomlist__meta">{{ r.home_guests }}</span></span><span class="roomlist__price">da € [prezzo]</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+    <div class="roomlist roomlist--pal reveal">
+      <h3 class="eyebrow">Asterias Palace Suites</h3>
+      <ul>
+        {% for r in home.palace_rooms %}
+        <li><a href="palace-suites.html#camere"><span><span class="roomlist__name">{{ r.name }}</span><span class="roomlist__meta">{{ r.guests }} · {{ r.count }}</span></span><span class="roomlist__price">da € [prezzo]</span></a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section pb-0" aria-labelledby="ragioni-titolo">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <h2 class="h-xl" id="ragioni-titolo">Tre ragioni <em>per restare</em></h2>
+      <p>Scorri: le esperienze si sovrappongono come le pagine di un diario di viaggio.</p>
+    </div>
+    {% for c in home.stack %}
+    <article class="stk stk--{{ c.theme }}" style="--top:{{ 90 + loop.index0 * 30 }}px">
+      <div class="stk__media">{{ img(c.img, alt=c.alt, sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+      <div class="stk__body">
+        <span class="stk__n" aria-hidden="true">{{ c.n }}</span>
+        <p class="cap stk__kicker">{{ c.kicker }}</p>
+        <h3 class="stk__title">{{ c.title }}</h3>
+        <p class="stk__text">{{ c.text }}</p>
+        <p class="stk__price">{{ c.price }}</p>
+        <a class="link-u" href="{{ c.href }}">{{ c.cta }}</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="day dark" aria-labelledby="giornata-titolo">
+  <div class="head-row reveal">
+    <div class="stack gap-s">
+      <p class="eyebrow">Una giornata ad Asterias</p>
+      <h2 class="h-xl" id="giornata-titolo">Dall’alba <em>al tramonto</em></h2>
+    </div>
+    <div class="day__nav">
+      <button class="day__btn" type="button" aria-label="Momento precedente" aria-controls="giornata" data-track-prev><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M11 3L5 9l6 6" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="day__btn day__btn--next" type="button" aria-label="Momento successivo" aria-controls="giornata" data-track-next><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M7 3l6 6-6 6" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+  <ul class="track" id="giornata" tabindex="0" aria-label="Una giornata ad Asterias, dalle 8:30 alle 20:30" data-track>
+    {% for d in home.day %}
+    <li class="daycard">
+      <div class="daycard__media">{{ img(d.img, alt='', sizes='(max-width: 900px) 80vw, 400px', max_w=1024) }}<span class="daycard__time">{{ d.time }}</span></div>
+      <p class="label">{{ d.tag }}</p>
+      <h3 class="daycard__title">{{ d.title }}</h3>
+      <p>{{ d.text }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="mappa-titolo">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <h2 class="h-xl" id="mappa-titolo">Tutto <em>a due passi</em></h2>
+      <p>Tocca un punto sulla mappa per scoprire cosa c’è vicino. Mappa illustrativa, non in scala.</p>
+    </div>
+    <div class="map-wrap reveal" data-map>
+      <div class="map">
+        <svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M1600 60 C1400 130 1260 270 1150 350 C1010 450 880 420 780 480 C690 530 630 560 570 640 C470 770 270 820 0 920 L0 1000 L1600 1000 Z" fill="#EDE3D1"/><path d="M1600 60 C1400 130 1260 270 1150 350 C1010 450 880 420 780 480 C690 530 630 560 570 640 C470 770 270 820 0 920" fill="none" stroke="#B9A887" stroke-width="3" stroke-dasharray="2 10"/><text x="300" y="300" font-family="Cormorant Garamond, serif" font-style="italic" font-size="64" fill="#7FA3AE">Mar Tirreno</text><text x="1180" y="860" font-family="Jost, sans-serif" font-size="26" letter-spacing="8" fill="#B9A887">PIZZO</text></svg>
+        <span class="cap map__airport">↗ Aeroporto di Lamezia · 25 km</span>
+        {% for p in home.pins %}
+        <button class="pinbtn" type="button" style="--x:{{ p.x }};--y:{{ p.y }};--c:{{ p.color }}" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="luogo" data-pin="{{ loop.index0 }}">
+          <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">{{ p.name }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% set p0 = home.pins[0] %}
+      <aside class="place" id="luogo" aria-live="polite" aria-label="Il luogo selezionato">
+        {{ img(p0.img, alt=p0.name, cls='place__img', sizes='(max-width: 900px) 100vw, 420px', max_w=1024, data_place_img=True) }}
+        <div class="place__body">
+          <p class="label" data-place="kind">{{ p0.kind }}</p>
+          <h3 class="place__name" data-place="name">{{ p0.name }}</h3>
+          <p class="place__text" data-place="text">{{ p0.text }}</p>
+          <a class="link-u" href="{{ p0.href }}" data-place="link">{{ p0.cta }}</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+<script type="application/json" id="luoghi">{{ pins_json() }}</script>
+
+{% include 'partials/perks.html' %}
+
+<section class="reviews" aria-labelledby="recensioni-titolo">
+  <span class="reviews__mark" aria-hidden="true">“</span>
+  <div class="reviews__body reveal">
+    <h2 class="eyebrow sm" id="recensioni-titolo">Dicono di noi · [Voto medio] su Google · [Voto medio] su Booking.com</h2>
+    <figure class="stack gap-m">
+      <blockquote><p>[Inserire una recensione reale di un ospite]</p></blockquote>
+      <figcaption class="cap sm" style="color:var(--muted)">[Nome ospite] · [Fonte]</figcaption>
+    </figure>
+    <a class="btn" href="offerte.html">Vedi le offerte del momento</a>
+  </div>
+</section>
+{% endblock %}

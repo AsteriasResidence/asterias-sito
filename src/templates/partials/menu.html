@@ -1,0 +1,34 @@
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu__head">
+    <a class="brand" href="index.html" aria-label="Asterias Residence e Palace Suites – home">
+      {{ img('logo-residence', alt='', cls='logo logo-res', loading='eager') }}<span class="brand__sep" aria-hidden="true"></span>{{ img('logo-palace-suites', alt='', cls='logo logo-pal', loading='eager') }}
+    </a>
+    <button class="round-btn" type="button" aria-label="Chiudi il menu" data-menu-close>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#FFFFFF" stroke-width="1.6"/></svg>
+    </button>
+  </div>
+  <nav aria-label="Menu principale">
+    <div class="menu__group">
+      <a class="menu__big" href="residence.html"{% if page.out == 'residence.html' %} aria-current="page"{% endif %}>Asterias Residence</a>
+      <div class="menu__subs">
+        <a class="menu__sub" href="residence.html">Camere</a>
+        <a class="menu__sub" href="servizi.html"{% if page.out == 'servizi.html' %} aria-current="page"{% endif %}>Piscina</a>
+        <a class="menu__sub" href="spa.html"{% if page.out == 'spa.html' %} aria-current="page"{% endif %}>Spa privata</a>
+      </div>
+    </div>
+    <div class="menu__group">
+      <a class="menu__big" href="palace-suites.html"{% if page.out == 'palace-suites.html' %} aria-current="page"{% endif %}>Asterias Palace Suites</a>
+      <div class="menu__subs"><a class="menu__sub menu__sub--gold" href="palace-suites.html#camere">Il palazzo e le 10 camere</a></div>
+    </div>
+    <div class="menu__group menu__group--list">
+      {% for href, label in [('escursioni.html', 'Escursioni in barca'), ('offerte.html', 'Offerte'), ('contatti.html', 'Dove siamo & contatti')] %}
+      <a class="menu__big" href="{{ href }}"{% if page.out == href %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+  <div class="menu__foot">
+    <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
+    <a class="btn btn-ghost" href="{{ wa() }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+    <p class="menu__meta">Chiamaci: <a href="{{ tel(site.phone) }}">{{ site.phone }}</a></p>
+  </div>
+</div>

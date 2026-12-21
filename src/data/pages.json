@@ -1,0 +1,263 @@
+[
+ {
+  "out": "index.html",
+  "template": "pages/index.html",
+  "nav": "home",
+  "title": "Asterias Residence & Palace Suites · Pizzo Marina, Costa degli Dei",
+  "description": "Asterias Residence con piscina e spa a 50 m dal mare e Asterias Palace Suites in un palazzo storico della Marina di Pizzo. Prenota sul sito al miglior prezzo.",
+  "og": "barca-sul-mare",
+  "css": [
+   "css/home.css",
+   "css/story.css"
+  ]
+ },
+ {
+  "out": "residence.html",
+  "template": "pages/residence.html",
+  "nav": "residence",
+  "title": "Asterias Residence · Monolocali con piscina e spa a Pizzo",
+  "description": "15 monolocali con angolo cottura, piscina, giardino, bar e spa privata a 50 metri dalla spiaggia di Pizzo. Colazione a buffet con la tariffa B&B.",
+  "og": "residence-piscina",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    ""
+   ]
+  ],
+  "hero": "colazione-in-giardino"
+ },
+ {
+  "out": "palace-suites.html",
+  "template": "pages/palace-suites.html",
+  "nav": "palace",
+  "theme": "palace",
+  "title": "Asterias Palace Suites · Camere in un palazzo storico a Pizzo Marina",
+  "description": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina di Pizzo: fronte mare o con vista sul Castello Murat. Richiedi la disponibilità su WhatsApp.",
+  "og": "pizzo-panorama",
+  "crumbs": [
+   [
+    "Asterias Palace Suites",
+    ""
+   ]
+  ],
+  "hero": "pizzo-panorama"
+ },
+ {
+  "out": "monolocale.html",
+  "template": "pages/room.html",
+  "room": "monolocale",
+  "nav": "residence",
+  "title": "Monolocale · Asterias Residence, Pizzo",
+  "description": "Monolocale dell’Asterias Residence a Pizzo: letto matrimoniale, angolo cottura attrezzato e bagno privato, con piscina e spa e il mare a 50 metri.",
+  "og": "monolocale",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Monolocale",
+    ""
+   ]
+  ],
+  "hero": "monolocale"
+ },
+ {
+  "out": "monolocale-superior.html",
+  "template": "pages/room.html",
+  "room": "superior",
+  "nav": "residence",
+  "title": "Monolocale Superior · Asterias Residence, Pizzo",
+  "description": "Monolocale Superior per 4 persone all’Asterias Residence di Pizzo: matrimoniale e divano letto, cucina completa, piscina e mare a 50 metri.",
+  "og": "monolocale-superior",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Monolocale Superior",
+    ""
+   ]
+  ],
+  "hero": "monolocale-superior"
+ },
+ {
+  "out": "superior-patio.html",
+  "template": "pages/room.html",
+  "room": "patio",
+  "nav": "residence",
+  "title": "Superior con patio · Asterias Residence, Pizzo",
+  "description": "Superior con patio privato arredato all’Asterias Residence di Pizzo: fino a 4 persone, angolo cottura, piscina e bar a due passi, mare a 50 metri.",
+  "og": "superior-patio",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Superior con patio",
+    ""
+   ]
+  ],
+  "hero": "superior-patio"
+ },
+ {
+  "out": "suite.html",
+  "template": "pages/room.html",
+  "room": "suite",
+  "nav": "residence",
+  "title": "Suite · Asterias Residence, Pizzo",
+  "description": "Suite in mansarda all’Asterias Residence di Pizzo con vasca idromassaggio e cromoterapia in camera, balcone e prosecco di benvenuto.",
+  "og": "suite-terrazzo",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Suite",
+    ""
+   ]
+  ],
+  "hero": "suite-terrazzo"
+ },
+ {
+  "out": "spa.html",
+  "template": "pages/spa.html",
+  "nav": "spa",
+  "title": "Spa privata · Asterias Residence, Pizzo",
+  "description": "La spa privata dell’Asterias Residence a Pizzo: piscina idromassaggio, sauna, bagno turco e doccia emozionale, su prenotazione dalle 9 alle 21.",
+  "og": "spa-sauna",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Spa privata",
+    ""
+   ]
+  ],
+  "hero": "spa-relax"
+ },
+ {
+  "out": "servizi.html",
+  "template": "pages/servizi.html",
+  "nav": "servizi",
+  "title": "Piscina e servizi · Asterias Residence, Pizzo",
+  "description": "Piscina con solarium, giardino, bar, parcheggio gratuito, colazione in giardino e teli mare: tutti i servizi dell’Asterias Residence a Pizzo.",
+  "og": "residence-piscina",
+  "crumbs": [
+   [
+    "Asterias Residence",
+    "residence.html"
+   ],
+   [
+    "Piscina & servizi",
+    ""
+   ]
+  ],
+  "hero": "piscina-relax"
+ },
+ {
+  "out": "escursioni.html",
+  "template": "pages/escursioni.html",
+  "nav": "escursioni",
+  "title": "Escursione in barca sulla Costa degli Dei · Asterias, Pizzo",
+  "description": "Escursione privata in barca di 4 ore lungo la Costa degli Dei: da Vibo Marina a Pizzo, Briatico, Zambrone e Tropea, fino a 5 persone.",
+  "og": "barca-costa-degli-dei",
+  "crumbs": [
+   [
+    "Escursioni in barca",
+    ""
+   ]
+  ],
+  "hero": "barca-costa-degli-dei"
+ },
+ {
+  "out": "offerte.html",
+  "template": "pages/offerte.html",
+  "nav": "offerte",
+  "title": "Offerte riservate al sito · Asterias, Pizzo",
+  "description": "Le offerte riservate a chi prenota sul sito ufficiale di Asterias Residence e Palace Suites a Pizzo, con codice sconto per gli iscritti alla newsletter.",
+  "og": "pizzo-panorama",
+  "crumbs": [
+   [
+    "Offerte",
+    ""
+   ]
+  ],
+  "hero": "pizzo-panorama"
+ },
+ {
+  "out": "contatti.html",
+  "template": "pages/contatti.html",
+  "nav": "contatti",
+  "title": "Dove siamo e contatti · Asterias, Pizzo Marina",
+  "description": "Indirizzi, telefono, WhatsApp ed email di Asterias Residence e Asterias Palace Suites a Pizzo Marina, con le distanze da aeroporto, castello e spiaggia.",
+  "og": "giardino-bar",
+  "crumbs": [
+   [
+    "Dove siamo & contatti",
+    ""
+   ]
+  ],
+  "hero": "giardino-bar"
+ },
+ {
+  "out": "prenota.html",
+  "template": "pages/prenota.html",
+  "nav": "prenota",
+  "title": "Prenota il tuo soggiorno a Pizzo · Asterias",
+  "description": "Prenota il soggiorno a Pizzo sul sito ufficiale: disponibilità in tempo reale, miglior prezzo garantito, preventivi su misura e assistenza su WhatsApp.",
+  "og": "camera-vista-mare",
+  "crumbs": [
+   [
+    "Prenota",
+    ""
+   ]
+  ],
+  "hero": "camera-vista-mare"
+ },
+ {
+  "out": "cookie-policy.html",
+  "template": "pages/cookie-policy.html",
+  "nav": "",
+  "title": "Cookie policy · Asterias Residence & Palace Suites",
+  "description": "Quali cookie e strumenti simili usa il sito di Asterias Residence e Asterias Palace Suites, a cosa servono e come cambiare la tua scelta.",
+  "og": "barca-sul-mare",
+  "crumbs": [
+   [
+    "Cookie policy",
+    ""
+   ]
+  ],
+  "plain": true
+ },
+ {
+  "out": "privacy.html",
+  "template": "pages/privacy.html",
+  "nav": "",
+  "title": "Privacy · Asterias Residence & Palace Suites",
+  "description": "Come Asterias Residence e Asterias Palace Suites trattano i dati di chi scrive, chiama o chiede un preventivo, e quali sono i tuoi diritti.",
+  "og": "barca-sul-mare",
+  "crumbs": [
+   [
+    "Privacy",
+    ""
+   ]
+  ],
+  "plain": true
+ },
+ {
+  "out": "404.html",
+  "template": "pages/404.html",
+  "nav": "",
+  "title": "Pagina non trovata · Asterias",
+  "description": "La pagina che cerchi non esiste o è stata spostata.",
+  "og": "barca-sul-mare",
+  "plain": true,
+  "sitemap": false
+ }
+]

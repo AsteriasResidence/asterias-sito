@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block main %}
+{% call m.hero(page, h=680, pb=130, pos='center 60%') %}
+<h1 class="display rise" id="titolo">Residence con spa <em>sul mare di Pizzo</em></h1>
+{% endcall %}
+
+{% include 'partials/booking.html' %}
+
+<section class="section" aria-label="La struttura">
+  <div class="wrap split">
+    <div class="stack gap-l reveal" style="flex:1.4 1 520px">
+      <p class="lead">15 monolocali moderni, comodi e accoglienti, a soli 50 metri dalla spiaggia. Tra un tuffo in mare e uno in piscina, un drink al bar e un momento di pace in giardino.</p>
+      <p class="text">Ogni mattina ti aspetta una colazione a buffet servita nel verde, con torte fatte in casa e sfizi salati. C’è anche il parcheggio, comodo e riservato, e la spa per chiudere la giornata.</p>
+    </div>
+    <dl class="facts reveal" style="flex:1 1 320px">
+      {% for k, v in [('Spiaggia', '50 m'), ('Castello Murat', '400 m'), ('Chiesa di Piedigrotta', '3 km'), ('Aeroporto Lamezia', '25 km')] %}
+      <div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section pt-0" aria-labelledby="sistemazioni">
+  <div class="wrap">
+    <h2 class="h-lg reveal" id="sistemazioni" style="margin-bottom:50px">Scegli la tua <em>sistemazione</em></h2>
+    <ul class="grid-cards" style="list-style:none;margin:0;padding:0">
+      {% for key, r in rooms.items() %}
+      <li class="room-card reveal">
+        <a class="card__media" href="{{ r.out }}" tabindex="-1" aria-hidden="true">{{ img(r.hero, alt='', cls='ratio-45', sizes='(max-width: 900px) 100vw, 25vw', max_w=1024) }}</a>
+        <p class="eyebrow sm">{{ r.guests }}</p>
+        <h3 class="room-card__name"><a href="{{ r.out }}">{{ r.name }}</a></h3>
+        <p class="small">{{ r.card_desc }}</p>
+        <p class="small"><strong>da € [prezzo]</strong> a notte</p>
+        <div class="btn-row">
+          <a class="btn btn-sm" href="prenota.html">Prenota</a>
+          <a class="link-u sm self-center" href="{{ r.out }}" aria-label="Dettagli: {{ r.name }}">Dettagli</a>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="feature dark reveal" aria-labelledby="ospiti">
+  {{ img('residence-bar-giardino', cls='feature__img', sizes='(max-width: 900px) 100vw, 55vw') }}
+  <div class="feature__body">
+    <p class="eyebrow">Per i nostri ospiti</p>
+    <h2 class="h-md" id="ospiti">Piscina, giardino <em>e colazione</em></h2>
+    <ul class="rules single">
+      {% for t in ['Colazione dolce e salata in giardino (tariffa B&B)', 'Piscina esterna con lettini e ombrelloni', 'Parcheggio gratuito e Wi‑Fi', 'Ombrelloni e teli mare per la spiaggia'] %}
+      <li>{{ t }}</li>
+      {% endfor %}
+    </ul>
+    <a class="link-u self-start" href="servizi.html">Tutti i servizi</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="esclusivi">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <h2 class="h-md" id="esclusivi">Solo all’Asterias Residence: <em>piscina e spa</em></h2>
+      <p>Sono servizi di questa struttura, in {{ site.residence.street }}. Le Palace Suites sono un indirizzo diverso, alla Marina.</p>
+    </div>
+    <div class="grid-2">
+      <a class="tile reveal" href="servizi.html">
+        {{ img('residence-piscina', sizes='(max-width: 900px) 100vw, 50vw') }}
+        <span class="tile__body">
+          <span class="cap sm">Inclusa nel soggiorno</span>
+          <span class="tile__title">La piscina</span>
+          <span class="small" style="color:#E4ECEF">Solarium con lettini e ombrelloni, giardino e bar.</span>
+        </span>
+      </a>
+      <a class="tile reveal" href="spa.html">
+        {{ img('spa-sauna', alt='La sauna della spa dell’Asterias Residence', sizes='(max-width: 900px) 100vw, 50vw') }}
+        <span class="tile__body">
+          <span class="cap sm">Su prenotazione · €70 per gli ospiti</span>
+          <span class="tile__title">La spa privata</span>
+          <span class="small" style="color:#E4ECEF">Idromassaggio, sauna, bagno turco e doccia emozionale.</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% include 'partials/perks.html' %}
+{% endblock %}

@@ -1,0 +1,39 @@
+<section class="perks" aria-labelledby="perks-titolo">
+  <div class="perks__inner">
+    <div class="perks__intro reveal">
+      <p class="eyebrow">Prenota direttamente</p>
+      <h2 class="h-lg" id="perks-titolo">Sul sito ufficiale <em>conviene sempre</em></h2>
+      <p class="text">Niente intermediari: prenoti con noi, al prezzo migliore, e ci trovi su WhatsApp per qualsiasi richiesta prima e durante il soggiorno.</p>
+      <div class="compare-box">
+        <table class="compare">
+          <caption>Prenotare sul sito ufficiale o sui portali</caption>
+          <thead>
+            <tr><td></td><th scope="col" class="is-us">Sito ufficiale</th><th scope="col" class="is-them">Portali</th></tr>
+          </thead>
+          <tbody>
+            {% for row in home.perks_compare %}
+            <tr>
+              <th scope="row">{{ row }}</th>
+              <td><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#9A4E36" stroke-width="1.8"/></svg><span class="sr-only">Sì</span></td>
+              <td><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 10h8" stroke="#8A9499" stroke-width="1.6"/></svg><span class="sr-only">No</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div class="btn-row">
+        <a class="btn" href="prenota.html">Prenota al miglior prezzo</a>
+        <a class="btn btn-outline" href="{{ wa() }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
+      </div>
+    </div>
+    <ul class="perks__grid">
+      {% for title, text in home.perks %}
+      <li class="lift">
+        {{ m.check_circle() }}
+        <h3>{{ title }}</h3>
+        <p>{{ text }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>

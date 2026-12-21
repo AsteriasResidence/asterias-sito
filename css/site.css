@@ -134,9 +134,12 @@ button{cursor:pointer}
 .topbar strong{font-weight:500}
 .topbar a{color:var(--terra);font-size:11px}
 .topbar a:hover{color:var(--navy)}
-.nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 28px;padding:22px var(--gutter) 34px}
-.nav__group{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;flex:1 1 360px;margin:0;padding:0;list-style:none}
-.nav__group--end{justify-content:flex-end;gap:8px 24px}
+/* menu completo da 1200 px: tre colonne, marchio sempre al centro */
+.nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:20px 32px;padding:22px var(--gutter) 34px}
+.nav__group{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px;margin:0;padding:0;list-style:none}
+.nav__group--end{justify-content:flex-end;gap:10px 24px}
+.nav .navlink{font-size:11.5px;letter-spacing:.18em}
+@media (max-width:1599px){.nav__group:not(.nav__group--end){display:grid;grid-template-columns:repeat(2,max-content);justify-content:start}}
 .navlink{display:inline-block;color:#FFFFFF;padding:6px 0;border-bottom:1px solid transparent;transition:border-color .25s var(--ease)}
 .navlink:hover{color:#FFFFFF;border-bottom-color:#FFFFFF}
 .navlink[aria-current="page"],.navlink.is-section{border-bottom-color:var(--peach)}
@@ -160,8 +163,9 @@ button{cursor:pointer}
 .subnav__label{color:var(--sky)}
 .subnav--palace .subnav__label{color:var(--gold-2)}
 @media (min-width:901px){.m-only{display:none!important}}
-@media (max-width:900px){
-  .nav,.d-only{display:none!important}
+@media (max-width:900px){.d-only{display:none!important}}
+@media (max-width:1199px){
+  .nav{display:none!important}
   .mnav{display:flex}
 }
 /* menu a tutto schermo (telefono) */
@@ -182,7 +186,7 @@ button{cursor:pointer}
 .menu__foot .btn{min-height:56px}
 .menu__meta{text-align:center;font-size:13px;color:var(--sky);margin-top:4px}
 .menu__meta a{color:inherit}
-@media (min-width:901px){.menu{display:none!important}}
+@media (min-width:1200px){.menu{display:none!important}}
 .no-scroll{overflow:hidden}
 /* barra fissa in basso (telefono) */
 .mbar{display:none;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:150;gap:10px;align-items:center}

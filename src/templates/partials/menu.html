@@ -21,7 +21,7 @@
       <div class="menu__subs"><a class="menu__sub menu__sub--gold" href="palace-suites.html#camere">Il palazzo e le 10 camere</a></div>
     </div>
     <div class="menu__group menu__group--list">
-      {% for href, label in [('escursioni.html', 'Escursioni in barca'), ('offerte.html', 'Offerte'), ('contatti.html', 'Dove siamo & contatti')] %}
+      {% for href, label in [('spa.html', 'Spa'), ('escursioni.html', 'Escursioni in barca'), ('offerte.html', 'Offerte'), ('contatti.html', 'Dove siamo & contatti')] %}
       <a class="menu__big" href="{{ href }}"{% if page.out == href %} aria-current="page"{% endif %}>{{ label }}</a>
       {% endfor %}
     </div>

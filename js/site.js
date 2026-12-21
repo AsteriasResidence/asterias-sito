@@ -223,6 +223,24 @@
     pins.forEach((b) => b.addEventListener('click', () => pick(Number(b.dataset.pin))));
   }
 
+  /* ---------- Virtual tour: il tour Matterport si carica solo al clic ---------- */
+  $$('[data-vtour]').forEach((box) => {
+    const play = $('[data-vtour-play]', box);
+    const src = box.dataset.vtour;
+    if (!play || !src) return;
+    play.addEventListener('click', (e) => {
+      e.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.src = src;
+      frame.title = 'Tour virtuale 3D';
+      frame.allow = 'fullscreen; xr-spatial-tracking; autoplay';
+      frame.setAttribute('allowfullscreen', '');
+      box.append(frame);
+      box.classList.add('is-live');
+      frame.focus();
+    });
+  });
+
   /* ---------- Effetto 3D sulle schede (solo mouse, solo se il movimento è gradito) ---------- */
   if (window.matchMedia('(pointer: fine)').matches && !reduceMotion.matches) {
     $$('[data-tilt]').forEach((el) => {

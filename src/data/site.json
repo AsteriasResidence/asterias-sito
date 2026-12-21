@@ -35,5 +35,25 @@
   "cta": {
     "eyebrow": "Estate 2027 · prenotazioni aperte",
     "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime."
+  },
+  "prenotazioni_online": {
+    "_come_funziona": "stato = \"nascosta\": nessun pulsante, si prenota su WhatsApp · \"prova\": pulsanti visibili con la scritta In prova, le richieste restano sul telefono di chi prova · \"attiva\": le richieste arrivano nel Foglio Google (serve api_url, l'indirizzo che finisce con /exec)",
+    "spa": {
+      "nome": "spa",
+      "stato": "prova",
+      "cartella": "prenota-spa/",
+      "api_url": ""
+    },
+    "barca": {
+      "nome": "tour in barca",
+      "stato": "prova",
+      "cartella": "prenota-barca/",
+      "api_url": ""
+    }
+  },
+  "virtual_tour": {
+    "_come_funziona": "indirizzo Matterport del tour (pagina discover.matterport.com/space/... oppure my.matterport.com/show/?m=...)",
+    "residence": "https://discover.matterport.com/space/n6psPSFsbgb",
+    "palace": "https://discover.matterport.com/space/n6psPSFsbgb"
   }
 }

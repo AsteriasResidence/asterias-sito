@@ -20,7 +20,7 @@
       <div class="kv"><span>Ospiti dell’Asterias Residence</span><span class="serif" style="font-size:24px">€70</span></div>
       <div class="kv"><span>Ospiti esterni</span><span class="serif" style="font-size:24px">€80</span></div>
       <p class="note" style="color:var(--mist)">Prezzo per sessione. Prenotando il soggiorno sul sito, la spa ti costa meno.</p>
-      <a class="btn btn-light" href="{{ wa('Buongiorno, vorrei prenotare una fascia oraria nella spa dell’Asterias Residence per il giorno: ') }}" target="_blank" rel="noopener">Prenota la tua fascia oraria</a>
+      {{ m.book_online('spa', 'Buongiorno, vorrei prenotare una fascia oraria nella spa dell’Asterias Residence per il giorno: ', light=True) }}
       <a class="link-u sm self-center" href="prenota.html">Soggiorno + spa: verifica le date</a>
     </aside>
   </div>

@@ -19,6 +19,7 @@ src/
   img/                foto originali (da qui si generano le versioni leggere)
   templates/          struttura delle pagine (base, intestazione, piè di pagina, modulo di prenotazione…)
   build.py            costruisce il sito
+prenota-spa/, prenota-barca/  app di prenotazione della spa e del tour in barca (vedi sotto)
 css/site.css          stile comune a tutte le pagine (colori e misure in cima, nelle variabili)
 css/home.css, css/story.css   stile della sola home (e della storia da scorrere su Pizzo Marina)
 js/site.js            menu del telefono, modulo di prenotazione, carosello, mappa, moduli di contatto
@@ -49,6 +50,34 @@ Il sito non ha un server: quando un visitatore compila il modulo di **Contatti**
 controlla i campi e prepara il messaggio, che il visitatore invia con un clic **su WhatsApp o per email**.
 Per una newsletter vera (iscrizioni automatiche e codice sconto) andrà collegato un servizio come Brevo o Mailchimp.
 
+## Prenotazioni online di spa e tour in barca
+
+Le due app di prenotazione sono dentro il sito, ognuna nella sua cartella e indipendente dall'altra:
+`prenota-spa/` (percorso spa dell'Asterias Residence) e `prenota-barca/` (tour in barca).
+Ogni app ha la parte per i clienti e l'area gestore protetta da PIN (indirizzo dell'app + `#gestore`).
+
+In `src/data/site.json`, sezione `prenotazioni_online`, ogni app ha uno **stato**:
+
+| stato | cosa succede sul sito |
+|---|---|
+| `nascosta` | nessun pulsante "Prenota online": spa ed escursione si prenotano su WhatsApp |
+| `prova` | pulsanti visibili con la scritta *in prova*; l'app funziona ma le richieste restano sul telefono di chi prova |
+| `attiva` | pulsanti normali; le richieste arrivano nel Foglio Google del gestore (e per email) |
+
+**Per attivare un'app** (una alla volta, circa 5 minuti ciascuna):
+1. Seguire le istruzioni in cima a `prenota-spa/backend.txt` (o `prenota-barca/backend.txt`): Foglio Google → Apps Script → incollare il codice → `setup` → Esegui il deployment come App web, accesso "Chiunque".
+2. Copiare l'indirizzo che finisce con `/exec` in `api_url` e mettere `"stato": "attiva"`.
+3. `python3 src/build.py --check` e caricare su GitHub: il programma scrive l'indirizzo dentro l'app, aggiorna i pulsanti del sito e l'indirizzo pubblico usato dal QR code dell'area gestore.
+4. **Cambiare subito il PIN dell'area gestore** (all'inizio è 1234) dalle Impostazioni dell'app.
+
+I prezzi, gli orari, i tour e gli extra si cambiano dall'area gestore dell'app (non dal sito).
+
+## Virtual tour
+
+In `src/data/site.json`, sezione `virtual_tour`, c'è l'indirizzo Matterport di ogni struttura (per ora anche le Palace Suites usano il tour del Residence).
+Il tour compare nelle pagine Residence e Palace Suites e si carica solo quando il visitatore preme "Avvia il tour virtuale 3D";
+le pagine delle camere hanno il link "Esplora il virtual tour". Per cambiarlo basta incollare il nuovo indirizzo e rifare la build.
+
 ## Cookie
 
 - `js/cookie.js` mostra il banner (Accetta tutti / Rifiuta / Personalizza / X) a ogni nuova visita; `cookie-policy.html` è l'informativa, `privacy.html` la bozza dell'informativa privacy.
@@ -64,4 +93,5 @@ Per una newsletter vera (iscrizioni automatiche e codice sconto) andrà collegat
 4. In `src/data/site.json`: `base_url` con il nuovo indirizzo (es. `https://www.asteriasgroup.it/`) e `"indexable": true`.
    Poi `python3 src/build.py --check`: toglie `noindex` da tutte le pagine, apre `robots.txt` e aggiorna sitemap, link canonici e anteprime social.
 5. Registrare il sito in Google Search Console e inviare `sitemap.xml`.
-6. Prima del lancio: completare i segnaposto `[…]`, far verificare privacy e cookie policy a un consulente.
+6. Prima del lancio: completare i segnaposto `[…]`, far verificare privacy e cookie policy a un consulente,
+   decidere lo stato delle prenotazioni online di spa e barca (`attiva` oppure `nascosta`, non `prova`).

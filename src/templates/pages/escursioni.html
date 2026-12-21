@@ -21,7 +21,7 @@
       <div class="kv"><span>Persone</span><span>fino a 5</span></div>
       <div class="kv"><span>Partenza</span><span>Porto di Vibo Marina</span></div>
       <p class="note">Su prenotazione, in base alle condizioni meteo.</p>
-      <a class="btn btn-lg" href="{{ wa('Buongiorno, vorrei prenotare l’escursione in barca lungo la Costa degli Dei per il giorno: ') }}" target="_blank" rel="noopener">Prenota l’escursione</a>
+      {{ m.book_online('barca', 'Buongiorno, vorrei prenotare l’escursione in barca lungo la Costa degli Dei per il giorno: ') }}
       <a class="link-u sm self-center" href="contatti.html">Richiedi informazioni</a>
     </aside>
   </div>

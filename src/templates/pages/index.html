@@ -158,7 +158,10 @@
         <h3 class="stk__title">{{ c.title }}</h3>
         <p class="stk__text">{{ c.text }}</p>
         <p class="stk__price">{{ c.price }}</p>
-        <a class="link-u" href="{{ c.href }}">{{ c.cta }}</a>
+        <div class="link-row">
+          <a class="link-u" href="{{ c.href }}">{{ c.cta }}</a>
+          {% if c.get('book') and online(c.book).visible %}<a class="link-u" href="{{ online(c.book).url }}">Prenota online</a>{% endif %}
+        </div>
       </div>
     </article>
     {% endfor %}

@@ -109,7 +109,8 @@
    "cta": "Scopri la Spa",
    "img": "spa-sauna",
    "alt": "Ospite in sauna",
-   "theme": "sand"
+   "theme": "sand",
+   "book": "spa"
   },
   {
    "n": "02",
@@ -121,7 +122,8 @@
    "cta": "Scopri l’escursione",
    "img": "barca-costa-degli-dei",
    "alt": "Barca sul mare blu",
-   "theme": "navy"
+   "theme": "navy",
+   "book": "barca"
   },
   {
    "n": "03",
@@ -133,7 +135,8 @@
    "cta": "Tutti i servizi",
    "img": "colazione-buffet",
    "alt": "Colazione in giardino",
-   "theme": "light"
+   "theme": "light",
+   "book": ""
   }
  ],
  "day": [

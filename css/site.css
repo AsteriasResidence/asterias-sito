@@ -391,6 +391,34 @@ select.field{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/
 .legal-table tbody th{font-weight:400}
 .legal-table code{font-size:13.5px;background:var(--sand-2);padding:2px 6px}
 
+/* 9c · Prenotazioni online e virtual tour ----------------------------------- */
+.tag-test{display:inline-block;margin-left:8px;padding:3px 7px;border-radius:3px;background:var(--peach);color:var(--navy);font-size:9.5px;letter-spacing:.14em;line-height:1.2;vertical-align:middle}
+.note--test{padding:10px 12px;border-left:2px solid var(--peach);background:rgba(232,201,182,.18)}
+.note--test a{text-decoration:underline;text-underline-offset:3px}
+.link-row{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.xbook{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:32px}
+.xbook__item{background:#FFFFFF;display:flex;flex-direction:column;box-shadow:0 10px 30px rgba(15,42,58,.06)}
+.xbook__body{padding:30px 28px 32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.xbook__body .btn-row{margin-top:auto;padding-top:6px;align-items:center;gap:14px 24px}
+.xbook__title{font-family:var(--serif);font-size:34px;line-height:1.1}
+.vtour{position:relative;isolation:isolate;aspect-ratio:16/9;background:var(--navy);overflow:hidden}
+@media (max-width:700px){.vtour{aspect-ratio:4/5}}
+.vtour__poster{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.vtour::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 50%,rgba(8,24,34,.25),rgba(8,24,34,.6))}
+.vtour__play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:18px;color:#FFFFFF;font:500 12px/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;text-align:center;text-shadow:0 1px 12px rgba(8,24,34,.6);width:max-content;max-width:90%}
+.vtour__play:hover{color:#FFFFFF}
+.vtour__icon{width:92px;height:92px;border-radius:50%;background:rgba(244,239,230,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 40px rgba(8,24,34,.35);transition:transform .35s var(--ease),background-color .3s}
+.vtour__icon svg{margin-left:4px}
+.vtour__play:hover .vtour__icon,.vtour__play:focus-visible .vtour__icon{transform:scale(1.08);background:#FFFFFF}
+.vtour__play:focus-visible{outline:2px solid #FFFFFF;outline-offset:8px}
+.vtour__note{position:absolute;left:16px;right:16px;bottom:16px;text-align:center;font-size:13px;color:rgba(255,255,255,.88);text-shadow:0 1px 10px rgba(8,24,34,.6)}
+.vtour iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--navy)}
+.vtour.is-live::after,.vtour.is-live .vtour__poster,.vtour.is-live .vtour__play,.vtour.is-live .vtour__note{display:none}
+@media (prefers-reduced-motion:no-preference){
+  .vtour__poster{transition:transform 1.4s var(--ease)}
+  .vtour:hover .vtour__poster{transform:scale(1.03)}
+}
+
 /* 10 · Vantaggi del sito ufficiale ------------------------------------------ */
 .perks{background:var(--sand-2);color:var(--navy);padding:var(--sy) var(--gutter)}
 .perks__inner{max-width:1320px;margin:0 auto;display:flex;flex-wrap:wrap;gap:56px 72px}

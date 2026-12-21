@@ -213,6 +213,52 @@ def structured_data(page: dict) -> Markup:
     return Markup("\n".join(_ld(b) for b in blocks))
 
 
+# ── Prenotazioni online (spa e barca) e virtual tour ─────────────────────
+APPS = SITE["prenotazioni_online"]
+API_RE = re.compile(r"^https://script\.google\.com/macros/s/[^/]+/exec$")
+
+
+def online(key: str) -> dict:
+    """Stato del pulsante "Prenota online": nascosta, prova o attiva (vedi site.json)."""
+    a = APPS[key]
+    stato = a.get("stato", "nascosta")
+    return {"visible": stato in ("prova", "attiva"), "live": stato == "attiva", "test": stato == "prova",
+            "url": a["cartella"], "nome": a["nome"]}
+
+
+def tour(key: str) -> dict:
+    """Virtual tour Matterport: pagina pubblica e indirizzo da incorporare nel sito."""
+    url = SITE["virtual_tour"].get(key, "")
+    m = re.search(r"(?:space/|[?&]m=)([A-Za-z0-9]+)", url)
+    if not m:
+        return {"url": "", "embed": ""}
+    return {"url": url, "embed": f"https://my.matterport.com/show/?m={m.group(1)}&play=1&lang=it&qs=1"}
+
+
+def build_apps() -> list[str]:
+    """Scrive nelle app di prenotazione l'indirizzo del Foglio Google, l'indirizzo pubblico e il noindex."""
+    notes = []
+    for key, a in APPS.items():
+        if key.startswith("_"):
+            continue
+        path = ROOT / a["cartella"] / "index.html"
+        text = path.read_text(encoding="utf-8")
+        api = a.get("api_url", "").strip()
+        if api and not API_RE.match(api):
+            notes.append(f"{key}: api_url non valido (deve iniziare con https://script.google.com/macros/s/ e finire con /exec)")
+            api = ""
+        if a.get("stato") == "attiva" and not api:
+            notes.append(f"{key}: è \"attiva\" ma manca api_url, quindi l'app resta in modalità prova")
+        public = SITE["base_url"] + a["cartella"]
+        new = re.sub(r'API_URL: "[^"]*"', f'API_URL: "{api}"', text, count=1)
+        new = re.sub(r'PUBLIC_URL: "[^"]*"', f'PUBLIC_URL: "{public}"', new, count=1)
+        robots = "index, follow" if SITE["indexable"] and a.get("stato") == "attiva" else "noindex, nofollow"
+        new = re.sub(r'<meta name="robots" content="[^"]*">', f'<meta name="robots" content="{robots}">', new, count=1)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+    return notes
+
+
 def asset_version(path: str) -> str:
     p = ROOT / path
     return path + "?v=" + hashlib.sha1(p.read_bytes()).hexdigest()[:8]
@@ -226,7 +272,7 @@ def build_pages() -> list[dict]:
     env.filters["street_name"] = street_name
     env.globals.update(site=SITE, rooms=ROOMS, home=HOME, img=img, preload=preload, img_url=img_url,
                        og_image=og_image, alt_of=alt_of, wa=wa, tel=tel, v=asset_version, year=today.year,
-                       pins_json=pins_json, structured_data=structured_data,
+                       pins_json=pins_json, structured_data=structured_data, online=online, tour=tour,
                        pages={p["out"]: p for p in PAGES})
     built = []
     for page in PAGES:
@@ -250,6 +296,9 @@ def build_meta(pages: list[dict]) -> None:
     for p in urls:
         loc = base + ("" if p["out"] == "index.html" else p["out"])
         sm.append(f"  <url><loc>{html.escape(loc)}</loc><lastmod>{today}</lastmod></url>")
+    for key, a in APPS.items():
+        if not key.startswith("_") and a.get("stato") == "attiva":
+            sm.append(f"  <url><loc>{html.escape(base + a['cartella'])}</loc><lastmod>{today}</lastmod></url>")
     sm.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(sm) + "\n", encoding="utf-8")
     robots = ("User-agent: *\nAllow: /\n\nSitemap: " + base + "sitemap.xml\n") if SITE["indexable"] \
@@ -293,6 +342,8 @@ def main() -> int:
     build_images()
     pages = build_pages()
     build_meta(pages)
+    for note in build_apps():
+        print("  ! prenotazioni " + note)
     print(f"Costruite {len(pages)} pagine, {sum(len(r['variants']) for r in REG.values())} immagini WebP.")
     if "--check" in sys.argv:
         return 1 if check(pages) else 0

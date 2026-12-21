@@ -49,6 +49,8 @@
     <nav aria-label="Informazioni">
       <p class="label">Informazioni</p>
       <a class="flink" href="prenota.html">Prenota</a>
+      {% if online('spa').visible %}<a class="flink" href="{{ online('spa').url }}">Prenota la spa</a>{% endif %}
+      {% if online('barca').visible %}<a class="flink" href="{{ online('barca').url }}">Prenota il tour in barca</a>{% endif %}
       <a class="flink" href="contatti.html">Dove siamo &amp; contatti</a>
       <a class="flink" href="{{ site.instagram }}" target="_blank" rel="noopener">Instagram</a>
       <a class="flink" href="{{ site.facebook }}" target="_blank" rel="noopener">Facebook</a>

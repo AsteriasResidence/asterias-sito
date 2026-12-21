@@ -40,3 +40,43 @@
   </div>
 </section>
 {%- endmacro %}
+
+
+{# Pulsanti di prenotazione per spa e barca: online (se attiva o in prova) oppure WhatsApp #}
+{% macro book_online(key, wa_text, light=False) -%}
+{% set o = online(key) %}
+{% if o.visible %}
+<a class="btn btn-lg{% if light %} btn-light{% endif %}" href="{{ o.url }}">Prenota online{% if o.test %} <span class="tag-test">in prova</span>{% endif %}</a>
+<a class="btn btn-outline" href="{{ wa(wa_text) }}" target="_blank" rel="noopener">Oppure scrivici su WhatsApp</a>
+{% if o.test %}<p class="note note--test">La prenotazione online della {{ o.nome }} è in prova: le richieste non arrivano ancora alla struttura. Per prenotare scrivici su WhatsApp.</p>{% endif %}
+{% else %}
+<a class="btn btn-lg{% if light %} btn-light{% endif %}" href="{{ wa(wa_text) }}" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+{% endif %}
+{%- endmacro %}
+
+{# Virtual tour Matterport: si carica solo quando il visitatore lo avvia (niente servizi esterni prima del clic) #}
+{% macro vtour(key, poster, text) -%}
+{% set t = tour(key) %}
+{% if t.url %}
+<section class="section vtour-sec" id="tour-virtuale" aria-labelledby="vt-titolo">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <div class="stack gap-s">
+        <p class="eyebrow">Visita virtuale</p>
+        <h2 class="h-lg" id="vt-titolo">{{ caller() }}</h2>
+      </div>
+      <p>{{ text }}</p>
+    </div>
+    <div class="vtour reveal" data-vtour="{{ t.embed }}">
+      {{ img(poster, alt='', cls='vtour__poster', sizes='(max-width: 1400px) 100vw, 1320px') }}
+      <a class="vtour__play" href="{{ t.url }}" target="_blank" rel="noopener" data-vtour-play>
+        <span class="vtour__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9 5.5v17l14-8.5z" fill="#0F2A3A"/></svg></span>
+        <span>Avvia il tour virtuale 3D</span>
+      </a>
+      <p class="vtour__note">Il tour è fornito da Matterport e si carica solo quando lo avvii.</p>
+    </div>
+    <p class="mt-m"><a class="link-u sm" href="{{ t.url }}" target="_blank" rel="noopener">Apri il tour a schermo intero</a></p>
+  </div>
+</section>
+{% endif %}
+{%- endmacro %}

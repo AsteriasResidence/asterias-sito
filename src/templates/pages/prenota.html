@@ -32,6 +32,39 @@
   </div>
 </section>
 
+<section class="section pt-0" aria-labelledby="esperienze">
+  <div class="wrap">
+    <div class="head-row reveal">
+      <h2 class="h-lg" id="esperienze">Spa e tour <em>in barca</em></h2>
+      <p>Aggiungi al soggiorno un momento in spa o una giornata in mare: si prenotano a parte, anche se non dormi da noi.</p>
+    </div>
+    <ul class="xbook">
+      {% for key, slug, kicker, title, text, page_href, wa_text in [
+        ('spa', 'spa-relax', 'Asterias Residence · su prenotazione', 'Spa privata', 'Idromassaggio, sauna, bagno turco e doccia emozionale, tutta per voi nella fascia oraria che scegli.', 'spa.html', 'Buongiorno, vorrei prenotare una fascia oraria nella spa dell’Asterias Residence per il giorno: '),
+        ('barca', 'barca-costa-degli-dei', 'Per gli ospiti di entrambe le strutture', 'Tour in barca', 'Calette raggiungibili solo dal mare, tuffi e aperitivo a bordo lungo la Costa degli Dei.', 'escursioni.html', 'Buongiorno, vorrei prenotare l’escursione in barca lungo la Costa degli Dei per il giorno: ')] %}
+      {% set o = online(key) %}
+      <li class="xbook__item reveal">
+        {{ img(slug, alt='', cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 50vw', max_w=1024) }}
+        <div class="xbook__body">
+          <p class="eyebrow sm">{{ kicker }}</p>
+          <h3 class="xbook__title">{{ title }}</h3>
+          <p class="small">{{ text }}</p>
+          <div class="btn-row">
+            {% if o.visible %}
+            <a class="btn" href="{{ o.url }}">Prenota online{% if o.test %} <span class="tag-test">in prova</span>{% endif %}</a>
+            {% else %}
+            <a class="btn" href="{{ wa(wa_text) }}" target="_blank" rel="noopener">Prenota su WhatsApp</a>
+            {% endif %}
+            <a class="link-u sm self-center" href="{{ page_href }}">Scopri di più</a>
+          </div>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% if online('spa').test or online('barca').test %}<p class="note note--test mt-m">La prenotazione online di spa e tour in barca è in prova: le richieste non arrivano ancora alla struttura. Per prenotare scrivici su <a href="{{ wa() }}" target="_blank" rel="noopener">WhatsApp</a>.</p>{% endif %}
+  </div>
+</section>
+
 {% include 'partials/perks.html' %}
 
 <section class="section" aria-labelledby="faq">

@@ -20,6 +20,7 @@
         {% for f in room.features %}<li>{{ f }}</li>{% endfor %}
       </ul>
       {% if room.note %}<p class="note">{{ room.note }}</p>{% endif %}
+      {% if tour('residence').url %}<a class="link-u self-start" href="residence.html#tour-virtuale">Esplora il virtual tour</a>{% endif %}
     </div>
     <aside class="layout__aside info-card" aria-labelledby="prenota-camera">
       <p class="label" id="prenota-camera">Prenota questa sistemazione</p>

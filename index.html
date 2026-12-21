@@ -25,12 +25,12 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="img/barca-sul-mare-480.webp 480w, img/barca-sul-mare-768.webp 768w, img/barca-sul-mare-1024.webp 1024w, img/barca-sul-mare-1440.webp 1440w, img/barca-sul-mare-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=378744c4">
+<link rel="preload" as="image" imagesrcset="img/barca-sul-mare-480.webp 480w, img/barca-sul-mare-768.webp 768w, img/barca-sul-mare-1024.webp 1024w, img/barca-sul-mare-1440.webp 1440w, img/barca-sul-mare-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=5f8be5dd">
 <link rel="stylesheet" href="css/home.css?v=b63939b7">
 <link rel="stylesheet" href="css/story.css?v=38eed214">
 <script>try{if(sessionStorage.getItem('asterias_intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('asterias_intro','1')}catch(e){}</script>
 <script src="js/cookie.js?v=65967743" defer></script>
-<script src="js/site.js?v=0df733fb" defer></script>
+<script src="js/site.js?v=8d86b4ec" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Asterias Residence & Palace Suites", "url": "https://asteriasresidence.github.io/asterias-sito/", "inLanguage": "it"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Asterias Residence", "url": "https://asteriasresidence.github.io/asterias-sito/residence.html", "image": "https://asteriasresidence.github.io/asterias-sito/img/og/residence-piscina.jpg", "telephone": "+393337979883", "email": "appartamentopettinato@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pizzo", "addressRegion": "VV", "addressCountry": "IT", "streetAddress": "Viale Martiri d’Ungheria 1–5", "postalCode": "89812"}, "numberOfRooms": 15, "sameAs": ["https://www.instagram.com/asterias_residence", "https://www.facebook.com/asteriasresidence"], "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "Piscina esterna", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Spa privata", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Parcheggio gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Wi-Fi gratuito", "value": true}, {"@type": "LocationFeatureSpecification", "name": "Giardino e bar", "value": true}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LodgingBusiness", "name": "Asterias Palace Suites", "url": "https://asteriasresidence.github.io/asterias-sito/palace-suites.html", "image": "https://asteriasresidence.github.io/asterias-sito/img/og/pizzo-panorama.jpg", "telephone": "+393337979883", "email": "appartamentopettinato@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Pizzo", "addressRegion": "VV", "addressCountry": "IT"}, "numberOfRooms": 10, "sameAs": ["https://www.instagram.com/asterias_residence", "https://www.facebook.com/asteriasresidence"]}</script>
@@ -371,7 +371,9 @@
         <h3 class="stk__title">Il calore, dopo il sale</h3>
         <p class="stk__text">Piscina idromassaggio, sauna, bagno turco, doccia emozionale e poltrona massaggiante: tutta per voi, su prenotazione, dalle 9 alle 21.</p>
         <p class="stk__price">€70 a sessione per gli ospiti · €80 per gli esterni</p>
-        <a class="link-u" href="spa.html">Scopri la Spa</a>
+        <div class="link-row">
+          <a class="link-u" href="spa.html">Scopri la Spa</a>
+<a class="link-u" href="prenota-spa/">Prenota online</a>        </div>
       </div>
     </article>
     <article class="stk stk--navy" style="--top:120px">
@@ -382,7 +384,9 @@
         <h3 class="stk__title">In barca lungo la Costa degli Dei</h3>
         <p class="stk__text">Quattro ore tra Pizzo, Briatico, Zambrone e Tropea: calette raggiungibili solo dal mare, tuffi e aperitivo a bordo.</p>
         <p class="stk__price">Escursione privata fino a 5 persone · €200</p>
-        <a class="link-u" href="escursioni.html">Scopri l’escursione</a>
+        <div class="link-row">
+          <a class="link-u" href="escursioni.html">Scopri l’escursione</a>
+<a class="link-u" href="prenota-barca/">Prenota online</a>        </div>
       </div>
     </article>
     <article class="stk stk--light" style="--top:150px">
@@ -393,7 +397,9 @@
         <h3 class="stk__title">Giornate che iniziano in giardino</h3>
         <p class="stk__text">Colazione dolce e salata tra gli alberi, piscina con lettini e ombrelloni, il bar con Tartufo di Pizzo e ’nduja. E per la spiaggia, ombrelloni e teli in omaggio.</p>
         <p class="stk__price">Parcheggio gratuito · navetta su richiesta</p>
-        <a class="link-u" href="servizi.html">Tutti i servizi</a>
+        <div class="link-row">
+          <a class="link-u" href="servizi.html">Tutti i servizi</a>
+        </div>
       </div>
     </article>
   </div>
@@ -627,7 +633,7 @@
     <nav aria-label="Informazioni">
       <p class="label">Informazioni</p>
       <a class="flink" href="prenota.html">Prenota</a>
-      <a class="flink" href="contatti.html">Dove siamo &amp; contatti</a>
+<a class="flink" href="prenota-spa/">Prenota la spa</a><a class="flink" href="prenota-barca/">Prenota il tour in barca</a>      <a class="flink" href="contatti.html">Dove siamo &amp; contatti</a>
       <a class="flink" href="https://www.instagram.com/asterias_residence" target="_blank" rel="noopener">Instagram</a>
       <a class="flink" href="https://www.facebook.com/asteriasresidence" target="_blank" rel="noopener">Facebook</a>
     </nav>

@@ -176,7 +176,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     </div>
     <div class="veduta reveal" data-map>
       <div class="veduta__foto">
-        <picture><source media="(max-width: 900px)" srcset="img/3d/veduta-m.webp" width="1000" height="1100"><img src="img/3d/veduta.webp" width="1920" height="1080" alt="Pizzo Marina al tramonto: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
+        <picture><source media="(max-width: 900px)" srcset="img/3d/veduta-m.webp" width="1320" height="1452"><img src="img/3d/veduta.webp" width="2400" height="1350" alt="Pizzo Marina al tramonto: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
         {% for p in home.pins if p.get('foto') %}
         <button class="pinbtn{% if p.x > 70 %} pinbtn--r{% endif %}{% if p.xm > 70 %} pinbtn--rm{% endif %}{% if p.y < 15 %} pinbtn--giu{% endif %}{% if p.ym < 17 or p.name == 'La spiaggia' %} pinbtn--gium{% endif %}{% if p.name == 'Asterias Palace Suites' %} pinbtn--su{% endif %}" type="button" style="--x:{{ p.x }}%;--y:{{ p.y }}%;--xm:{{ p.xm }}%;--ym:{{ p.ym }}%" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="luogo" data-pin="{{ home.pins.index(p) }}">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">{{ p.name }}</span>
@@ -207,7 +207,8 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
         <li>Rilievo laser (LiDAR) e ortofoto del 2012: Ministero dell’Ambiente, Geoportale Nazionale.</li>
         <li>Edifici e strade: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
         <li>Rilievi all’orizzonte: <span lang="en" translate="no">Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</span></li>
-        <li>Castello e lungomare dal mare: <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">“Pizzo - Vista della città vecchia”</a> di Benjamin Smith, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, adattata per la vista in rilievo e per la roccia dei versanti; anche la versione adattata è CC BY-SA 4.0.</li>
+        <li>Castello dal mare e Marina dall’alto: <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Marina.jpg" target="_blank" rel="noopener">“Pizzo - Marina”</a> e <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_dalla_Piazza_della_Repubblica.jpg" target="_blank" rel="noopener">“Pizzo - Vista dalla Piazza della Repubblica”</a> di Benjamin Smith, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, ritagliate e ridimensionate.</li>
+        <li>Roccia dei versanti: ricavata da <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">“Pizzo - Vista della città vecchia”</a> di Benjamin Smith; anche la versione adattata è CC BY-SA 4.0.</li>
         <li>Veduta aerea, Residence e Palazzo Vacatello: fotografie fornite dalle due strutture.</li>
       </ul>
     </details>

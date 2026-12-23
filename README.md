@@ -77,18 +77,19 @@ e indica il file e la voce da compilare. Appena il dato c'è, la parte torna vis
 
 ## La scena 3D
 
-La home si apre con un volo continuo su Pizzo Marina: veduta aerea → borgo e castello → Residence → tramonto → Palazzo → notte.
-Il paese è ricostruito da dati reali (rilievo laser, mappa, ortofoto) e a ogni tappa la camera entra in una fotografia vera, nel punto esatto
-da cui è stata scattata. `js/pizzo3d.js` disegna tutto dal vivo con WebGL2, senza librerie esterne, seguendo lo scorrimento della pagina.
-Le testate di Residence e Palace Suites usano le stesse fotografie in rilievo.
+La home si apre con un volo su Pizzo Marina in sette scene, sempre intere e nitide: veduta aerea → castello dal mare → la Marina dall'alto →
+Residence → il borgo al tramonto → Palazzo → la Marina all'ora blu. Le tre vedute aeree hanno la profondità vera (rilievo laser, mappa, ortofoto);
+le quattro fotografie si vedono come sono state scattate, alla piena definizione dello schermo. Lo scorrimento muove la camera dentro la scena;
+il passaggio alla scena dopo parte e finisce da solo, in un secondo: ovunque ci si fermi si vede una foto intera.
+`js/pizzo3d.js` disegna tutto dal vivo con WebGL2, senza librerie esterne. Le testate di Residence e Palace Suites usano le stesse fotografie.
 
-- **Testi della scena:** `src/templates/partials/volo.html`. `data-t="arrivo partenza"` dice per quale tratto del volo la camera resta sulla foto
-  mentre il testo attraversa lo schermo.
+- **Testi della scena:** `src/templates/partials/volo.html`. La fotografia di una tappa resta finché il suo testo è sullo schermo; `data-t="arrivo partenza"`
+  dice a quale tratto del volo corrisponde. Sul telefono il testo sta su un cartoncino chiaro, così la foto resta pulita.
 - **Percorso della camera:** in `js/pizzo3d.js`, funzione `direct`: posizione in metri, direzione, campo e ora del giorno per ogni punto.
 - **Se il dispositivo non regge il 3D**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le immagini fisse
   (`img/3d/apertura`, `tappa-…`). La qualità si adatta da sola alla velocità del dispositivo.
-- **Fonti e crediti:** in fondo alla mappa della home ("Da dove vengono il volo e questa veduta") e sotto il testo del castello. Vanno tenuti:
-  le licenze di OpenStreetMap (ODbL), Copernicus e della foto di Benjamin Smith (CC BY-SA 4.0) lo richiedono. Dettagli in `src/volo3d/README.md`.
+- **Fonti e crediti:** in fondo alla mappa della home ("Da dove vengono il volo e questa veduta") e sotto le due foto di Benjamin Smith. Vanno tenuti:
+  le licenze di OpenStreetMap (ODbL), Copernicus e delle foto di Benjamin Smith (CC BY-SA 4.0) lo richiedono. Dettagli in `src/volo3d/README.md`.
 - Prove: aggiungere `?volo=1` all'indirizzo.
 
 ## Moduli (contatti e newsletter)

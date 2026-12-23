@@ -7,11 +7,12 @@ testa=sost(testa,""" * La veduta aerea reale è stata trasformata in un modello 
  * quote, tetti, facciate, alberi, molo e scogliera. Qui il modello viene disegnato dal vivo con
  * WebGL2, senza librerie esterne: camera in volo guidata dallo scorrimento, mare in movimento,
  * barche, gabbiani, auto, luce che passa dal giorno al tramonto alla notte.""",""" * Pizzo com'è: le quote vengono dal rilievo laser del Ministero dell'Ambiente, le piante degli edifici
- * da OpenStreetMap, i colori dalla veduta aerea reale e dall'ortofoto ufficiale. Le fotografie
- * ravvicinate (castello, Residence, palazzo) sono collocate nel punto esatto da cui furono scattate,
- * così la camera vola nel modello ed entra davvero nelle foto. Unità: metri, x est, y nord, z quota.
- * Disegnato dal vivo con WebGL2, senza librerie esterne: volo guidato dallo scorrimento, mare in
- * movimento, barche, gabbiani, auto, luce che passa dal giorno al tramonto alla notte.""")
+ * da OpenStreetMap, i colori dalla veduta aerea reale e dall'ortofoto ufficiale. La camera resta
+ * vicina al punto di scatto, così in ogni momento si vede la foto vera, con la profondità vera.
+ * Le fotografie ravvicinate (castello, Marina, Residence, palazzo) si vedono intere e non ritoccate,
+ * alla piena definizione dello schermo; da una scena all'altra si passa in un secondo, da soli.
+ * Unità: metri, x est, y nord, z quota. Disegnato dal vivo con WebGL2, senza librerie esterne:
+ * mare in movimento, barche, gabbiani, auto, luce che va dal giorno al tramonto all'ora blu.""")
 mare=L(91,137)
 a=mare.index("vec3 sky(vec3 d){"); b=mare.index("vec2 sl(vec2 q)"); mare=mare[:a]+mare[b:]
 mare=sost(mare,"${COMMON}\n","${COMMON}${SKY}\n")
@@ -57,9 +58,9 @@ vita=sost(vita,"function updateGlow() {","function updateGlow(auto) {"); vita=so
 tempo=L(714,742); print(V[741][:80]); print(V[742][:80]); print(V[743][:80])
 fine=L(783,len(V)); print(V[784][:80],'|',V[785][:80],'|',V[786][:90])
 fine=sost(fine,"keys.find((q) => q[1] > 1.5)","keys.find((q) => q[1] > 0.9)")
-fine=sost(fine,"const k = keys.find((q) => q[1] > 0.9); if (!S.ready || !k) return;","const i = keys.findIndex((q) => q[1] > 0.9); if (!S.ready || i < 0) return; const arrivo = mix(keys[i][0], (keys[i + 1] || keys[i])[0], 0.42);")
+fine=sost(fine,"const k = keys.find((q) => q[1] > 0.9); if (!S.ready || !k) return;","if (!S.ready || !zone.length) return; const arrivo = mix(zone[0][0], zone[0][1], 0.45);")
 fine=sost(fine,"+ scrollY + k[0]; const t0","+ scrollY + arrivo; const t0")
-fine=sost(fine,"get town() { return town; }, get foto() { return foto; }, stop, start, tex, gl };","get town() { return town; }, get terra() { return terra; }, get chiavi() { return chiavi; }, foto, stop, start, tex, gl, regia, direct };")
+fine=sost(fine,"get town() { return town; }, get foto() { return foto; }, stop, start, tex, gl };","get town() { return town; }, get terra() { return terra; }, get chiavi() { return chiavi; }, foto, stop, start, tex, gl, regia, direct, SCENE, segui, scenaDi };")
 a=fine.index("  const vista = (o) => {"); b=fine.index("  if (debug) window.volo"); fine=fine[:a]+'''  const vista = (o) => {                                               // hh, x, y in pixel della foto aerea; h: ora (0 giorno, 1 tramonto, 2 notte)
     resize(); live(S.time); const asp = S.W / S.H; const m = town; const L = light(o.h);
     const cam = inquadra([m.C[0] + (o.dx || 0), m.C[1] + (o.dy || 0), m.C[2] + (o.dz || 0), m.yaw + rad(o.az || 0), m.pitch + rad(o.el || 0), m.roll, log(o.hh / m.f), (o.x - m.cx) / m.f, (o.y - m.cy) / m.f, log(560), 0, 0, 0], asp, 0, 0, 0); S.cam = cam;
@@ -68,5 +69,5 @@ a=fine.index("  const vista = (o) => {"); b=fine.index("  if (debug) window.volo
   };
 '''+fine[b:]
 sky="  const VS_SKY = `out vec2 vT;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vT=p*.5+.5;gl_Position=vec4(p,1.,1.);}`;\n"
-out=testa+R('shader_nuovi.js')+"\n"+mare+mezzo1+sky+R('shader_staz.js')+velo+util+modello+"\n"+R('terra.js')+"\n"+cam+solidi+luce+R('disegno.js')+"\n"+vita+"\n"+R('regia.js')+tempo+"\n"+R('avvio.js')+"\n"+fine
+out=testa+R('shader_nuovi.js')+"\n"+mare+mezzo1+sky+R('shader_foto.js')+velo+util+modello+"\n"+R('terra.js')+"\n"+cam+solidi+luce+R('disegno.js')+R('foto.js')+"\n"+vita+"\n"+R('regia.js')+R('tempo.js')+"\n"+R('avvio.js')+"\n"+fine
 open('pizzo3d.js','w',encoding='utf-8').write(out); print(len(out))

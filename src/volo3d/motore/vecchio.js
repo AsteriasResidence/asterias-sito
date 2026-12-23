@@ -8,7 +8,7 @@
  *
  * Nella pagina può esserci:
  *   [data-volo]                      il volo completo sulla Marina (home)
- *   [data-foto3d="residence|palazzo"]  una sola fotografia in rilievo (testata delle pagine)
+ *   [data-foto3d="residence|palazzo"]  una sola fotografia (testata delle pagine)
  */
 (() => {
   'use strict';
@@ -22,7 +22,7 @@
   const debug = params.has('volo');                                  // ?volo=… solo per le prove
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
-  const small = Math.min(innerWidth, innerHeight) < 700;
+  const small = Math.min(innerWidth, innerHeight) < 700; const leggero = small && (devicePixelRatio || 1) * Math.max(innerWidth, innerHeight) < 1500;      // i file ridotti solo agli schermi piccoli e poco definiti
   const off = () => { root.classList.add('is-static'); if (!solo) document.documentElement.classList.remove('volo-ok'); };
   if (!canvas || reduce || saveData || !('DecompressionStream' in window)) { off(); return; }
 
@@ -183,7 +183,7 @@ void main(){float a;vec2 t=cut(vT,a);vec3 m=texture(uMask,t).rgb;               
  float n=texture(uNoise,p*.23+uDrift+vec2(uTime*.0042,uTime*.0010)).r*.6+texture(uNoise,p*.52-uDrift*.6+vec2(uTime*.0070,-uTime*.0015)).g*.4;float top=smoothstep(.62,1.12,vT.y+.10*abs(vT.x-.5));float a=smoothstep(.46,.78,n)*uCloud*top*.95;vec3 col=uCol*a;
  float v=smoothstep(.55,1.25,length((vT-.5)*vec2(1.05,1.15))*1.42)*uVig;float k=1.-(1.-a)*(1.-v);
  if(uPass>0.){vec2 c=(vT-.5)*vec2(uAsp,1.);vec2 q=c*(1.6-uPass*.5)*mix(1.8,1.,smoothstep(.5,1.4,uAsp));float d=texture(uNoise,q*.42+uTime*.006+.31).r*.55+texture(uNoise,q*.95-uTime*.009).g*.30+texture(uNoise,q*2.1+.7).b*.15;float r=length(c)/max(uAsp,1.);float e=smoothstep(0.,1.,uPass*2.1-(1.-smoothstep(.34,.66,d))*.75-(1.-r)*.35);vec3 cc=mix(uCol2,uCol,smoothstep(.36,.64,d));col=mix(col,cc,e);k=mix(k,1.,e);}
- float gr=fract(sin(dot(gl_FragCoord.xy+fract(uTime*7.)*91.,vec2(12.9898,78.233)))*43758.5453);o=vec4(col+gr*.030,1.-(1.-k)*.970);}`;   // grana leggera, come una ripresa vera
+ float gr=fract(sin(dot(gl_FragCoord.xy+fract(uTime*7.)*91.,vec2(12.9898,78.233)))*43758.5453);o=vec4(col+gr*.008,1.-(1.-k)*.970);}`;   // grana leggera, come una ripresa vera
 
   /* ---------- Utilità WebGL ---------- */
   const shader = (type, src) => {
@@ -353,7 +353,7 @@ void main(){float a;vec2 t=cut(vT,a);vec3 m=texture(uMask,t).rgb;               
       gl.bindVertexArray(null);
       return { a, n: i.length };
     };
-    m.parts = [[0, vao(V, I)], [2, vao(new Float32Array(far.v), new Uint32Array(far.i))], [1, vao(new Float32Array(near.v), new Uint32Array(near.i))]];
+    m.parts = [[0, vao(V, I)], [2, vao(new Float32Array(far.v), new Uint32Array(far.i))], [1, vao(new Float32Array(near.v), new Uint32Array(near.i))]]; { const g = []; for (let r_ = 0; r_ < gh - 1; r_++) for (let c = 0; c < gw - 1; c++) { const a = r_ * gw + c; if (!(cell[r_ * (gw - 1) + c] & 1) && Z[a] && Z[a + 1] && Z[a + gw] && Z[a + gw + 1]) g.push(a, a + gw, a + 1, a + 1, a + gw, a + gw + 1); } m.gomma = vao(V, new Uint32Array(g)); }
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, m.sw, m.sh, 0, gl.RED, gl.UNSIGNED_BYTE, sdf); texParams(false, false);
     m.tS = t;
@@ -427,14 +427,14 @@ void main(){float a;vec2 t=cut(vT,a);vec3 m=texture(uMask,t).rgb;               
   }
 
   /* ---------- Stato ---------- */
-  const S = { ready: false, visible: true, time: 0, T: 0, target: 0, px: 0, py: 0, tx: 0, ty: 0, dragX: 0, dpr: min(devicePixelRatio || 1, small ? 1.6 : 1.75), W: 0, H: 0, asp: 0, slow: 0 };
+  const S = { ready: false, visible: true, time: 0, T: 0, target: 0, px: 0, py: 0, tx: 0, ty: 0, dragX: 0, dpr: 0, dprF: min(devicePixelRatio || 1, small ? 3 : 2), dprA: min(devicePixelRatio || 1, small ? 3 : 2), sc: 0, pas: null, W: 0, H: 0, asp: 0, slow: 0 };
   let P; let tex = {}; let town; let foto = {}; let solids; let lights = []; let roads = []; let glowVAO; let fboA; let regia;
 
   function resize() {
-    const r = stage.getBoundingClientRect();
-    const w = max(1, Math.round(r.width * S.dpr)); const h = max(1, Math.round(r.height * S.dpr));
+    const r = stage.getBoundingClientRect(); const q = S.dpr || (inFoto() ? S.dprF : S.dprA);                                     // le fotografie ferme si disegnano alla piena definizione dello schermo
+    const w = max(1, Math.round(r.width * q)); const h = max(1, Math.round(r.height * q));
     if (w === S.W && h === S.H) return;
-    canvas.width = S.W = w; canvas.height = S.H = h; fboA = null;
+    canvas.width = S.W = w; canvas.height = S.H = h;
   }
   function makeFbo() {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, S.W, S.H); texParams(false, false);
@@ -444,8 +444,8 @@ void main(){float a;vec2 t=cut(vT,a);vec3 m=texture(uMask,t).rgb;               
     gl.bindFramebuffer(gl.FRAMEBUFFER, ms); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rc); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rd);
     const rs = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, rs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return { t, ms, rs };
-  }
+    return { t, ms, rs, rc, rd, w: S.W, h: S.H };
+  } const freeFbo = () => { if (!fboA) return; gl.deleteTexture(fboA.t); [fboA.rc, fboA.rd].forEach((q) => gl.deleteRenderbuffer(q)); [fboA.ms, fboA.rs].forEach((q) => gl.deleteFramebuffer(q)); fboA = null; };
   const bind = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
   const use = (q, cam, L, fade) => {
     gl.useProgram(q.p); const u = q.u;
@@ -460,9 +460,9 @@ void main(){float a;vec2 t=cut(vT,a);vec3 m=texture(uMask,t).rgb;               
     if (u.uNoise) { bind(7, tex.noise); gl.uniform1i(u.uNoise, 7); }
     return u;
   };
-  const parts = (u, m, shore) => {
+  const parts = (u, m, shore, senza) => {
     for (const [k, v] of m.parts) {
-      gl.uniform1i(u.uK, k);
+      if (k === senza) continue; gl.uniform1i(u.uK, k);
       if (k === 1 || shore) gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
       gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0);
       if (k === 1 || shore) gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);

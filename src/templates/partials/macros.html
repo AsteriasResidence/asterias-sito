@@ -40,7 +40,7 @@
 {% set f3 = page.get('foto3d') %}
 <section class="page-hero{% if f3 %} page-hero--3d{% endif %}"{% if f3 %} data-foto3d="{{ f3 }}" data-v="{{ volo_v }}"{% endif %} style="--hero-h:{{ h }}px;--hero-pb:{{ pb }}px;--hero-mw:{{ mw }}px{% if shade %};--hero-shade:{{ shade }}{% endif %}" aria-labelledby="titolo">
   {% if f3 %}
-  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/{{ f3 }}-apertura-m.webp" width="900" height="1500"><img class="page-hero__img" src="img/3d/{{ f3 }}-apertura.webp" width="1920" height="1000" alt="" fetchpriority="high"></picture>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/{{ f3 }}-apertura-m.webp" width="1200" height="2000"><img class="page-hero__img" src="img/3d/{{ f3 }}-apertura.webp" width="2200" height="1146" alt="" fetchpriority="high"></picture>
   <canvas class="page-hero__canvas" aria-hidden="true"></canvas>
   {% else %}
   {{ img(page.hero, alt='', cls='page-hero__img kb', priority=True, style=('object-position:' ~ pos) if pos else None) }}

@@ -237,7 +237,13 @@ button{cursor:pointer}
 .crumbs a{color:#FFFFFF;border-bottom:1px solid rgba(255,255,255,.35);transition:border-color .2s}
 .crumbs a:hover{color:#FFFFFF;border-bottom-color:#FFFFFF}
 .page-hero__sub{margin-top:18px}
-@media (max-width:900px){.page-hero{padding-top:170px;min-height:min(var(--hero-h,680px),92svh)}}
+@media (max-width:900px){
+  .page-hero{padding-top:170px;min-height:min(var(--hero-h,680px),92svh)}
+  /* sul telefono: foto pulita sopra, fondo scuro solo dove c'e' il testo */
+  .page-hero--3d{--hero-shade:linear-gradient(180deg,rgba(6,20,30,.40) 0%,rgba(6,20,30,.05) 24%,rgba(6,20,30,0) 34%,rgba(6,20,30,.58) 54%,rgba(6,20,30,.84) 100%)!important}
+  .page-hero--3d .page-hero__body{text-shadow:0 1px 18px rgba(4,14,22,.55)}
+  .page-hero--3d .btn{text-shadow:none}
+}
 
 /* 8 · Prenotazione ---------------------------------------------------------- */
 .booking-wrap{position:relative;z-index:3;margin-top:-70px;padding:0 20px}

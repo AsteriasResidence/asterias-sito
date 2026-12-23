@@ -1,16 +1,17 @@
 /* Asterias · Pizzo Marina in 3D
  * ---------------------------------------------------------------------------------------------
  * Pizzo com'è: le quote vengono dal rilievo laser del Ministero dell'Ambiente, le piante degli edifici
- * da OpenStreetMap, i colori dalla veduta aerea reale e dall'ortofoto ufficiale. Le fotografie
- * ravvicinate (castello, Residence, palazzo) sono collocate nel punto esatto da cui furono scattate,
- * così la camera vola nel modello ed entra davvero nelle foto. Unità: metri, x est, y nord, z quota.
- * Disegnato dal vivo con WebGL2, senza librerie esterne: volo guidato dallo scorrimento, mare in
- * movimento, barche, gabbiani, auto, luce che passa dal giorno al tramonto alla notte.
+ * da OpenStreetMap, i colori dalla veduta aerea reale e dall'ortofoto ufficiale. La camera resta
+ * vicina al punto di scatto, così in ogni momento si vede la foto vera, con la profondità vera.
+ * Le fotografie ravvicinate (castello, Marina, Residence, palazzo) si vedono intere e non ritoccate,
+ * alla piena definizione dello schermo; da una scena all'altra si passa in un secondo, da soli.
+ * Unità: metri, x est, y nord, z quota. Disegnato dal vivo con WebGL2, senza librerie esterne:
+ * mare in movimento, barche, gabbiani, auto, luce che va dal giorno al tramonto all'ora blu.
  * Se il browser non lo supporta, o se il visitatore preferisce meno movimento, restano le foto.
  *
  * Nella pagina può esserci:
  *   [data-volo]                      il volo completo sulla Marina (home)
- *   [data-foto3d="residence|palazzo"]  una sola fotografia in rilievo (testata delle pagine)
+ *   [data-foto3d="residence|palazzo"]  una sola fotografia (testata delle pagine)
  */
 (() => {
   'use strict';
@@ -24,7 +25,7 @@
   const debug = params.has('volo');                                  // ?volo=… solo per le prove
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
-  const small = Math.min(innerWidth, innerHeight) < 700;
+  const small = Math.min(innerWidth, innerHeight) < 700; const leggero = small && (devicePixelRatio || 1) * Math.max(innerWidth, innerHeight) < 1500;      // i file ridotti solo agli schermi piccoli e poco definiti
   const off = () => { root.classList.add('is-static'); if (!solo) document.documentElement.classList.remove('volo-ok'); };
   if (!canvas || reduce || saveData || !('DecompressionStream' in window)) { off(); return; }
 
@@ -79,12 +80,13 @@ vec2 cut(vec2 t,out float a){a=1.;if(uK==0)return t;float s=sd(t);
 `;
   const FS_LAND = `in vec2 vT;in vec3 vP;out vec4 o;${COMMON}${SDF}
 uniform sampler2D uF,uMask,uAmb,uGold,uNight;uniform float uLights,uVed;
-void main(){float a;vec2 t=cut(vT,a);
+void main(){float a;vec2 t=vT;
+ if(uK==3){a=1.;vec2 dx=dFdx(vT)/uPx,dy=dFdy(vT)/uPx;float s=abs(dx.x*dy.y-dx.y*dy.x),m=dot(dx,dx)+dot(dy,dy);if(s<.05*m)discard;}else t=cut(vT,a);          // la superficie tesa: solo finche' non si stira troppo
  float wa=texture(uMask,t).r;if(uK!=1)a=clamp((.52-wa)/max(fwidth(wa)*1.2,.06)+.5,0.,1.);   // la riva
  {vec2 e=min(vT,1.-vT)*vec2(48.,34.);a*=clamp(min(e.x,e.y),0.,1.);}if(uVed<.999)a*=clamp(uVed*1.3-.15+(h21(gl_FragCoord.xy)-.5)*.26,0.,1.);if(a<.03)discard;                 // al bordo della foto si passa ai dintorni; dall'alto, all'ortofoto
  vec3 am=texture(uAmb,t).rgb;                                   // r luce ambiente, g ordine di accensione, b chiome
  if(am.b>.1){vec2 w=texture(uNoise,vP.xy/46.+vec2(uTime*.045,uTime*.03)).ba-.5;t+=uPx*w*1.7*am.b;}
- vec3 c=texture(uF,t).rgb;
+ vec3 c=texture(uF,t,-.7).rgb;                                  // un livello piu' definito: i contorni restano netti anche in prospettiva
  {vec3 m=texture(uF,t,2.6).rgb;c=mix(c,max(c,m*.46),.6);}       // i tratti scuri sottili si schiariscono, come nelle foto dal vero
  {vec2 x=t*vec2(textureSize(uF,0));float mg=smoothstep(1.05,.35,max(length(dFdx(x)),length(dFdy(x))));vec2 u=x/330.;           // da vicino: grana fine di muri, tetti e strade
   c*=1.+(textureLod(uNoise,u,0.).b-textureLod(uNoise,u,4.).b)*mg*1.5;}
@@ -219,31 +221,27 @@ void main(){if(vOn<=0.)discard;float k;if(vMir==1){float a=vQ.y*.5+.5;vec2 w=tex
  o=vec4(vK.rgb*k*vOn*uFade,0.);}`;
 
   const VS_SKY = `out vec2 vT;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);vT=p*.5+.5;gl_Position=vec4(p,1.,1.);}`;
-  /* Riprese ravvicinate: fotografie vere, scattate nel punto esatto in cui passa il volo */
-  const FS_STAZ = `in vec2 vT;in vec3 vP;out vec4 o;${COMMON}${SDF}uniform sampler2D uF,uMask,uLit,uWave,uC;uniform vec3 uGrade;uniform float uLitK;uniform vec4 uWat;uniform float uExpo,uFondo,uAcq,uLont;uniform vec4 uRag;uniform vec3 uPC;uniform vec2 uBordo;
-void main(){float a;vec2 t=cut(vT,a);{vec2 e=min(vT,1.-vT)*uBordo;a*=clamp(min(e.x,e.y),0.,1.);}
- if(uFondo>0.){a*=uFondo;if(uWat.w>.5)a*=1.-smoothstep(.72,.98,texture(uC,vT).a);}if(a<.01)discard;
- vec3 m=texture(uMask,t).rgb;                                   // r acqua, g chiome
- if(uAcq<1.){a*=mix(1.,uAcq,max(smoothstep(.12,.5,m.r),1.-smoothstep(.25,.6,vP.z)));if(a<.01)discard;}   // l'acqua fotografata vale solo da vicino: da lontano c'e' il mare del modello
- if(m.g>.08){vec2 w=texture(uNoise,t*3.1+vec2(uTime*.030,uTime*.021)).ba-.5;t+=uPx*w*uWat.y*m.g;}
- if(uLont>0.){float q=distance(vP,uPC);a*=mix(1.,smoothstep(uRag.x,uRag.y,q)*(1.-smoothstep(uRag.z,uRag.w,q)),uLont);if(a<.01)discard;}   // lontano dal punto di scatto restano solo le cose alla distanza giusta
- vec3 c;if(m.r>.04){if(uWat.z<.5){vec2 p=t/uPx/uWat.x;vec2 s=texture(uWave,p*.8+uTime*vec2(.020,.012)).rg+texture(uWave,p.yx*1.35-uTime*vec2(.016,.024)).rg-1.;c=texture(uF,t+s*uPx*3.2*m.r).rgb;
-   float ca=min(texture(uWave,p*.9+s*.03+uTime*vec2(.016,.010)).b,texture(uWave,p.yx*1.1-uTime*vec2(.012,.018)).b);c*=1.+(smoothstep(.04,.40,ca)*.30-.08)*m.r;c+=vec3(.85,.97,1.)*smoothstep(.34,.56,s.x+s.y)*.07*m.r;}
-  else{float d=max(distance(vP,uCam),5.);vec2 p=vP.xy;vec2 s=(texture(uWave,p/17.+uTime*vec2(.014,.008)).rg-.5)*.8+(texture(uWave,p*mat2(.8,.6,-.6,.8)/6.1-uTime*vec2(.031,.017)).rg-.5)+(texture(uWave,p*mat2(.5,-.87,.87,.5)/2.9+uTime*vec2(.050,.022)).rg-.5)*.6;s*=.55+fbm(p/70.+uTime*.004)*.9;c=texture(uF,t+s*vec2(1.,.55)*uWat.x*m.r/d).rgb;c*=1.+dot(s,vec2(.55,.75))*.34*m.r;}}
- else c=uFondo>0.&&uK==0?texture(uF,t,4.6).rgb:texture(uF,t).rgb;
- c*=uGrade;if(uLitK>0.)c+=lin(texture(uLit,t).rgb)*uLitK;o=vec4(show(c*uExpo)*uFade*a,a);}`;
-  // la veduta che esce di scena va fuori fuoco, come in un cambio di messa a fuoco
-  const FS_SFOCO = `in vec2 vT;out vec4 o;uniform sampler2D uA;uniform float uL;
-vec3 bs(vec2 t,float l){vec2 s=vec2(textureSize(uA,int(l)));vec2 p=t*s-.5;vec2 f=fract(p);p-=f;vec2 f2=f*f,f3=f2*f;vec2 w0=(1.-f)*(1.-f)*(1.-f)/6.,w1=(4.-6.*f2+3.*f3)/6.,w3=f3/6.,w2=1.-w0-w1-w3;vec2 g0=w0+w1,g1=w2+w3;vec2 a=(p-.5+w1/g0)/s,b=(p+1.5+w3/g1)/s;
- return (textureLod(uA,a,l).rgb*g0.x+textureLod(uA,vec2(b.x,a.y),l).rgb*g1.x)*g0.y+(textureLod(uA,vec2(a.x,b.y),l).rgb*g0.x+textureLod(uA,b,l).rgb*g1.x)*g1.y;}
-void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
-  const FS_COMP = 'in vec2 vT;out vec4 o;uniform sampler2D uA;uniform float uX;void main(){o=texture(uA,vT)*uX;}';
+  /* Le fotografie delle tappe: intere, piatte, con i loro colori. Si muove solo l'inquadratura. */
+  const FS_FOTO = `in vec2 vT;out vec4 o;uniform sampler2D uF,uMask,uWave,uNoise;uniform vec4 uQ;uniform vec2 uFx,uPx,uRit;uniform float uTime,uSfuma;
+vec3 nitida(vec2 t){vec2 g=vec2(length(dFdx(t)/uPx),length(dFdy(t)/uPx));if(max(g.x,g.y)>1.02)return texture(uF,t,-.5).rgb;                                  // rimpicciolita: basta la mipmap
+ vec2 p=t/uPx-.5,i=floor(p),f=p-i;vec2 w0=f*(-.5+f*(1.-.5*f)),w1=1.+f*f*(-2.5+1.5*f),w2=f*(.5+f*(2.-1.5*f)),w3=f*f*(-.5+.5*f),w=w1+w2;                       // ingrandita: Catmull-Rom, che non ammorbidisce i contorni
+ vec2 a=(i-.5)*uPx,b=(i+.5+w2/w)*uPx,c=(i+2.5)*uPx;
+ vec3 r=(textureLod(uF,vec2(b.x,a.y),0.).rgb*w0.y+textureLod(uF,vec2(b.x,c.y),0.).rgb*w3.y+textureLod(uF,b,0.).rgb*w.y)*w.x+(textureLod(uF,vec2(a.x,b.y),0.).rgb*w0.x+textureLod(uF,vec2(c.x,b.y),0.).rgb*w3.x)*w.y;
+ return max(r/(w.x*w.y+w.x*(w0.y+w3.y)+w.y*(w0.x+w3.x)),0.);}
+void main(){vec2 t=vec2(uQ.x+(vT.x*2.-1.)*uQ.z,uQ.y-(vT.y*2.-1.)*uQ.w);vec2 tt=vec2(uRit.x+t.x*uRit.y,t.y);float a=1.;if(uSfuma>0.){a=smoothstep(0.,uSfuma,t.x)*step(t.x,1.);t.x=clamp(t.x,0.,1.);}
+ vec3 m=uFx.x+uFx.y>0.?texture(uMask,tt).rgb:vec3(0.);          // r acqua della piscina, g foglie
+ if(m.g>.08){vec2 w=texture(uNoise,tt*3.1+vec2(uTime*.030,uTime*.021)).ba-.5;t+=uPx*w*uFx.y*m.g;}
+ vec3 c;if(m.r*uFx.x>.04){vec2 p=t/uPx/110.;vec2 s=texture(uWave,p*.8+uTime*vec2(.020,.012)).rg+texture(uWave,p.yx*1.35-uTime*vec2(.016,.024)).rg-1.;c=texture(uF,t+s*uPx*3.2*m.r).rgb;
+  float ca=min(texture(uWave,p*.9+s*.03+uTime*vec2(.016,.010)).b,texture(uWave,p.yx*1.1-uTime*vec2(.012,.018)).b);c*=1.+(smoothstep(.04,.40,ca)*.30-.08)*m.r;}
+ else c=nitida(t);
+ o=vec4(pow(mix(vec3(.0018,.0060,.0115),c,a),vec3(1./2.2)),1.);}`;
+  const FS_COMP = 'in vec2 vT;out vec4 o;uniform sampler2D uA;uniform float uX;void main(){o=vec4(texture(uA,vT).rgb*uX,uX);}';
   // velo di nuvole davanti alla camera e bordi scuri
   const FS_VEIL = `in vec2 vT;out vec4 o;uniform sampler2D uNoise;uniform float uTime,uCloud,uAsp,uVig,uPass;uniform vec3 uCol,uCol2;uniform vec2 uDrift;void main(){vec2 p=vec2(vT.x*uAsp,vT.y);
  float n=texture(uNoise,p*.23+uDrift+vec2(uTime*.0042,uTime*.0010)).r*.6+texture(uNoise,p*.52-uDrift*.6+vec2(uTime*.0070,-uTime*.0015)).g*.4;float top=smoothstep(.62,1.12,vT.y+.10*abs(vT.x-.5));float a=smoothstep(.46,.78,n)*uCloud*top*.95;vec3 col=uCol*a;
  float v=smoothstep(.55,1.25,length((vT-.5)*vec2(1.05,1.15))*1.42)*uVig;float k=1.-(1.-a)*(1.-v);
  if(uPass>0.){vec2 c=(vT-.5)*vec2(uAsp,1.);vec2 q=c*(1.6-uPass*.5)*mix(1.8,1.,smoothstep(.5,1.4,uAsp));float d=texture(uNoise,q*.42+uTime*.006+.31).r*.55+texture(uNoise,q*.95-uTime*.009).g*.30+texture(uNoise,q*2.1+.7).b*.15;float r=length(c)/max(uAsp,1.);float e=smoothstep(0.,1.,uPass*2.1-(1.-smoothstep(.34,.66,d))*.75-(1.-r)*.35);vec3 cc=mix(uCol2,uCol,smoothstep(.36,.64,d));col=mix(col,cc,e);k=mix(k,1.,e);}
- float gr=fract(sin(dot(gl_FragCoord.xy+fract(uTime*7.)*91.,vec2(12.9898,78.233)))*43758.5453);o=vec4(col+gr*.030,1.-(1.-k)*.970);}`;   // grana leggera, come una ripresa vera
+ float gr=fract(sin(dot(gl_FragCoord.xy+fract(uTime*7.)*91.,vec2(12.9898,78.233)))*43758.5453);o=vec4(col+gr*.008,1.-(1.-k)*.970);}`;   // grana leggera, come una ripresa vera
 
   /* ---------- Utilità WebGL ---------- */
   const shader = (type, src) => {
@@ -390,7 +388,7 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
       gl.bindVertexArray(null);
       return { a, n: i.length };
     };
-    m.parts = [[0, vao(V, I)], [2, vao(new Float32Array(far.v), new Uint32Array(far.i))], [1, vao(new Float32Array(near.v), new Uint32Array(near.i))]];
+    m.parts = [[0, vao(V, I)], [2, vao(new Float32Array(far.v), new Uint32Array(far.i))], [1, vao(new Float32Array(near.v), new Uint32Array(near.i))]]; { const g = []; for (let r_ = 0; r_ < gh - 1; r_++) for (let c = 0; c < gw - 1; c++) { const a = r_ * gw + c; if (!(cell[r_ * (gw - 1) + c] & 1) && Z[a] && Z[a + 1] && Z[a + gw] && Z[a + gw + 1]) g.push(a, a + gw, a + 1, a + 1, a + gw, a + gw + 1); } m.gomma = vao(V, new Uint32Array(g)); }
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.R8, m.sw, m.sh, 0, gl.RED, gl.UNSIGNED_BYTE, sdf); texParams(false, false);
     m.tS = t; m.Z = Z;
@@ -504,14 +502,14 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
   }
 
   /* ---------- Stato ---------- */
-  const S = { ready: false, visible: true, time: 0, T: 0, target: 0, px: 0, py: 0, tx: 0, ty: 0, dragX: 0, dpr: min(devicePixelRatio || 1, small ? 1.6 : 1.75), W: 0, H: 0, asp: 0, slow: 0 };
+  const S = { ready: false, visible: true, time: 0, T: 0, target: 0, px: 0, py: 0, tx: 0, ty: 0, dragX: 0, dpr: 0, dprF: min(devicePixelRatio || 1, small ? 3 : 2), dprA: min(devicePixelRatio || 1, small ? 3 : 2), sc: 0, pas: null, W: 0, H: 0, asp: 0, slow: 0 };
   let P; let tex = {}; let town; let terra = null; const foto = {}; let solids; let lights = []; let roads = []; let glowVAO; let fboA;
 
   function resize() {
-    const r = stage.getBoundingClientRect();
-    const w = max(1, Math.round(r.width * S.dpr)); const h = max(1, Math.round(r.height * S.dpr));
+    const r = stage.getBoundingClientRect(); const q = S.dpr || (inFoto() ? S.dprF : S.dprA);                                     // le fotografie ferme si disegnano alla piena definizione dello schermo
+    const w = max(1, Math.round(r.width * q)); const h = max(1, Math.round(r.height * q));
     if (w === S.W && h === S.H) return;
-    canvas.width = S.W = w; canvas.height = S.H = h; fboA = null;
+    canvas.width = S.W = w; canvas.height = S.H = h;
   }
   function makeFbo() {
     const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, S.W, S.H); texParams(false, false);
@@ -521,8 +519,8 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     gl.bindFramebuffer(gl.FRAMEBUFFER, ms); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, rc); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, rd);
     const rs = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, rs); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    return { t, ms, rs };
-  }
+    return { t, ms, rs, rc, rd, w: S.W, h: S.H };
+  } const freeFbo = () => { if (!fboA) return; gl.deleteTexture(fboA.t); [fboA.rc, fboA.rd].forEach((q) => gl.deleteRenderbuffer(q)); [fboA.ms, fboA.rs].forEach((q) => gl.deleteFramebuffer(q)); fboA = null; };
   const bind = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
   const use = (q, cam, L, fade) => {
     gl.useProgram(q.p); const u = q.u;
@@ -537,9 +535,9 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     if (u.uNoise) { bind(7, tex.noise); gl.uniform1i(u.uNoise, 7); }
     return u;
   };
-  const parts = (u, m, shore) => {
+  const parts = (u, m, shore, senza) => {
     for (const [k, v] of m.parts) {
-      gl.uniform1i(u.uK, k);
+      if (k === senza) continue; gl.uniform1i(u.uK, k);
       if (k === 1 || shore) gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);
       gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0);
       if (k === 1 || shore) gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
@@ -562,24 +560,28 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     if (modo) { bind(0, m.tC); gl.uniform1i(u.uC, 0); foto_(u, m, expo); }
     gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  function drawTown(cam, L, fade, ospite) {
-    const m = town; const rotta = (atan2(cam.F[0], cam.F[1]) * 180 / PI + 360) % 360; const ved = 1 - ease((rotta - 128) / 18) * (1 - ease((rotta - 300) / 20));      // visto da dietro, il modello pulito con la foto proiettata
+  // i volumi ricostruiti cedono sempre alla fotografia: in profondita' stanno un po' piu' indietro (q della distanza), cosi' non la bucano mai
+  const dietro = (cam, q) => { const m = cam.m.slice(); for (let i = 0; i < 4; i++) m[i * 4 + 2] = m[i * 4 + 2] * (1 - q) + q * m[i * 4 + 3]; return Object.assign({}, cam, { m }); };
+  function drawTown(cam, L, fade) {
+    const m = town; const ind = dietro(cam, 0.016); const rotta = (atan2(cam.F[0], cam.F[1]) * 180 / PI + 360) % 360; const ved = 1 - ease((rotta - 128) / 18) * (1 - ease((rotta - 300) / 20));      // visto da dietro, il modello pulito con la foto proiettata
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
     let u = use(P.land, cam, L, fade);
     setTex(u, [['uF', tex.foto], ['uS', m.tS], ['uMask', tex.mask], ['uAmb', tex.amb], ['uGold', tex.gold], ['uNight', tex.night]]);
-    gl.uniform2f(u.uPx, 1 / m.W, 1 / m.H); gl.uniform1f(u.uR, m.sdfPx); gl.uniform1f(u.uVed, terra ? ved : 1); if (ved > 0.001 || !terra) parts(u, m, true);
+    gl.uniform2f(u.uPx, 1 / m.W, 1 / m.H); gl.uniform1f(u.uR, m.sdfPx); gl.uniform1f(u.uVed, terra ? ved : 1); if (ved > 0.001 || !terra) parts(u, m, true, m.gomma ? 2 : -1);
+    // dove la foto ha uno stacco (un tetto davanti a una strada) la superficie si tende da un bordo all'altro: chiude le fessure con i suoi stessi colori
+    if (m.gomma) { gl.uniformMatrix4fv(u.uM, false, dietro(cam, 0.005).m); gl.uniform1i(u.uK, 3); gl.bindVertexArray(m.gomma.a); gl.drawElements(gl.TRIANGLES, m.gomma.n, gl.UNSIGNED_INT, 0); }
     if (terra) {
-      u = use(P.terra, cam, L, fade); setTex(u, [['uF', tex.terra], ['uZf', m.tZ], ['uMask', tex.mask], ['uDet', tex.det || tex.terra], ['uFo', tex.foto], ['uGold', tex.gold], ['uBo', tex.bosco], ['uRo', tex.roccia]]); foto_(u, m, 0.9); gl.uniform4fv(u.uGr, terra.area); gl.uniform1f(u.uVed, ved); gl.uniform4fv(u.uDb, tex.det ? [-150, 250, 1 / 420, -1 / 420] : [0, 0, 0, 0]); gl.uniform4f(u.uTb, terra.x[0], terra.y[1], 1 / (terra.x[1] - terra.x[0]), -1 / (terra.y[1] - terra.y[0])); gl.uniform3fv(u.uSun, L.sun);
+      u = use(P.terra, ind, L, fade); setTex(u, [['uF', tex.terra], ['uZf', m.tZ], ['uMask', tex.mask], ['uDet', tex.det || tex.terra], ['uFo', tex.foto], ['uGold', tex.gold], ['uBo', tex.bosco], ['uRo', tex.roccia]]); foto_(u, m, 0.9); gl.uniform4fv(u.uGr, terra.area); gl.uniform1f(u.uVed, ved); gl.uniform4fv(u.uDb, tex.det ? [-150, 250, 1 / 420, -1 / 420] : [0, 0, 0, 0]); gl.uniform4f(u.uTb, terra.x[0], terra.y[1], 1 / (terra.x[1] - terra.x[0]), -1 / (terra.y[1] - terra.y[0])); gl.uniform3fv(u.uSun, L.sun);
       gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.uniform1i(u.uK, 0); gl.bindVertexArray(terra.suolo.a); gl.drawElements(gl.TRIANGLES, terra.suolo.n, gl.UNSIGNED_INT, 0); gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
       [[1, terra.case], [2, terra.colline]].forEach(([k, v]) => { gl.uniform1i(u.uK, k); gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0); });
     }
     // mare
-    u = use(P.sea, cam, L, fade); setTex(u, [['uF', tex.foto], ['uMask', tex.mask], ['uExt', tex.ext], ['uWave', tex.wave]]); foto_(u, m, 0); gl.uniform4f(u.uExtR, -700, 700, 1 / 1400, -1 / 1300);
+    u = use(P.sea, ind, L, fade); setTex(u, [['uF', tex.foto], ['uMask', tex.mask], ['uExt', tex.ext], ['uWave', tex.wave]]); foto_(u, m, 0); gl.uniform4f(u.uExtR, -700, 700, 1 / 1400, -1 / 1300);
     gl.uniform3fv(u.uSun, L.sun); gl.uniform3fv(u.uSunCol, L.sunCol); gl.uniform3f(u.uMoon, 0.93, -0.36, 0.62);
     const B = []; const D = [];
     boats.slice(0, 3).forEach((b) => { B.push(b.p[0], b.p[1], 0, b.wake); D.push(b.d[0], b.d[1], b.len, b.v); });
     gl.uniform4fv(u.uB, B); gl.uniform4fv(u.uBd, D); gl.bindVertexArray(m.seaVAO); gl.drawElements(gl.TRIANGLES, 54, gl.UNSIGNED_SHORT, 0);
-    gl.depthFunc(gl.LEQUAL); if (ospite && ospite.m.tC) cielo(cam, L, fade, ospite.m, 2, ospite.expo, ospite.x); else cielo(cam, L, fade, null, 0, 1); gl.depthFunc(gl.LESS);
+    gl.depthFunc(gl.LEQUAL); cielo(cam, L, fade, null, 0, 1); gl.depthFunc(gl.LESS);
     // barche, auto, gabbiani
     u = use(P.obj, cam, L, fade); gl.uniform3fv(u.uSun, L.sun); gl.uniform1f(u.uFlap, 0); gl.uniform1f(u.uGlow, 0); gl.uniform3f(u.uTint, 1, 1, 1);
     const obj = (s, p, d, up, scale) => {
@@ -600,27 +602,35 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
       gl.disable(gl.BLEND); gl.depthMask(true);
     }
   }
-
-  /* ---------- Riprese ravvicinate ----------
-   * opt.pieno: la foto riempie il quadro; altrimenti si disegna con trasparenza, da sovrapporre alla veduta */
-  function drawStaz(k, cam, L, fade, opt) {
-    const m = foto[k]; if (!m) return;
-    gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.depthMask(true);
-    if (m.tC) cielo(cam, L, fade, m, opt.pieno ? 2 : 1, opt.expo * (opt.cielo || 1));
-    const u = use(P.staz, cam, L, fade); setTex(u, [['uF', m.tF], ['uS', m.tS], ['uMask', m.tM], ['uLit', m.tL || m.tM], ['uWave', tex.wave], ['uC', m.tC || m.tM]]);
-    gl.uniform2f(u.uPx, 1 / m.W, 1 / m.H); gl.uniform1f(u.uR, m.sdfPx); gl.uniform3fv(u.uGrade, opt.grade); gl.uniform1f(u.uLitK, m.tL ? opt.lit : 0); gl.uniform4fv(u.uWat, k === 'cas' ? [0.20, 6, 1, 1] : [110, 2.2, 0, m.tC ? 1 : 0]); gl.uniform1f(u.uExpo, opt.expo); gl.uniform2fv(u.uBordo, opt.pieno ? [1e4, 1e4] : [14, 14 * m.H / m.W]);
-    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    // dietro i buchi, la stessa foto su un piano: vale solo vicino al punto di scatto
-    const off_ = hypot(...sub(cam.pos, m.C)); gl.uniform3fv(u.uPC, m.C); gl.uniform1f(u.uLont, k === 'pal' && !opt.pieno ? ease((off_ - 2) / 8) : 0); gl.uniform4f(u.uRag, 21, 27, 50, 62); gl.uniform1f(u.uAcq, k === 'cas' && !opt.pieno ? 1 - ease((off_ - 10) / 16) : 1); const fondo = opt.pieno ? 1 : 1 - ease((off_ - m.focus * 0.02) / (m.focus * 0.07));
-    const dietro = opt.pieno ? 1 : 1 - ease((off_ - m.focus * 0.07) / (m.focus * 0.18));
-    if (fondo > 0.01) {
-      if (!m.back) { const z = m.focus * 1.05; const q = []; [[0, 0], [0, 1], [1, 0], [1, 1]].forEach(([a, b]) => { const d = m.ray(a * m.W - 0.5, b * m.H - 0.5); q.push(m.C[0] + d[0] * z, m.C[1] + d[1] * z, m.C[2] + d[2] * z, a, b); }); m.back = gl.createVertexArray(); gl.bindVertexArray(m.back); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(q), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); }
-      gl.uniform1f(u.uFondo, fondo); gl.uniform1i(u.uK, 0); gl.bindVertexArray(m.back); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    }
-    gl.enable(gl.DEPTH_TEST);
-    for (const [kk, v] of m.parts) { if (kk === 2 && dietro < 0.01) continue; gl.uniform1f(u.uFondo, kk === 2 ? dietro : 0); gl.uniform1i(u.uK, kk); gl.bindVertexArray(v.a); gl.drawElements(gl.TRIANGLES, v.n, gl.UNSIGNED_INT, 0); }
-    gl.disable(gl.BLEND);
+  /* ---------- Fotografie delle tappe ----------
+   * Restano come sono state scattate: niente filtri, niente luci aggiunte. n: file; m: maschera di acqua e foglie, che si muovono appena; v: sui telefoni si carica il ritaglio verticale (inizio e larghezza, in frazioni della foto intera) */
+  const FOTO = { cas: { n: 'marina', v: [0.50, 0.48] }, bel: { n: 'belvedere', v: [0.24, 0.48] }, res: { n: 'residence', m: 1 }, pal: { n: 'palazzo', m: 1, v: [0.20, 0.58] } };
+  const verticale = small && innerHeight > innerWidth;
+  // che parte della fotografia si inquadra (s: 0 arrivo, 1 partenza): centro e mezza altezza, in frazioni della foto intera
+  function riquadro(k, s, asp) {
+    const R = foto[k].R; const largo = asp > 1; const e = ease(s); const tutta = min(0.5, 0.5 * R / asp); let hh; let x; let y;
+    if (k === 'cas') { hh = largo ? tutta * mix(0.985, 0.88, s) : mix(0.485, 0.450, s); x = largo ? mix(0.50, 0.555, s) : mix(0.805, 0.665, e); y = largo ? mix(0.50, 0.46, s) : 0.5; }
+    else if (k === 'bel') { hh = largo ? tutta * mix(0.985, 0.90, s) : mix(0.485, 0.450, s); x = largo ? mix(0.50, 0.465, s) : mix(0.41, 0.55, e); y = largo ? mix(0.50, 0.47, s) : 0.5; }
+    else if (k === 'res') {
+      const lato = largo && !solo;                                     // sul computer la foto, che e' verticale, sta a destra tutta intera: struttura e piscina insieme
+      hh = lato ? mix(0.41, 0.315, e) : largo ? 0.47 * R / asp : mix(0.45, 0.36, s); y = lato ? mix(0.43, 0.545, e) : largo ? mix(0.20, 0.545, ease(s * 1.45)) : mix(0.45, 0.53, e); x = lato ? 0.985 - hh * asp / R : largo ? 0.5 : mix(0.42, 0.60, e);
+    } else { hh = largo ? tutta * mix(0.97, 0.87, s) : mix(0.475, 0.410, s); y = largo ? mix(0.54, 0.43, e) : mix(0.52, 0.47, e); x = largo ? 0.5 : mix(0.42, 0.56, e); }
+    return { x, y, hh };
   }
+  function drawFoto(k, s, zoom) {
+    const m = foto[k]; const asp = S.W / S.H; const q = riquadro(k, s, asp); const t = S.time; const [r0, rw] = m.rit; const lato = k === 'res' && asp > 1 && !solo;
+    let hh = q.hh * exp(zoom + 0.006 * sin(t * 0.21)); if (!lato) hh = min(hh, 0.5 * rw * m.R / asp, 0.5); const hw = hh * asp / m.R; let x = q.x + S.px * 0.010 + 0.003 * sin(t * 0.17); const y = clamp(q.y + S.py * 0.006, hh, 1 - hh);
+    if (!lato) x = clamp(x, r0 + hw, r0 + rw - hw); else x = min(x, 1 - hw);
+    const u = P.foto.u; gl.useProgram(P.foto.p); gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    setTex(u, [['uF', m.tF], ['uMask', m.tM], ['uWave', tex.wave], ['uNoise', tex.noise]]);
+    gl.uniform4f(u.uQ, (x - r0) / rw, y, hw / rw, hh); gl.uniform2f(u.uRit, r0, rw); gl.uniform2f(u.uPx, 1 / m.W, 1 / m.H); gl.uniform2f(u.uFx, k === 'res' ? 1 : 0, m.tM ? 2.2 : 0); gl.uniform1f(u.uSfuma, lato ? 0.24 : 0); gl.uniform1f(u.uTime, t);
+    gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+  async function loadFoto(k) {
+    const f = FOTO[k]; const v = f.v && verticale; const [i, ma] = await Promise.all([image(`${f.n}${v ? '-v' : !f.v && leggero ? '-m' : ''}.webp`, { srgb: true, size: true }), f.m ? packed(`${f.n}-maschere.webp`) : null]);
+    const rit = v ? f.v : [0, 1]; const [W, H] = i.size; foto[k] = { tF: i.t, W, H, R: W / H / rit[1], rit, tM: ma };
+  }
+
 
   /* ---------- Vita nella scena ---------- */
   const boats = []; const cars = []; const gulls = [];
@@ -657,27 +667,10 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     g.n = k; gl.bindBuffer(gl.ARRAY_BUFFER, g.b); gl.bufferSubData(gl.ARRAY_BUFFER, 0, g.data.subarray(0, k * 8));
   }
 
-  /* ---------- Regia: un solo volo continuo nello spazio vero ----------
-   * Le quattro fotografie hanno posizione e direzione reali (metri, nord in alto): la camera passa dai punti di scatto
-   * e tra l'uno e l'altro vola sul modello. Ogni chiave: posizione, sguardo, campo, spostamento del quadro, perno, ora. */
-  let staz = {};
-  function finestra(k, s, asp) {                                       // quale parte della foto si inquadra (s: 0 arrivo, 1 partenza)
-    const { W, H } = staz[k]; const land = asp > 1; const e = ease(s); let hh; let x; let y; let d;
-    if (k === 'cas') {
-      hh = land ? min(H * 0.465, W * 0.465 / asp) : H * mix(0.470, 0.445, s); x = land ? W * mix(0.49, 0.51, s) : W * mix(0.83, 0.50, e); y = H * 0.5; d = [mix(-2.4, 2.8, s), mix(0.4, -0.7, s), mix(0, 8, s)];
-    } else if (k === 'res') {
-      const z = solo ? 1 : ease(s * 1.25); hh = land ? mix(H * 0.355, W * 0.47 / asp, z) : H * mix(0.44, 0.36, s); y = land ? H * (solo ? mix(0.20, 0.545, ease(s * 1.45)) : mix(0.425, 0.545, z)) : H * mix(0.44, 0.53, e); x = land ? W * mix(0.27, 0.5, z) : W * mix(0.42, 0.60, e);     // in orizzontale: prima tutta la struttura, poi la piscina
-      d = [mix(-2.0, 2.2, s), mix(1.2, -1.5, s), mix(0, 3.6, s)];
-    } else {
-      hh = land ? min(H * 0.47, W * 0.47 / asp) : H * mix(0.46, 0.40, s); y = land ? H * mix(0.56, 0.42, e) : H * mix(0.54, 0.47, e); x = land ? W * 0.5 : W * mix(0.42, 0.56, e); d = [mix(0.42, -0.38, s), mix(0.16, -0.24, s), mix(0, 1.1, s)];
-    }
-    const hw = hh * asp; return { x: hw * 2 > W ? x : clamp(x, hw, W - hw), y: clamp(y, hh, max(hh, H - hh)), hh, d };
-  }
+  /* ---------- Regia ----------
+   * La camera della veduta aerea resta vicina al punto da cui la foto fu scattata: le case sono quelle vere, dritte e nitide.
+   * Ogni chiave: posizione, sguardo, campo, spostamento del quadro, perno, ora. */
   // stato della camera: x y z · rotta · picchiata · rollio · log(tangente mezza altezza) · spostamento quadro · log(perno) · ora · ampiezza del movimento · del trascinamento
-  const daStaz = (k, s, asp, h) => {
-    const m = staz[k]; const w = finestra(k, s, asp); const F = m.focus; const [a, b, c] = w.d; const R = m.R;
-    return [0, 1, 2].map((i) => m.C[i] + R[0][i] * a + R[1][i] * b + R[2][i] * c).concat([m.yaw < 0 ? m.yaw + 2 * PI : m.yaw, m.pitch, m.roll, log(w.hh / m.f), ((w.x - m.cx) / m.f * F - a) / (F - c), ((w.y - m.cy) / m.f * F - b) / (F - c), log(F), h, { cas: 0.6, res: 0.8, pal: 0.42 }[k], { cas: 0.22, res: 0.35, pal: 0.2 }[k]]);
-  };
   const inquadra = (v, asp, ox, oy, dr) => {                           // stato -> camera; il puntatore fa girare la camera attorno al soggetto
     const D = exp(v[9]); const az = (ox * v[11] + dr * v[12]); const el = oy * v[11]; const dir = (y, p) => [sin(y) * cos(p), cos(y) * cos(p), -sin(p)]; const f0 = dir(v[3], v[4]); const f1 = dir(v[3] + az, v[4] + el);
     const pos = [0, 1, 2].map((i) => v[i] + (f0[i] - f1[i]) * D); let hh = exp(v[6]) * 1000; return camera(pos, v[3] + az, v[4] + el, v[5], 1000, v[7] * 1000, v[8] * 1000, hh, asp);
@@ -689,149 +682,129 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
       const hl = min(m.W * 0.478 / max(asp, 1.2), 420); const hh = q(pv[0], hl); const x = q(pv[1], m.W * 0.5); const y = q(pv[2], 38 + hl);
       return { t, v: [m.C[0] + dx, m.C[1] + dy, m.C[2] + dz, m.yaw + rad(daz), m.pitch + rad(del), m.roll, log(hh / m.f), (x - m.cx) / m.f, (y - m.cy) / m.f, log(560), h, 1, 1] };
     };
-    const lib = (t, x, y, z, yaw, pitch, vl, vp, sx, syl, syp, D, h, sxp = sx) => ({ t, v: [x, y, z, rad(yaw), rad(pitch), 0, log(q(vp, vl)), q(sxp, sx), q(syp, syl), log(D), h, 1, 0.7] });    // vl, syl: schermo largo; vp, syp, sxp: telefono in verticale
-    const sta = (k, t0, t1, h0, h1) => [0, 0.34, 0.67, 1].map((s) => ({ t: mix(t0, t1, s), v: daStaz(k, s, asp, mix(h0, h1, s)) }));
-    chiavi = [
+    // inquadra un luogo restando vicino al punto di scatto della foto aerea: da li' le case sono quelle vere, nitide e dritte
+    // d: spostamento della camera; hl, hp: mezza altezza del quadro in pixel della foto (schermo largo, telefono); pl, pp: dove cade il luogo nel quadro; gira: rotta e picchiata in piu'
+    const luogo = (x, y) => { const p = m.at(x, y); p[2] += 6; return p; }; const CAS = luogo(306, 131); const RES = luogo(1184, 384); const PAL = luogo(572, 284);
+    const mira = (t, d, L, hl, hp, pl, pp, h, gira = [0, 0]) => {
+      const C = [0, 1, 2].map((i) => m.C[i] + d[i]); const yaw = m.yaw + rad(gira[0]); const pitch = m.pitch + rad(gira[1]); const c = camera(C, yaw, pitch, m.roll, 1000, 0, 0, 300, asp); const v = sub(L, C); const z = dot(v, c.F); const hh = q(hp, hl) / m.f;
+      return { t, v: [...C, yaw, pitch, m.roll, log(hh), dot(v, c.r) / z - q(pp[0], pl[0]) * hh * asp, -dot(v, c.u) / z + q(pp[1], pl[1]) * hh, log(hypot(...v)), h, 1, 1] };
+    };
+    chiavi = [                                                       // il bordo alto della foto resta sempre appena fuori dal quadro: si vede solo cio' che la foto ha visto
       aer(0, 0, 0, 0, 0, 0, 0),
-      lib(0.40, -372, 238, 293, 106.6, 27.0, 0.205, 0.33, -0.045, 0.075, 0.200, 510, 0.03),
-      lib(0.72, -285, 208, 172, 95, 20.5, 0.236, 0.42, -0.020, 0.030, 0.130, 400, 0.05),
-      lib(0.95, -168, 156, 70, 75, 8.5, 0.284, 0.47, 0, 0, 0.060, 280, 0.07),
-      // si entra e si esce da ogni foto lungo il suo asse: la prospettiva cambia poco e il modello resta coperto dalla foto
-      lib(1.12, -60, 91, 15, 56, -1.5, 0.280, 0.50, 0, 0, -0.120, 210, 0.08),
-      ...sta('cas', 1.26, 1.74, 0.08, 0.10),
-      lib(1.89, -78, 98, 40, 66, 7, 0.300, 0.50, 0, 0, 0.040, 200, 0.11),
-      // fra una tappa e l'altra si resta alti e lontani: e' la distanza a cui la foto aerea e' nitida
-      lib(2.02, -196, 138, 122, 100, 22, 0.285, 0.48, 0, 0, 0.040, 300, 0.12),
-      lib(2.15, -190, 134, 178, 124, 36, 0.270, 0.47, 0, 0, 0.020, 290, 0.14),
-      lib(2.28, -58, 102, 138, 163, 44, 0.270, 0.48, 0, -0.020, 0, 170, 0.155),
-      lib(2.38, 30, 52, 66, 199, 33, 0.235, 0.48, 0, -0.110, -0.030, 80, 0.16),
-      ...sta('res', 2.46, 3.02, 0.18, 0.30),
-      lib(3.12, 31, 42, 67, 200, 44, 0.235, 0.48, 0, 0, 0.010, 75, 0.38),
-      lib(3.24, -52, 98, 142, 160, 45, 0.280, 0.48, 0, 0, 0.010, 170, 0.52),
-      lib(3.40, -226, 176, 172, 117, 28, 0.265, 0.47, 0, 0, 0.050, 330, 0.82, -0.27),
-      lib(3.56, -196, 178, 100, 107, 16, 0.280, 0.46, 0, 0, 0.050, 300, 1.02, -0.18),
-      lib(3.70, -84, 168, 44, 100, 7, 0.300, 0.46, 0, 0, 0.040, 190, 1.16),
-      lib(3.82, 26, 158, 11, 94, -6, 0.330, 0.46, 0, 0.010, 0.020, 80, 1.25),
-      ...sta('pal', 3.94, 4.62, 1.30, 1.50),
-      lib(4.78, 34, 162, 18, 96, -2, 0.330, 0.46, 0, 0, 0.030, 85, 1.66),
-      lib(5.20, -160, 198, 136, 108, 20, 0.250, 0.44, -0.020, 0.040, 0.130, 330, 1.86),
-      aer(6, -8, 14, 6, 1.0, 0.6, 2, [860, 866, 560]),
+      mira(0.45, [22, -7, -22], PAL, 350, 520, [-0.05, 0.24], [0.13, 0.54], 0.03),
+      mira(0.97, [36, -11, -36], CAS, 300, 405, [-0.42, 0.60], [0.05, 0.73], 0.06),
+      mira(1.10, [80, -24, -78], CAS, 215, 300, [-0.30, 0.55], [0.04, 0.66], 0.07, [-1, 0]),
+      mira(3.42, [36, -11, -37], PAL, 335, 455, [-0.12, 0.20], [0.16, 0.52], 0.86),
+      mira(3.62, [58, -16, -60], PAL, 295, 405, [-0.08, 0.14], [0.05, 0.50], 1.02, [-0.6, 0]),
+      mira(3.75, [95, -24, -100], PAL, 215, 300, [-0.04, 0.10], [0.03, 0.46], 1.12, [-1.6, -0.5]),
+      mira(4.92, [85, -22, -90], PAL, 225, 310, [-0.04, 0.12], [0.04, 0.46], 1.46, [-1.6, -0.5]),
+      mira(5.05, [52, -14, -54], PAL, 315, 430, [-0.10, 0.18], [0.05, 0.50], 1.52),
+      aer(6, -5, 9, 4, 0.6, 0.3, 1.70, [700, 880, 694]),
     ];
   }
-  const regia = (T, asp, ox, oy, dr) => {                              // Hermite con tangenti limitate: passa per ogni ripresa senza scatti
+  const regia = (T, asp, ox, oy, dr, zoom = 0) => {                              // Hermite con tangenti limitate: passa per ogni ripresa senza scatti
     const L = chiavi; let i = 0; while (i < L.length - 2 && T > L[i + 1].t) i++;
     const a = L[i]; const b = L[i + 1]; const h = b.t - a.t; const x = clamp((T - a.t) / h); const n = a.v.length; const v = new Array(n);
     const slope = (k, j) => { const p = L[k - 1]; const c = L[k]; const q = L[k + 1]; if (!p || !q) return 0; const d0 = (c.v[j] - p.v[j]) / (c.t - p.t); const d1 = (q.v[j] - c.v[j]) / (q.t - c.t); return d0 * d1 <= 0 ? 0 : 2 * d0 * d1 / (d0 + d1); };
     const h00 = (1 + 2 * x) * (1 - x) ** 2; const h10 = x * (1 - x) ** 2; const h01 = x * x * (3 - 2 * x); const h11 = x * x * (x - 1);
     for (let j = 0; j < n; j++) v[j] = h00 * a.v[j] + h10 * h * slope(i, j) + h01 * b.v[j] + h11 * h * slope(i + 1, j);
-    return { cam: inquadra(v, asp, ox, oy, dr), h: v[10] };
+    v[6] += zoom; return { cam: inquadra(v, asp, ox, oy, dr), h: v[10] };
   };
-  // la foto riempie davvero tutto il quadro?
-  const pieno = (k, cam) => {
-    const m = foto[k]; return [[-1, -1], [1, -1], [-1, 1], [1, 1]].every(([x, y]) => {
-      const d = [0, 1, 2].map((i) => cam.F[i] + cam.r[i] * (x * cam.fr[0] + cam.fr[2]) - cam.u[i] * (cam.fr[3] - y * cam.fr[1])); const o = sub(cam.pos, m.C); const n = m.R[2]; const s = (m.focus - dot(o, n)) / dot(d, n); const p = [0, 1, 2].map((i) => o[i] + d[i] * s); const z = dot(p, n);
-      const u = (m.f * dot(p, m.R[0]) / z + m.cx + 0.5) / m.W; const v = (m.f * dot(p, m.R[1]) / z + m.cy + 0.5) / m.H; return u > 0.001 && u < 0.999 && v > 0.001 && v < 0.999;
-    });
-  };
-  const resa = (k, L, h) => {                                          // colore di ogni foto secondo l'ora
-    if (k === 'cas') return { grade: [1.05, 1.0, 0.95], lit: 0, expo: 1.05 };
-    if (k === 'res') return { grade: [1.02 * (L.day + L.gold * 0.96), L.day + L.gold * 0.76, 0.97 * (L.day + L.gold * 0.60)], lit: 0, expo: 1.04 };
-    const e = ease((h - 1.20) / 0.26); return { grade: [mix(1.02, 0.62, e), mix(0.95, 0.64, e), mix(0.88, 0.78, e)], lit: 0.15 + 1.25 * e, expo: 1, cielo: mix(0.95, 0.52, e) };
-  };
-
-  /* ---------- Testata con una sola foto in rilievo ---------- */
+  /* ---------- Testata con una sola foto ---------- */
   function frameSolo() {
-    resize();
-    const asp = S.W / S.H; const t = S.time; const b = stage.getBoundingClientRect(); const sc = clamp(-b.top / max(b.height, 1));
-    const s = solo === 'res' ? clamp(0.60 - 0.30 * sin(t * 0.075) - 0.35 * sc) : clamp(0.42 + 0.30 * sin(t * 0.085) + 0.35 * sc);
-    const cam = inquadra(daStaz(solo, s, asp, 0), asp, S.px * rad(2.6) + sin(t * 0.13) * rad(0.6), S.py * rad(1.6), 0);
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.W, S.H); gl.clearColor(0.02, 0.05, 0.08, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    drawStaz(solo, cam, light(0), 1, solo === 'res' ? { pieno: true, grade: [1.02, 1.0, 0.97], lit: 0, expo: 1.04 } : { pieno: true, grade: [0.80, 0.80, 0.88], lit: 1.05, expo: 1, cielo: 0.8 });
+    resize(); const t = S.time; const b = stage.getBoundingClientRect(); const sc = clamp(-b.top / max(b.height, 1));
+    const s = solo === 'res' ? clamp(0.56 - (S.W > S.H ? 0.05 : 0.14) * sin(t * 0.075) - 0.20 * sc) : clamp(0.42 + 0.30 * sin(t * 0.085) + 0.35 * sc);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.W, S.H); drawFoto(solo, s, 0);
   }
 
-  /* ---------- Cambio di messa a fuoco ---------- */
-  function sfoca(livello) {
-    gl.activeTexture(gl.TEXTURE0);
-    if (!S.sf || S.sf.w !== S.W || S.sf.h !== S.H) { if (S.sf) gl.deleteTexture(S.sf.t); const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, 6, gl.RGB8, S.W, S.H); texParams(false, true); S.sf = { t, w: S.W, h: S.H }; }
-    gl.bindTexture(gl.TEXTURE_2D, S.sf.t); gl.copyTexSubImage2D(gl.TEXTURE_2D, 0, 0, 0, 0, 0, S.W, S.H); gl.generateMipmap(gl.TEXTURE_2D);
-    stendi(livello);
-  }
-  const stendi = (livello) => { gl.disable(gl.DEPTH_TEST); gl.disable(gl.BLEND); gl.useProgram(P.sfoco.p); gl.uniform1i(P.sfoco.u.uA, 0); gl.uniform1f(P.sfoco.u.uL, min(livello, 4.5)); gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3); };
-  // quando e' gia' ben sfocata, la veduta si disegna a meta' risoluzione: stesso aspetto, meno lavoro per il telefono
-  function meta() {
-    const w = Math.ceil(S.W / 2); const h = Math.ceil(S.H / 2); let q = S.meta; if (q && q.w === w && q.h === h) return q; if (q) { gl.deleteTexture(q.t); gl.deleteRenderbuffer(q.d); gl.deleteFramebuffer(q.f); }
-    q = { w, h, t: gl.createTexture(), d: gl.createRenderbuffer(), f: gl.createFramebuffer() }; gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, q.t); gl.texStorage2D(gl.TEXTURE_2D, 5, gl.RGBA8, w, h); texParams(false, true);
-    gl.bindRenderbuffer(gl.RENDERBUFFER, q.d); gl.renderbufferStorage(gl.RENDERBUFFER, gl.DEPTH_COMPONENT24, w, h); gl.bindFramebuffer(gl.FRAMEBUFFER, q.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, q.t, 0); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, q.d); S.meta = q; return q;
-  }
-
-  /* ---------- Fotogramma ---------- */
+  /* ---------- Scene ----------
+   * Sette scene, sempre intere e nitide: tre sulla veduta aerea in rilievo e quattro fotografie. Lo scorrimento muove la camera dentro la scena;
+   * il passaggio dall'una all'altra parte da solo e si completa da solo in un secondo: ovunque ci si fermi si vede una foto intera, mai un'immagine a meta'. */
   const labels = Array.from(root.querySelectorAll('[data-pin]')).map((el) => ({ el, kind: el.dataset.pin, x: +el.dataset.x, y: +el.dataset.y, up: +(el.dataset.up || 10) }));
-  const pulse = (T, a, b, w) => ease((T - a) / w) * (1 - ease((T - b) / w));
-  const TAPPE = { cas: [0.84, 1.74, 0.26], res: [2.22, 3.02, 0.24], pal: [3.70, 4.62, 0.24] };
-  const FUOCO = { cas: [0.98, 1.74, 0.28, 2.2], res: [2.18, 3.02, 0.26, 2.8], pal: [3.62, 4.64, 0.26, 3.9] };       // quando la veduta esce di fuoco, e quanto
+  const didascalie = Array.from(root.querySelectorAll('[data-scena]'));
+  const SCENE = [{ t: [0, 0.97] }, { t: [1.26, 1.74], k: 'cas' }, { t: [2.08, 2.20], k: 'bel' }, { t: [2.46, 3.02], k: 'res' }, { t: [3.42, 3.62] }, { t: [3.94, 4.62], k: 'pal' }, { t: [5.05, 6] }];
+  const scenaDi = (T) => { let i = 0; while (i < SCENE.length - 1 && T >= (SCENE[i].t[1] + SCENE[i + 1].t[0]) / 2) i++; return i; };
+  const DURATA = 1.0;                                                 // secondi
+  const inFoto = () => !!solo || (!S.pas && !!SCENE[S.sc].k);
+  function disegna(i, T, avanti, zoom, ox, oy) {                       // avanti: quanto la camera sta gia' partendo (o deve ancora arrivare) lungo il volo
+    const q = SCENE[i]; const asp = S.W / S.H; gl.viewport(0, 0, S.W, S.H);
+    if (q.k) { const s = clamp((T - q.t[0]) / (q.t[1] - q.t[0])); const h = q.k === 'pal' ? 1.4 : 0.1; drawFoto(q.k, s, zoom); return { cam: null, h, L: light(h) }; }
+    const r = regia(clamp(T, ...q.t) + avanti, asp, ox, oy, S.dragX, zoom); const L = light(r.h); S.cam = r.cam;
+    gl.clearColor(...L.haze.map((v) => v ** (1 / 2.2)), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); drawTown(r.cam, L, 1);
+    return { cam: r.cam, h: r.h, L };
+  }
   function frame(T) {
     if (solo) { frameSolo(); return; }
+    const pas = S.pas; if (!pas) S.sc = scenaDi(T);
     resize();
     const asp = S.W / S.H; const t = S.time; if (abs(asp - S.asp) > 0.004) { S.asp = asp; direct(asp); }
     const ox = rad(1.0) * sin(t * 0.11) + S.px * rad(3.2); const oy = rad(0.5) * sin(t * 0.14 + 1) + S.py * rad(1.7);
     live(t);
-    let k = ''; let x = 0; for (const n in TAPPE) { const y = foto[n] ? pulse(T, ...TAPPE[n]) : 0; if (y > x) { x = y; k = n; } }
-    const r = regia(T, asp, ox, oy, S.dragX); const L = light(r.h); S.cam = r.cam;
-    const tutto = x >= 0.999 && pieno(k, r.cam);
-    if (x > 0.001 && !tutto) {                                         // la foto vera si disegna a parte e si posa sul modello, nello stesso punto dello spazio
-      if (!fboA) fboA = makeFbo();
-      gl.bindFramebuffer(gl.FRAMEBUFFER, fboA.ms); gl.viewport(0, 0, S.W, S.H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); drawStaz(k, r.cam, L, 1, resa(k, L, r.h));
-      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fboA.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fboA.rs); gl.blitFramebuffer(0, 0, S.W, S.H, 0, 0, S.W, S.H, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+    const i = S.sc; const w = pas ? ease((pas.p - 0.28) / 0.44) : 1; let A = null; let B = null;
+    if (pas && w < 1) {                                                // la scena che lascia: si avvicina ancora un poco mentre sfuma
+      const e = pas.p * pas.p; const dopo = w > 0; if (dopo) { if (!fboA || fboA.w !== S.W || fboA.h !== S.H) { freeFbo(); fboA = makeFbo(); } }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, dopo ? fboA.ms : null); A = disegna(pas.da, pas.Ta, pas.verso * 0.10 * e, (SCENE[pas.da].k ? -0.07 : -0.20) * e, ox, oy);
+      if (dopo) { gl.bindFramebuffer(gl.READ_FRAMEBUFFER, fboA.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, fboA.rs); gl.blitFramebuffer(0, 0, S.W, S.H, 0, 0, S.W, S.H, gl.COLOR_BUFFER_BIT, gl.NEAREST); }
     }
-    let sf = 0; for (const n in FUOCO) if (foto[n]) { const [a, b, w, q] = FUOCO[n]; sf = max(sf, q * pulse(T, a, b, w)); }
-    sf = sf > 0.04 ? max(0, sf + Math.log2(S.H / 900)) : 0; const mz = !tutto && sf > 1.15 ? meta() : null;
-    gl.bindFramebuffer(gl.FRAMEBUFFER, mz ? mz.f : null); gl.viewport(0, 0, mz ? mz.w : S.W, mz ? mz.h : S.H); gl.clearColor(...L.haze.map((v) => v ** (1 / 2.2)), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (tutto) drawStaz(k, r.cam, L, 1, { ...resa(k, L, r.h), pieno: true });
-    else {
-      const C = x > 0.001 ? resa(k, L, r.h) : null; drawTown(r.cam, L, 1, C && { m: foto[k], x, expo: C.expo * (C.cielo || 1) });
-      if (mz) { gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.W, S.H); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, mz.t); gl.generateMipmap(gl.TEXTURE_2D); stendi(sf - 1); } else if (sf > 0) sfoca(sf);
-      if (x > 0.001) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P.comp.p); bind(0, fboA.t); gl.uniform1i(P.comp.u.uA, 0); gl.uniform1f(P.comp.u.uX, x); gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); }
+    if (w > 0) {
+      const e = pas ? (1 - pas.p) ** 2 : 0; gl.bindFramebuffer(gl.FRAMEBUFFER, null); B = disegna(i, T, pas ? -pas.verso * 0.10 * e : 0, (SCENE[i].k ? 0.04 : -0.20) * e, ox, oy);
+      if (A) { gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P.comp.p); bind(0, fboA.t); gl.uniform1i(P.comp.u.uA, 0); gl.uniform1f(P.comp.u.uX, 1 - w); gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND); }
     }
-    // velo di nuvole e bordi
+    const r = B && (w > 0.5 || !A) ? B : A; const L = r.L; const foto_w = (B && SCENE[i].k ? w : 0) + (A && SCENE[pas.da].k ? 1 - w : 0);                        // quanto pesa la fotografia nel quadro
+    // velo di nuvole (solo sulla veduta aerea) e bordi appena piu' scuri
     gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(P.veil.p); const v = P.veil.u;
-    bind(0, tex.noise); gl.uniform1i(v.uNoise, 0); gl.uniform1f(v.uTime, t); gl.uniform1f(v.uAsp, asp); gl.uniform1f(v.uVig, 0.30); gl.uniform2f(v.uDrift, r.cam.pos[0] * 0.0012, r.cam.pos[1] * 0.0012);
-    gl.uniform1f(v.uCloud, (1 - x) * (0.55 * (1 - ease(T / 0.6)) + 0.30 * ease((T - 5.3) / 0.6))); const toni = (d, g, u, n) => d.map((q, i) => (r.h < 1 ? mix(q, g[i], L.gold) : L.night < 0.5 ? mix(g[i], u[i], L.night * 2) : mix(u[i], n[i], L.night * 2 - 1)));
+    bind(0, tex.noise); gl.uniform1i(v.uNoise, 0); gl.uniform1f(v.uTime, t); gl.uniform1f(v.uAsp, asp); gl.uniform1f(v.uVig, 0.20 - 0.12 * foto_w); gl.uniform2f(v.uDrift, r.cam ? r.cam.pos[0] * 0.0012 : 0, r.cam ? r.cam.pos[1] * 0.0012 : 0);
+    gl.uniform1f(v.uCloud, (1 - foto_w) * (0.45 * (1 - ease(T / 0.6)) + 0.30 * ease((T - 5.3) / 0.6))); const toni = (d, g, u, n) => d.map((q, j) => (r.h < 1 ? mix(q, g[j], L.gold) : L.night < 0.5 ? mix(g[j], u[j], L.night * 2) : mix(u[j], n[j], L.night * 2 - 1)));
     gl.uniform3fv(v.uCol, toni([0.93, 0.95, 0.97], [0.97, 0.83, 0.71], [0.50, 0.50, 0.66], [0.10, 0.13, 0.22]));
     gl.bindVertexArray(emptyVAO); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.disable(gl.BLEND);
     // dietro i testi delle tappe l'immagine si scurisce appena, per leggere bene
-    const lato = max(pulse(T, 1.06, 1.72, 0.24), pulse(T, 2.30, 2.98, 0.24), pulse(T, 3.78, 4.56, 0.24)).toFixed(3); const ombra = (0.35 + 0.65 * max(1 - ease((T - 0.3) / 0.5), ease((T - 5.2) / 0.5))).toFixed(3); if (lato + ombra !== S.lato) { S.lato = lato + ombra; stage.style.setProperty('--lato', lato); stage.style.setProperty('--ombra', ombra); }
-    // cartellini agganciati ai palazzi
-    const show = { cas: pulse(T, 0.86, 1.00, 0.08), res: pulse(T, 2.12, 2.24, 0.05) + pulse(T, 5.74, 9, 0.12), pal: pulse(T, 3.40, 3.62, 0.08) + pulse(T, 5.74, 9, 0.12) };
+    const scritta = (j) => (SCENE[j].k && SCENE[j].k !== 'bel' ? 1 : 0); const lato = ((B ? w * scritta(i) : 0) + (A ? (1 - w) * scritta(pas.da) : 0)).toFixed(3); const ombra = (0.35 + 0.65 * max(1 - ease((T - 0.3) / 0.5), ease((T - 5.2) / 0.5))).toFixed(3); if (lato + ombra !== S.lato) { S.lato = lato + ombra; stage.style.setProperty('--lato', lato); stage.style.setProperty('--ombra', ombra); }
+    // cartellini agganciati ai palazzi, solo sulla veduta aerea
+    const ar = B && !SCENE[i].k ? [B, i, T, w * w] : A && !SCENE[pas.da].k ? [A, pas.da, pas.Ta, (1 - w) ** 2] : null; const n = ar ? ar[1] : -1; const fin = n === 6 ? ease((ar[2] - 5.70) / 0.12) : 0;
+    const show = { cas: n === 0 ? ease((ar[2] - 0.80) / 0.09) : 0, res: fin, pal: n === 4 ? 1 : fin };
+    didascalie.forEach((d) => { const o = (B && SCENE[i].k === d.dataset.scena ? w * w : A && SCENE[pas.da].k === d.dataset.scena ? (1 - w) ** 2 : 0).toFixed(3); if (o !== d.o) { d.o = o; d.style.opacity = o; d.style.visibility = +o ? 'visible' : 'hidden'; } });
     labels.forEach((l) => {
-      const o = clamp(show[l.kind] || 0) * (1 - x); if (!l.w) { l.w = town.at(l.x, l.y); l.w[2] += l.up; }
-      const q = project(r.cam, l.w); const bordo = clamp((0.94 - abs(q[0])) / 0.1); const vis = o * bordo > 0.01 && q[2] > 1 && abs(q[1]) < 1;
+      if (!ar || !show[l.kind]) { if (l.vis !== false) { l.vis = false; l.el.style.opacity = 0; } return; }
+      if (!l.w) { l.w = town.at(l.x, l.y); l.w[2] += l.up; }
+      const q = project(ar[0].cam, l.w); const o = show[l.kind] * ar[3] * clamp((0.94 - abs(q[0])) / 0.1); const vis = o > 0.01 && q[2] > 1 && abs(q[1]) < 1;
       if (vis && !l.vis) l.el.querySelector('.volo__lab').classList.toggle('volo__lab--l', q[0] > 0.25); l.vis = vis;                    // il cartellino si apre dal lato dove c'e' posto
-      l.el.style.opacity = vis ? (o * bordo).toFixed(3) : 0; if (vis) l.el.style.transform = `translate3d(${((q[0] * 0.5 + 0.5) * 100).toFixed(3)}cqw,${((0.5 - q[1] * 0.5) * 100).toFixed(3)}cqh,0)`;
+      l.el.style.opacity = vis ? o.toFixed(3) : 0; if (vis) l.el.style.transform = `translate3d(${((q[0] * 0.5 + 0.5) * 100).toFixed(3)}cqw,${((0.5 - q[1] * 0.5) * 100).toFixed(3)}cqh,0)`;
     });
   }
 
-  /* ---------- Tempo: lo scorrimento della pagina decide il punto del volo ---------- */
-  const marks = Array.from(root.querySelectorAll('[data-t]'));
-  let keys = [];
-  function measure() {
-    const top = root.getBoundingClientRect().top + scrollY; const vh = innerHeight;
-    /* due valori (data-t="arrivo partenza"): la camera resta sulla foto finche' il testo attraversa lo schermo */ keys = marks.flatMap((el) => { const r = el.getBoundingClientRect(); const c = r.top + scrollY - top; const m = c + r.height / 2; const t = el.dataset.t.split(' ').map(Number); return t.length > 1 ? [[m - vh * 0.85, t[0]], [m - vh * 0.15, t[1]]] : [[el.dataset.at === 'top' ? c : m - vh / 2, t[0]]]; }).sort((a, b) => a[0] - b[0]);
+  /* ---------- Tempo: lo scorrimento della pagina decide la scena e il punto del volo ---------- */
+  const marks = Array.from(root.querySelectorAll('[data-t]')); const testi = marks.filter((el) => el.dataset.t.includes(' ')); const ultimo = marks.find((el) => +el.dataset.t > 1);
+  let keys = []; let zone = [];
+  function measure() {                                                 // la fotografia di una tappa resta finche' il suo testo e' sullo schermo; fra un testo e l'altro c'e' la veduta aerea
+    if (solo || !ultimo) return;
+    const top = root.getBoundingClientRect().top; const vh = innerHeight;
+    const prima = innerWidth <= 900 || innerWidth < vh * 0.8 ? 0.18 : 0;                                      // dove il testo sta su un cartoncino, prima si vede la fotografia intera e pulita
+    zone = testi.map((el) => { const r = el.getBoundingClientRect(); return [r.top - top - vh * (0.95 + prima), r.bottom - top - vh * 0.04]; });
+    for (let i = 1; i < zone.length; i++) zone[i - 1][1] = max(zone[i - 1][0] + vh * 0.3, min(zone[i - 1][1], zone[i][0] - vh * 0.25));
+    keys = [[0, SCENE[0].t[0]]]; zone.forEach(([a, b], i) => keys.push([a, SCENE[2 * i].t[1]], [a, SCENE[2 * i + 1].t[0]], [b, SCENE[2 * i + 1].t[1]], [b, SCENE[2 * i + 2].t[0]])); keys.push([max(ultimo.getBoundingClientRect().top - top, keys[keys.length - 1][0] + vh * 0.2), SCENE[SCENE.length - 1].t[1]]);
   }
-  function timeline() {
-    const y = scrollY - (root.getBoundingClientRect().top + scrollY); if (!keys.length) return 0; if (y <= keys[0][0]) return keys[0][1];
+  function timeline(d = 0) {
+    const y = d - root.getBoundingClientRect().top; if (!keys.length) return 0; if (y <= keys[0][0]) return keys[0][1];
     for (let i = 1; i < keys.length; i++) if (y < keys[i][0]) return mix(keys[i - 1][1], keys[i][1], (y - keys[i - 1][0]) / (keys[i][0] - keys[i - 1][0]));
     return keys[keys.length - 1][1];
+  }
+  const pronta = (i, T) => { if (!SCENE[i].k || foto[SCENE[i].k]) return [i, T]; let j = i - 1; while (SCENE[j].k && !foto[SCENE[j].k]) j--; return [j, SCENE[j].t[1]]; };          // finche' la fotografia non e' arrivata si aspetta sulla veduta aerea
+  function segui(dt) {
+    let T = timeline(); let i = scenaDi(T); if (i !== S.sc) { T = timeline(innerHeight * (i > S.sc ? -0.012 : 0.012)); i = scenaDi(T); }                                  // un piccolo gioco, per non rimbalzare sul confine
+    [i, T] = pronta(i, T); S.target = T;
+    if (!S.pas && i !== S.sc) { S.pas = { da: S.sc, a: i, Ta: S.T, p: 0, verso: i > S.sc ? 1 : -1 }; S.sc = i; S.T = T; } else if (i === S.sc) { S.T += (T - S.T) * (1 - exp(-dt * 5.2)); if (abs(T - S.T) < 1e-4) S.T = T; }
+    if (S.pas) { S.pas.p += dt / DURATA * (i !== S.sc ? 2 : 1); if (S.pas.p >= 1) S.pas = null; }
   }
   let last = 0; let running = false; let hist = [];
   function tick(now) {
     if (!running) return;
     requestAnimationFrame(tick);
     const dt = min(0.1, (now - last) / 1000 || 0.016); const raw = now - last; last = now; S.time += dt;
-    S.target = solo ? 0 : timeline(); const k = 1 - exp(-dt * 5.2); S.T += (S.target - S.T) * k; if (abs(S.target - S.T) < 1e-4) S.T = S.target;
+    if (!solo) segui(dt);
     const kk = 1 - exp(-dt * 3.2); S.px += (S.tx - S.px) * kk; S.py += (S.ty - S.py) * kk; if (!S.drag) S.dragX *= exp(-dt * 1.6);
-    frame(S.T);
-    // qualità adattiva: se il dispositivo fatica, si riduce la risoluzione
-    if (raw > 0 && raw < 400) { hist.push(raw); if (hist.length >= 45) { const a = hist.sort((p, q) => p - q)[22]; hist = []; if (a > 24 && S.dpr > 0.8) { S.dpr = max(0.8, S.dpr * (a > 48 ? 0.66 : 0.82)); } else if (a > 80 && ++S.slow > 1) { running = false; off(); root.classList.remove('is-live'); } } }
+    const prima = S.pas; frame(S.T);
+    // qualità adattiva: se il dispositivo fatica, si riduce la risoluzione di quel tipo di scena
+    if (raw > 0 && raw < 400 && !prima) { hist.push(raw); if (hist.length >= 45) { const a = hist.sort((p, q) => p - q)[22]; hist = []; const c = inFoto() ? 'dprF' : 'dprA'; if (a > 24 && S[c] > 0.8) { S[c] = max(0.8, S[c] * (a > 48 ? 0.66 : 0.82)); } else if (a > 80 && ++S.slow > 1) { running = false; off(); root.classList.remove('is-live'); } } } else if (prima) hist = [];
   }
   // il titolo sfuma appena si parte, cosi' non resta sopra i tetti
   const titolo = root.querySelector('.volo__title'); const piede = root.querySelector('.volo__hero .bb-foot');
@@ -840,24 +813,19 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
   const start = () => { if (running || !S.ready || document.hidden || !S.visible) return; running = true; last = performance.now(); hist = []; requestAnimationFrame(tick); };
   const stop = () => { running = false; };
 
-  async function loadStaz(k) {
-    const n = { cas: 'castello', res: 'residence', pal: 'palazzo' }[k]; const sfx = small ? '-m' : '';
-    const [mm, f, ma, li, ci] = await Promise.all([loadModel(`${n}${sfx}.bin`), image(`${n}${sfx}.webp`, { srgb: true }), packed(`${n}-maschere.webp`), k === 'pal' ? image(`${n}-luci.webp`) : null, k === 'res' ? null : image(`${n}-cielo.webp`, { mip: false })]);
-    Object.assign(mm, { tF: f, tM: ma, tL: li, tC: ci }); foto[k] = mm; if (solo) staz[k] = mm;
-  }
 
   /* ---------- Avvio ---------- */
   async function init() {
-    const sfx = small ? '-m' : '';
-    P = { sky: program(VS_SKY, FS_SKY), staz: program(VS_MESH, FS_STAZ) }; tex.noise = generated(FS_NOISE, 512, true); tex.wave = generated(FS_WAVE, 512, true);
+    const sfx = leggero ? '-m' : ''; const geo = small ? '-m' : '';
+    P = { foto: program(VS_FULL, FS_FOTO) }; tex.noise = generated(FS_NOISE, 512, true); tex.wave = generated(FS_WAVE, 512, true);
     if (solo) {
-      await loadStaz(solo);
+      await loadFoto(solo);
       if (gl.getError() || gl.isContextLost()) throw new Error('webgl');
       S.ready = true; frame(0); root.classList.add('is-live'); start(); return;
     }
-    Object.assign(P, { land: program(VS_MESH, FS_LAND), terra: program(VS_TERRA, FS_TERRA), sea: program(VS_MESH, FS_SEA), obj: program(VS_OBJ, FS_OBJ), glow: program(VS_GLOW, FS_GLOW), comp: program(VS_FULL, FS_COMP), sfoco: program(VS_FULL, FS_SFOCO), veil: program(VS_FULL, FS_VEIL) });
-    const [m, a, b, c, d, e, g] = await Promise.all([loadModel(`pizzo${sfx}.bin`), image(`pizzo-giorno${sfx}.webp`, { srgb: true }), packed('pizzo-maschere.webp'), packed('pizzo-ambiente.webp'), image('pizzo-tramonto.webp'), image(`pizzo-notte${sfx}.webp`), image('pizzo-mare.webp', { srgb: true, mip: false })]);
-    town = m; staz = m.staz; Object.assign(tex, { foto: a, mask: b, amb: c, gold: d, night: e, ext: g });
+    Object.assign(P, { sky: program(VS_SKY, FS_SKY), land: program(VS_MESH, FS_LAND), terra: program(VS_TERRA, FS_TERRA), sea: program(VS_MESH, FS_SEA), obj: program(VS_OBJ, FS_OBJ), glow: program(VS_GLOW, FS_GLOW), comp: program(VS_FULL, FS_COMP), veil: program(VS_FULL, FS_VEIL) });
+    const [m, a, b, c, d, e, g] = await Promise.all([loadModel(`pizzo${geo}.bin`), image(`pizzo-giorno${sfx}.webp`, { srgb: true }), packed('pizzo-maschere.webp'), packed('pizzo-ambiente.webp'), image('pizzo-tramonto.webp'), image(`pizzo-notte${sfx}.webp`), image('pizzo-mare.webp', { srgb: true, mip: false })]);
+    town = m; Object.assign(tex, { foto: a, mask: b, amb: c, gold: d, night: e, ext: g });
     // profondita' della foto aerea, per togliere i volumi che le starebbero davanti
     m.tZ = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, m.tZ); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, m.gw, m.gh, 0, gl.RED, gl.FLOAT, m.Z); texParams(false, false);
     // il mare: un piano fino all'orizzonte, piu' fitto vicino
@@ -865,12 +833,15 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     m.seaVAO = gl.createVertexArray(); gl.bindVertexArray(m.seaVAO); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(q), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 20, 0); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 20, 12); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(ix), gl.STATIC_DRAW); gl.bindVertexArray(null);
     initLights(m.lamps || []); initLife(); measure();
     if (gl.getError() || gl.isContextLost()) throw new Error('webgl');
-    S.ready = true; S.T = S.target = timeline(); S.time = 20; frame(S.T);
+    S.ready = true; S.T = timeline(); [S.sc, S.T] = pronta(scenaDi(S.T), S.T); S.target = S.T; S.time = 20; frame(S.T);
     root.classList.add('is-live'); start();
-    // il resto arriva dopo, senza rallentare l'apertura: prima i dintorni, poi le foto ravvicinate nell'ordine del volo
+    // il resto arriva dopo, senza rallentare l'apertura: le fotografie nell'ordine del volo, poi i dintorni
     const later = async () => {
-      const [tm, tt, tb, tr] = await Promise.all([loadTerra(`terra${sfx}.bin`), image(`terra${sfx}.webp`, { srgb: true }), image('bosco.webp', { srgb: true }), image('roccia.webp', { srgb: true })]); for (const t of [tb, tr]) { gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q, gl.REPEAT)); } tex.terra = tt; tex.bosco = tb; tex.roccia = tr; terra = tm; tex.det = await image(`terra-dettaglio${sfx}.webp`, { srgb: true });
-      for (const k of ['cas', 'res', 'pal']) await loadStaz(k).catch(() => {});
+      await loadFoto('cas').catch(() => {});
+      const [tm, tt, tb, tr] = await Promise.all([loadTerra(`terra${geo}.bin`), image(`terra${sfx}.webp`, { srgb: true }), image('bosco.webp', { srgb: true }), image('roccia.webp', { srgb: true })]); for (const t of [tb, tr]) { gl.bindTexture(gl.TEXTURE_2D, t); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((q) => gl.texParameteri(gl.TEXTURE_2D, q, gl.REPEAT)); } tex.terra = tt; tex.bosco = tb; tex.roccia = tr; terra = tm; 
+      for (const k of ['bel', 'res', 'pal']) await loadFoto(k).catch(() => {});
+      tex.det = await image(`terra-dettaglio${sfx}.webp`, { srgb: true });
+      
     };
     const go = () => later().catch((err) => { if (debug) console.error(err); });
     if (debug) await go(); else if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 900 }); else setTimeout(go, 400);
@@ -881,7 +852,7 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
   // "Vola sulla Marina": la pagina scorre da sola fino alla prima tappa; qualsiasi gesto la ferma
   const cue = root.querySelector('.volo__cue');
   if (cue) cue.addEventListener('click', (e) => {
-    const i = keys.findIndex((q) => q[1] > 0.9); if (!S.ready || i < 0) return; const arrivo = mix(keys[i][0], (keys[i + 1] || keys[i])[0], 0.42);
+    if (!S.ready || !zone.length) return; const arrivo = mix(zone[0][0], zone[0][1], 0.45);
     e.preventDefault();
     const from = scrollY; const to = root.getBoundingClientRect().top + scrollY + arrivo; const t0 = performance.now(); let go = true;
     const halt = () => { go = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => removeEventListener(n, halt)); };
@@ -907,7 +878,7 @@ void main(){float l=floor(uL);o=vec4(mix(bs(vT,l),bs(vT,l+1.),uL-l),1.);}`;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, S.W, S.H); gl.clearColor(...L.haze.map((q) => q ** (1 / 2.2)), 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); drawTown(cam, L, 1); gl.finish();
     return (o.pins || []).map(([x, y, up]) => { const w = m.at(x, y); w[2] += up; const p = project(cam, w); return [(p[0] * 0.5 + 0.5) * 100, (0.5 - p[1] * 0.5) * 100]; });
   };
-  if (debug) window.volo = { vista, S, frame, light, timeline, measure, live, get town() { return town; }, get terra() { return terra; }, get chiavi() { return chiavi; }, foto, stop, start, tex, gl, regia, direct };
+  if (debug) window.volo = { vista, S, frame, light, timeline, measure, live, get town() { return town; }, get terra() { return terra; }, get chiavi() { return chiavi; }, foto, stop, start, tex, gl, regia, direct, SCENE, segui, scenaDi };
   const boot = () => init().catch((err) => { if (debug) console.error(err); off(); });
   if (debug || document.readyState === 'complete') boot(); else addEventListener('load', () => setTimeout(boot, 60));
 })();

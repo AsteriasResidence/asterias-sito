@@ -30,12 +30,13 @@ vec2 cut(vec2 t,out float a){a=1.;if(uK==0)return t;float s=sd(t);
 `;
   const FS_LAND = `in vec2 vT;in vec3 vP;out vec4 o;${COMMON}${SDF}
 uniform sampler2D uF,uMask,uAmb,uGold,uNight;uniform float uLights,uVed;
-void main(){float a;vec2 t=cut(vT,a);
+void main(){float a;vec2 t=vT;
+ if(uK==3){a=1.;vec2 dx=dFdx(vT)/uPx,dy=dFdy(vT)/uPx;float s=abs(dx.x*dy.y-dx.y*dy.x),m=dot(dx,dx)+dot(dy,dy);if(s<.05*m)discard;}else t=cut(vT,a);          // la superficie tesa: solo finche' non si stira troppo
  float wa=texture(uMask,t).r;if(uK!=1)a=clamp((.52-wa)/max(fwidth(wa)*1.2,.06)+.5,0.,1.);   // la riva
  {vec2 e=min(vT,1.-vT)*vec2(48.,34.);a*=clamp(min(e.x,e.y),0.,1.);}if(uVed<.999)a*=clamp(uVed*1.3-.15+(h21(gl_FragCoord.xy)-.5)*.26,0.,1.);if(a<.03)discard;                 // al bordo della foto si passa ai dintorni; dall'alto, all'ortofoto
  vec3 am=texture(uAmb,t).rgb;                                   // r luce ambiente, g ordine di accensione, b chiome
  if(am.b>.1){vec2 w=texture(uNoise,vP.xy/46.+vec2(uTime*.045,uTime*.03)).ba-.5;t+=uPx*w*1.7*am.b;}
- vec3 c=texture(uF,t).rgb;
+ vec3 c=texture(uF,t,-.7).rgb;                                  // un livello piu' definito: i contorni restano netti anche in prospettiva
  {vec3 m=texture(uF,t,2.6).rgb;c=mix(c,max(c,m*.46),.6);}       // i tratti scuri sottili si schiariscono, come nelle foto dal vero
  {vec2 x=t*vec2(textureSize(uF,0));float mg=smoothstep(1.05,.35,max(length(dFdx(x)),length(dFdy(x))));vec2 u=x/330.;           // da vicino: grana fine di muri, tetti e strade
   c*=1.+(textureLod(uNoise,u,0.).b-textureLod(uNoise,u,4.).b)*mg*1.5;}

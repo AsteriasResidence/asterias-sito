@@ -11,7 +11,9 @@ def tono(im,sat=.88,b=-1.5):
 if __name__=='__main__':
     q=sys.argv[1:] or ['foto','luci','mare','terra']
     if 'foto' in q:
-        im=tono(cv2.imread('aerea4.png')); cv2.imwrite('giorno4.png',im,[16,1]); salva(rs(im,4096,round(4096*H/W)),'pizzo-giorno.webp',70); salva(rs(im,2048,round(2048*H/W)),'pizzo-giorno-m.webp',66)
+        # due ingrandimenti della stessa foto: uno ha i contorni piu' netti, l'altro la grana piu' vera; insieme restano fedeli e nitidi
+        a=cv2.addWeighted(cv2.imread('aerea4_vecchia.png'),.62,cv2.imread('aerea4_nuova.png'),.38,0); a=cv2.addWeighted(a,1.35,cv2.GaussianBlur(a,(0,0),1.6),-.35,0); cv2.imwrite('aerea4.png',a,[16,1])
+        im=tono(a); cv2.imwrite('giorno4.png',im,[16,1]); salva(rs(im,4096,round(4096*H/W)),'pizzo-giorno.webp',74); salva(rs(im,2048,round(2048*H/W)),'pizzo-giorno-m.webp',70)
     wat=np.load('m_water.npy').astype(np.float32); sand=np.load('m_sand.npy').astype(np.float32)
     if 'luci' in q:
         # distanza dalla riva in metri sul piano del mare; sabbia o scogli

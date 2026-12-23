@@ -71,7 +71,7 @@
   <div class="wrap wrap-sm reveal">
     <h2 class="h-lg" id="faq" style="margin-bottom:40px">Domande frequenti</h2>
     <div class="faq">
-      {% for f in home.faq %}
+      {% for f in pieno(home.faq) %}
       <details>
         <summary>{{ f.q }}</summary>
         <p>{{ f.a }}</p>

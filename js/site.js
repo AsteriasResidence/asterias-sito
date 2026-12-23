@@ -23,6 +23,18 @@
   const itDate = (iso) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
   const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
+  /* ---------- Tabella di confronto ----------
+   * Sul telefono le righe diventano schede: i ruoli la fanno leggere comunque come tabella ai lettori di schermo. */
+  $$('.versus').forEach((table) => {
+    const role = (sel, name) => $$(sel, table).forEach((el) => el.setAttribute('role', name));
+    table.setAttribute('role', 'table');
+    role('thead, tbody, tfoot', 'rowgroup');
+    role('tr', 'row');
+    role('td', 'cell');
+    role('th[scope="col"]', 'columnheader');
+    role('th[scope="row"]', 'rowheader');
+  });
+
   /* ---------- Menu del telefono ---------- */
   const menu = $('#menu');
   const openBtns = $$('[data-menu-open]');
@@ -201,7 +213,7 @@
     const pick = (i) => {
       const p = places[i];
       if (!p) return;
-      pins.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      pins.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.pin) === i)));
       if (img) {
         img.hidden = !p.src;
         if (p.src) {

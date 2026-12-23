@@ -1,10 +1,10 @@
 {% if not page.plain %}
 <section class="cta" aria-labelledby="cta-titolo">
-  {{ img('barca-sul-mare', alt='', cls='cta__img par') }}
+  {{ img('pizzo-notte', alt='', cls='cta__img par') }}
   <div class="cta__inner reveal">
     <p class="eyebrow">{{ site.cta.eyebrow }}</p>
-    <h2 id="cta-titolo">Il tuo posto sul mare <em>ti aspetta</em></h2>
-    <p>{{ site.cta.text }}</p>
+    <h2 id="cta-titolo">Il tuo posto sul mare <em class="nobr">ti aspetta</em></h2>
+    <p>{{ site.cta.text if ok(site.cta.text) else site.cta.text_breve }}</p>
     <div class="btn-row">
       <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
       <a class="btn btn-ghost" href="{{ wa() }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -16,12 +16,12 @@
   <div class="site-footer__cols">
     <div class="site-footer__about">
       <div class="site-footer__logos">
-        <a href="residence.html">{{ img('logo-residence', alt='Asterias Residence', cls='logo') }}</a>
-        <a href="palace-suites.html">{{ img('logo-palace-suites', alt='Asterias Palace Suites', cls='logo') }}</a>
+        <a href="residence.html">{{ img('logo-residence-chiaro', alt='Asterias Residence', cls='logo') }}</a>
+        <a href="palace-suites.html">{{ img('logo-palace-suites-chiaro', alt='Asterias Palace Suites', cls='logo') }}</a>
       </div>
       <address>
         Residence: {{ site.residence.street }}, {{ site.residence.city }} ({{ site.residence.province }})<br>
-        Palace Suites: {{ site.palace.building }}, {{ site.palace.street }}, {{ site.palace.city }} ({{ site.palace.province }})
+        Palace Suites: {{ site.palace.building }}, {{ site.palace.street if ok(site.palace.street) else site.palace.area }}, {{ site.palace.city }} ({{ site.palace.province }})
       </address>
       <div class="site-footer__contacts">
         <a class="flink" href="{{ tel(site.phone) }}">{{ site.phone }}</a>
@@ -58,14 +58,14 @@
   </div>
   <div class="site-footer__legal">
     <p>© {{ year }} Asterias Residence · Asterias Palace Suites · Pizzo</p>
-    <p>CIN Residence {{ site.cin_residence }} · CIN Palace Suites {{ site.cin_palace }} · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
+    <p>{% if ok(site.cin_residence) %}CIN Residence {{ site.cin_residence }} · {% endif %}{% if ok(site.cin_palace) %}CIN Palace Suites {{ site.cin_palace }} · {% endif %}<a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
   </div>
   <div class="site-footer__mark" aria-hidden="true"></div>
   {% if not page.plain and page.out != 'prenota.html' %}<div class="mbar-spacer" aria-hidden="true"></div>{% endif %}
 </footer>
 {% if not page.plain and page.out != 'prenota.html' %}
-<div class="mbar">
+<nav class="mbar" aria-label="Prenota o scrivici">
   <a class="btn" href="prenota.html">Verifica disponibilità</a>
   <a class="mbar__wa" href="{{ wa() }}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{{ m.wa_icon() }}</a>
-</div>
+</nav>
 {% endif %}

@@ -29,7 +29,8 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-{% block preload %}{% if page.hero %}{{ preload(page.hero) }}{% endif %}{% endblock %}
+{% block preload %}{% if page.get('foto3d') %}<link rel="preload" as="image" href="img/3d/{{ page.foto3d }}-apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/3d/{{ page.foto3d }}-apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">{% elif page.hero %}{{ preload(page.hero) }}{% endif %}{% endblock %}
 <link rel="stylesheet" href="{{ v('css/site.css') }}">
 {% for c in page.css or [] %}
 <link rel="stylesheet" href="{{ v(c) }}">
@@ -37,6 +38,8 @@
 {% block head %}{% endblock %}
 <script src="{{ v('js/cookie.js') }}" defer></script>
 <script src="{{ v('js/site.js') }}" defer></script>
+{% if page.get('foto3d') %}<script src="{{ v('js/pizzo3d.js') }}" defer></script>
+{% endif %}
 {{ structured_data(page) }}
 </head>
 <body{% if page.theme == 'palace' %} class="theme-palace"{% endif %}>

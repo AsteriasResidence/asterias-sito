@@ -113,5 +113,43 @@
  "vasca-idromassaggio-esterna": {
   "src": "vasca-idromassaggio-esterna.jpg",
   "alt": "La vasca idromassaggio esterna"
+ },
+ "logo-residence-chiaro": {
+  "src": "logo-residence-chiaro.png",
+  "alt": "Asterias Residence",
+  "kind": "logo"
+ },
+ "logo-palace-suites-chiaro": {
+  "src": "logo-palace-suites-chiaro.png",
+  "alt": "Asterias Palace Suites",
+  "kind": "logo"
+ },
+ "palazzo-facciata": {
+  "src": "palazzo-facciata.jpg",
+  "alt": "La facciata di Palazzo Vacatello, con le finestre dell’ultimo piano illuminate"
+ },
+ "palazzo-castello": {
+  "src": "palazzo-castello.jpg",
+  "alt": "Il Castello Murat visto dalla Marina di Pizzo"
+ },
+ "palazzo-mare-1": {
+  "src": "palazzo-mare-1.jpg",
+  "alt": "La piccola baia della Marina di Pizzo vista dall’alto"
+ },
+ "palazzo-mare-2": {
+  "src": "palazzo-mare-2.jpg",
+  "alt": "La spiaggia e il molo della Marina di Pizzo"
+ },
+ "palazzo-mare-3": {
+  "src": "palazzo-mare-3.jpg",
+  "alt": "La spiaggia e la scogliera della Marina di Pizzo"
+ },
+ "pizzo-notte": {
+  "src": "pizzo-notte.jpg",
+  "alt": "Pizzo Marina di notte, con le luci del borgo"
+ },
+ "pizzo-tramonto": {
+  "src": "pizzo-tramonto.jpg",
+  "alt": "Pizzo Marina al tramonto vista dal mare"
  }
 }

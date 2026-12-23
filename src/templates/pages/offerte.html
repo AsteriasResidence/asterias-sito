@@ -4,10 +4,12 @@
 <h1 class="display rise" id="titolo">Offerte <em>riservate al sito</em></h1>
 {% endcall %}
 
+{% set offerte = pieno(home.offers) %}
 <section class="section" aria-label="Le offerte">
   <div class="wrap">
+    {% if offerte %}
     <ul class="offers">
-      {% for o in home.offers %}
+      {% for o in offerte %}
       <li class="offer reveal">
         <div class="offer__media">
           {{ img(o.img, alt='', cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}
@@ -22,6 +24,22 @@
       </li>
       {% endfor %}
     </ul>
+    {% else %}
+    <div class="attesa reveal">
+      <div class="attesa__testo stack gap-m">
+        <h2 class="h-lg">Le prossime offerte <em>stanno arrivando</em></h2>
+        <p class="text">Scrivici le tue date: ti diciamo la tariffa migliore per il tuo soggiorno, senza passare dai portali.</p>
+        <div class="btn-row">
+          <a class="btn" href="{{ wa('Buongiorno, vorrei sapere se ci sono offerte per le date: ') }}" target="_blank" rel="noopener">Chiedi su WhatsApp</a>
+          <a class="btn btn-outline" href="prenota.html">Verifica disponibilità</a>
+        </div>
+      </div>
+      <div class="attesa__foto">
+        {{ img('residence-piscina', alt='', cls='media', sizes='(max-width: 900px) 60vw, 30vw', max_w=1024) }}
+        {{ img('tramonto-in-barca', alt='', cls='media', sizes='(max-width: 900px) 40vw, 20vw', max_w=1024) }}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </section>
 
@@ -30,7 +48,7 @@
     <div class="nl dark reveal">
       <div class="stack gap-m" style="flex:1 1 420px">
         <p class="eyebrow">Newsletter</p>
-        <h2 class="h-md" id="newsletter">Iscriviti e ricevi subito un codice sconto del [X%]</h2>
+        <h2 class="h-md" id="newsletter">Iscriviti e ricevi subito un codice sconto</h2>
         <p class="small" style="color:var(--mist)">Valido sulla tua prossima prenotazione fatta sul sito. Le offerte arrivano prima agli iscritti.</p>
       </div>
       <form class="form nl__form" action="mailto:{{ site.email }}?subject=Iscrizione%20alla%20newsletter" method="post" enctype="text/plain" data-form="newsletter" novalidate>

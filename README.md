@@ -21,9 +21,11 @@ src/
   build.py            costruisce il sito
 prenota-spa/, prenota-barca/  app di prenotazione della spa e del tour in barca (vedi sotto)
 css/site.css          stile comune a tutte le pagine (colori e misure in cima, nelle variabili)
-css/home.css, css/story.css   stile della sola home (e della storia da scorrere su Pizzo Marina)
+css/home.css, css/volo.css    stile della sola home (volo.css: l'apertura in 3D su Pizzo Marina)
 js/site.js            menu del telefono, modulo di prenotazione, carosello, mappa, moduli di contatto
+js/pizzo3d.js         scena 3D di Pizzo Marina e testate 3D del Residence e delle Palace Suites (vedi sotto)
 js/cookie.js          banner e preferenze cookie
+img/3d/               modello, luci e fotografie della scena 3D, più le immagini fisse di riserva
 img/                  foto in formato WebP in più larghezze (generate), img/og/ anteprime per social e WhatsApp
 fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a Google Fonts)
 ```
@@ -38,11 +40,29 @@ fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a
 
 Per aggiungere una foto: metterla in `src/img/`, aggiungerla in `src/data/images.json` con il suo testo alternativo e usarla con il suo nome.
 
-### Testi ancora da completare
+### Informazioni ancora da completare
 
-Tutto ciò che è tra parentesi quadre, ad esempio `[prezzo]`, `[codice]`, `[indirizzo]`, `[data]`, `[24 ore]`,
-`[Voto medio]`, `[Cancellazione gratuita fino a X giorni]`, è un segnaposto da sostituire con il dato vero.
-I prezzi li inserisce solo chi gestisce le tariffe.
+I dati che mancano (prezzi di partenza, CIN, indirizzo del palazzo, offerte, una recensione vera…) **non compaiono sul sito**:
+la parte resta nascosta finché non c'è il dato. L'elenco aggiornato è in `src/da-completare.md`, riscritto a ogni costruzione,
+e indica il file e la voce da compilare. Appena il dato c'è, la parte torna visibile da sola.
+
+- **Prezzi:** voce `price_from` di ogni sistemazione (`src/data/rooms.json` per il Residence, `src/data/home.json` → `palace_rooms`
+  per le Palace Suites). Finché è vuota si legge "Prezzo in base alle date". I prezzi li inserisce solo chi gestisce le tariffe.
+- Per rivedere sul sito tutti i segnaposto fra parentesi quadre: `mostra_testi_mancanti: true` in `src/data/site.json`.
+- Privacy e cookie policy mostrano ancora `[ragione sociale]`, `[indirizzo]`, `[P.IVA]`: vanno completate prima della pubblicazione definitiva.
+
+## La scena 3D
+
+La home si apre con Pizzo Marina in tre dimensioni. Il modello è ricavato dalla veduta aerea reale: `js/pizzo3d.js` lo disegna dal vivo
+con WebGL2, senza librerie esterne, e muove la camera seguendo lo scorrimento (giorno → Residence → tramonto → Palazzo → notte).
+Le testate di Residence e Palace Suites usano la stessa tecnica sulla foto dal drone e su quella della facciata.
+
+- **Testi della scena:** `src/templates/partials/volo.html`. Il valore `data-t` di ogni blocco dice a che punto del volo ci si trova.
+- **Riprese della camera:** in `js/pizzo3d.js`, funzione `direct` (soggetto, distanza, angolo, ora del giorno per ogni tappa).
+- **Se il dispositivo non regge il 3D**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le fotografie
+  (`img/3d/apertura`, `tappa-…`). La qualità si adatta da sola alla velocità del dispositivo.
+- La parte di costa oltre il bordo destro della foto è una ricostruzione, fatta con pezzi della foto stessa.
+- Prove: aggiungere `?volo=1` all'indirizzo.
 
 ## Moduli (contatti e newsletter)
 

@@ -1,5 +1,5 @@
 {# Modulo "Verifica disponibilità". Senza JavaScript il pulsante apre comunque il motore di prenotazione. #}
-<div class="booking-wrap{% if booking_home is defined and booking_home %} booking-wrap--home{% endif %}">
+<div class="booking-wrap{% if booking_home is defined and booking_home %} booking-wrap--home" data-t="0.38{% endif %}">
   <div class="booking" data-booking>
     <form class="booking__form" aria-label="Verifica disponibilità" novalidate>
       <label class="bb-field bb-field--wide">
@@ -42,10 +42,10 @@
       </div>
     </form>
     <ul class="booking__perks" data-bb-perks="residence">
-      {% for t in home.booking_perks.residence %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
+      {% for t in pieno(home.booking_perks.residence) %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
     </ul>
     <ul class="booking__perks" data-bb-perks="palace" hidden>
-      {% for t in home.booking_perks.palace %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
+      {% for t in pieno(home.booking_perks.palace) %}<li>{{ m.tick() }}{{ t }}</li>{% endfor %}
     </ul>
   </div>
 </div>

@@ -14,7 +14,7 @@
       </div>
       <div class="stack gap-s">
         <h2 class="eyebrow sm" style="color:var(--bronze)">Asterias Palace Suites</h2>
-        <p class="serif addr">{{ site.palace.building }}<br>{{ site.palace.street }}, {{ site.palace.area }}</p>
+        <p class="serif addr">{{ site.palace.building }}<br>{% if ok(site.palace.street) %}{{ site.palace.street }}, {% endif %}{{ site.palace.area }}</p>
       </div>
       <div class="stack gap-s contact-list">
         <h2 class="eyebrow sm">Contatti</h2>
@@ -36,7 +36,7 @@
 
     <form class="form form-card reveal" action="mailto:{{ site.email }}?subject=Richiesta%20informazioni%20dal%20sito" method="post" enctype="text/plain" aria-labelledby="richiesta" data-form="contatti" novalidate>
       <h2 class="h-sm" id="richiesta">Vuoi maggiori informazioni?</h2>
-      <p class="small">Ti rispondiamo entro [24 ore]. Per una risposta immediata, scrivici su WhatsApp. I campi con <span class="req" aria-hidden="true">*</span> sono obbligatori.</p>
+      <p class="small">Ti rispondiamo appena possibile. Per una risposta più veloce, scrivici su WhatsApp. I campi con <span class="req" aria-hidden="true">*</span> sono obbligatori.</p>
       <div class="form-grid">
         {% for name, label, type, ac in [('nome', 'Nome', 'text', 'given-name'), ('cognome', 'Cognome', 'text', 'family-name'), ('email', 'Email', 'email', 'email'), ('telefono', 'Telefono', 'tel', 'tel'), ('arrivo', 'Data arrivo', 'date', 'off'), ('partenza', 'Data partenza', 'date', 'off')] %}
         <div class="lbl">

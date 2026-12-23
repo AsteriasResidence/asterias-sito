@@ -34,7 +34,8 @@
   "cin_palace": "[codice]",
   "cta": {
     "eyebrow": "Estate 2027 · prenotazioni aperte",
-    "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime."
+    "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.",
+    "text_breve": "Le date di luglio e agosto si riempiono per prime."
   },
   "prenotazioni_online": {
     "_come_funziona": "stato = \"nascosta\": nessun pulsante, si prenota su WhatsApp · \"prova\": pulsanti visibili con la scritta In prova, le richieste restano sul telefono di chi prova · \"attiva\": le richieste arrivano nel Foglio Google (serve api_url, l'indirizzo che finisce con /exec)",
@@ -55,5 +56,6 @@
     "_come_funziona": "indirizzo Matterport del tour (pagina discover.matterport.com/space/... oppure my.matterport.com/show/?m=...)",
     "residence": "https://discover.matterport.com/space/n6psPSFsbgb",
     "palace": "https://discover.matterport.com/space/n6psPSFsbgb"
-  }
+  },
+  "mostra_testi_mancanti": false
 }

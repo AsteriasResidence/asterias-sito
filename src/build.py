@@ -163,6 +163,45 @@ def is_placeholder(value) -> bool:
     return isinstance(value, str) and "[" in value
 
 
+def ok(value) -> bool:
+    """Vero se il testo si può pubblicare: non è vuoto e non contiene parti da completare fra [parentesi]."""
+    return bool(value) and (SITE.get("mostra_testi_mancanti", False) or not is_placeholder(value))
+
+
+def pieno(items) -> list:
+    """Solo gli elementi completi: un elemento con una parte fra [parentesi] resta nei dati ma non va online."""
+    def full(x):
+        vals = x.values() if isinstance(x, dict) else x if isinstance(x, (list, tuple)) else [x]
+        return all(ok(v) or not is_placeholder(v) for v in vals)
+    return [x for x in items if full(x)]
+
+
+def da_completare() -> list[str]:
+    """Elenco delle informazioni che mancano, scritto in src/da-completare.md a ogni costruzione."""
+    out = []
+    add = lambda cond, text: out.append(text) if cond else None
+    add(not ok(SITE["palace"]["street"]), "Indirizzo di Palazzo Vacatello (site.json → palace.street)")
+    add(not ok(SITE["cin_residence"]), "Codice CIN dell'Asterias Residence (site.json → cin_residence)")
+    add(not ok(SITE["cin_palace"]), "Codice CIN dell'Asterias Palace Suites (site.json → cin_palace)")
+    for r in ROOMS.values():
+        add(not ok(r.get("price_from")), f"Prezzo di partenza: {r['name']} (rooms.json → price_from)")
+    for r in HOME["palace_rooms"]:
+        add(not ok(r.get("price_from")), f"Prezzo di partenza: Palace Suites, {r['name']} (home.json → palace_rooms → price_from)")
+    add(not HOME.get("palace_story"), "Breve storia di Palazzo Vacatello (home.json → palace_story)")
+    for label, res, pal in HOME["compare"]:
+        add(not res or not pal, f"Confronto tra le strutture, riga \"{label}\": manca il testo di {'Residence' if not res else 'Palace Suites'} (home.json → compare)")
+    add(not HOME["reviews"].get("quote"), "Una recensione vera di un ospite, con nome e fonte (home.json → reviews)")
+    for o in HOME["offers"]:
+        add(bool(len(pieno([o])) == 0), f"Offerta \"{o['tag']}\": titolo, descrizione e validità (home.json → offers)")
+    for f in HOME["faq"]:
+        add(is_placeholder(f["a"]), f"Domanda frequente: {f['q']} (home.json → faq)")
+    add(is_placeholder(SITE["cta"]["text"]), "Vantaggio per chi prenota in anticipo: data e vantaggio (site.json → cta.text)")
+    out += ["Foto delle camere delle Palace Suites (ora ci sono le vedute: mare, castello, palazzo)",
+            "Ragione sociale, indirizzo e partita IVA per privacy e cookie policy",
+            "Condizioni di cancellazione, orari di check-in e check-out"]
+    return out
+
+
 def pins_json() -> Markup:
     """Dati dei punti sulla mappa della home, letti da js/site.js."""
     out = []
@@ -264,15 +303,24 @@ def asset_version(path: str) -> str:
     return path + "?v=" + hashlib.sha1(p.read_bytes()).hexdigest()[:8]
 
 
+def folder_version(folder: str) -> str:
+    """Impronta di una cartella: cambia quando cambia un file, così il browser non usa copie vecchie."""
+    h = hashlib.sha1()
+    for p in sorted((ROOT / folder).iterdir()):
+        h.update(p.name.encode() + p.read_bytes())
+    return h.hexdigest()[:8]
+
+
 # ── Pagine ───────────────────────────────────────────────────────────────
 def build_pages() -> list[dict]:
     env = Environment(loader=FileSystemLoader(SRC / "templates"), undefined=StrictUndefined,
                       autoescape=True, trim_blocks=True, lstrip_blocks=True)
     today = _dt.date.today()
     env.filters["street_name"] = street_name
+    env.filters["senza"] = lambda t: re.sub(r"\s*\[[^\]]*\]", "", t).strip()  # toglie la parte da completare
     env.globals.update(site=SITE, rooms=ROOMS, home=HOME, img=img, preload=preload, img_url=img_url,
-                       og_image=og_image, alt_of=alt_of, wa=wa, tel=tel, v=asset_version, year=today.year,
-                       pins_json=pins_json, structured_data=structured_data, online=online, tour=tour,
+                       og_image=og_image, alt_of=alt_of, wa=wa, tel=tel, ok=ok, pieno=pieno, v=asset_version, year=today.year,
+                       pins_json=pins_json, volo_v=folder_version("img/3d"), structured_data=structured_data, online=online, tour=tour,
                        pages={p["out"]: p for p in PAGES})
     built = []
     for page in PAGES:
@@ -342,6 +390,10 @@ def main() -> int:
     build_images()
     pages = build_pages()
     build_meta(pages)
+    todo = da_completare()
+    (SRC / "da-completare.md").write_text("# Informazioni da completare\n\nQueste parti restano nascoste sul sito finché non ci sono i dati veri.\n\n"
+                                          + "\n".join(f"- {t}" for t in todo) + "\n", encoding="utf-8")
+    print(f"Da completare: {len(todo)} informazioni (src/da-completare.md)")
     for note in build_apps():
         print("  ! prenotazioni " + note)
     print(f"Costruite {len(pages)} pagine, {sum(len(r['variants']) for r in REG.values())} immagini WebP.")

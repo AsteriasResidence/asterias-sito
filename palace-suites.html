@@ -14,10 +14,10 @@
 <meta property="og:title" content="Asterias Palace Suites · Camere in un palazzo storico a Pizzo Marina">
 <meta property="og:description" content="Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina di Pizzo: fronte mare o con vista sul Castello Murat. Richiedi la disponibilità su WhatsApp.">
 <meta property="og:url" content="https://asteriasresidence.github.io/asterias-sito/palace-suites.html">
-<meta property="og:image" content="https://asteriasresidence.github.io/asterias-sito/img/og/pizzo-panorama.jpg">
+<meta property="og:image" content="https://asteriasresidence.github.io/asterias-sito/img/og/palazzo-facciata.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pizzo e il suo mare">
+<meta property="og:image:alt" content="La facciata di Palazzo Vacatello, con le finestre dell’ultimo piano illuminate">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
@@ -25,9 +25,11 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" imagesrcset="img/pizzo-panorama-480.webp 480w, img/pizzo-panorama-768.webp 768w, img/pizzo-panorama-1024.webp 1024w, img/pizzo-panorama-1440.webp 1440w, img/pizzo-panorama-1920.webp 1920w" imagesizes="100vw" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=cd7ad533">
+<link rel="preload" as="image" href="img/3d/palazzo-apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/3d/palazzo-apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=82ff583d">
 <script src="js/cookie.js?v=65967743" defer></script>
-<script src="js/site.js?v=d42498b0" defer></script>
+<script src="js/site.js?v=c2373f3e" defer></script>
+<script src="js/pizzo3d.js?v=94b4fc9c" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://asteriasresidence.github.io/asterias-sito/"}, {"@type": "ListItem", "position": 2, "name": "Asterias Palace Suites", "item": "https://asteriasresidence.github.io/asterias-sito/palace-suites.html"}]}</script>
 </head>
 <body class="theme-palace">
@@ -45,7 +47,7 @@
       <li><a class="navlink cap" href="spa.html">Spa</a></li>
       <li><a class="navlink cap" href="escursioni.html">Escursioni</a></li>
     </ul>
-    <a class="brand brand--pal" href="index.html" aria-label="Asterias Palace Suites – home"><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
+    <a class="brand brand--pal" href="index.html" aria-label="Asterias Palace Suites – home"><img src="img/logo-palace-suites-chiaro-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
     <ul class="nav__group nav__group--end">
       <li><a class="navlink cap" href="offerte.html">Offerte</a></li>
       <li><a class="navlink cap" href="contatti.html">Contatti</a></li>
@@ -56,7 +58,7 @@
     <button class="round-btn" type="button" aria-label="Apri il menu" aria-expanded="false" aria-controls="menu" data-menu-open>
       <svg width="20" height="14" viewBox="0 0 20 14" fill="none" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h12" stroke="#FFFFFF" stroke-width="1.6"/></svg>
     </button>
-    <a class="brand brand--pal" href="index.html" aria-label="Asterias Palace Suites – home"><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
+    <a class="brand brand--pal" href="index.html" aria-label="Asterias Palace Suites – home"><img src="img/logo-palace-suites-chiaro-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async"></a>
     <a class="btn btn-light" href="prenota.html">Prenota</a>
   </div>
   <nav class="subnav subnav--palace" aria-label="Sezioni dell’Asterias Palace Suites">
@@ -65,8 +67,9 @@
     <a class="navlink cap" href="contatti.html">Dove si trova</a>
   </nav>
 </header><main id="contenuto" tabindex="-1">
-<section class="page-hero" style="--hero-h:860px;--hero-pb:110px;--hero-mw:1150px;--hero-shade:linear-gradient(180deg,rgba(43,33,26,.2) 0%,rgba(43,33,26,0) 35%,rgba(43,33,26,.7) 100%)" aria-labelledby="titolo">
-  <img src="img/pizzo-panorama-1024.webp" srcset="img/pizzo-panorama-480.webp 480w, img/pizzo-panorama-768.webp 768w, img/pizzo-panorama-1024.webp 1024w, img/pizzo-panorama-1440.webp 1440w, img/pizzo-panorama-1920.webp 1920w" sizes="100vw" width="1920" height="768" alt="" class="page-hero__img kb" fetchpriority="high">
+<section class="page-hero page-hero--3d" data-foto3d="palazzo" data-v="1115109e" style="--hero-h:860px;--hero-pb:110px;--hero-mw:1150px;--hero-shade:linear-gradient(180deg,rgba(43,33,26,.2) 0%,rgba(43,33,26,0) 35%,rgba(43,33,26,.7) 100%)" aria-labelledby="titolo">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/palazzo-apertura-m.webp" width="900" height="1500"><img class="page-hero__img" src="img/3d/palazzo-apertura.webp" width="1920" height="1000" alt="" fetchpriority="high"></picture>
+  <canvas class="page-hero__canvas" aria-hidden="true"></canvas>
   <div class="page-hero__body">
     <nav class="crumbs cap sm" aria-label="Percorso">
   <ol>
@@ -87,7 +90,6 @@
     <div class="stack gap-l reveal" style="flex:1.1 1 460px">
       <h2 class="eyebrow" id="palazzo">Il palazzo</h2>
       <p class="lead">Si sale fino all’ultimo piano di Palazzo Vacatello e la Marina si apre sotto le finestre: il porto, le barche, il profilo del Castello Murat.</p>
-      <p class="text">[Breve storia di Palazzo Vacatello e della famiglia Vacatello: testo da inserire, ad esempio dal libricino per le camere.]</p>
       <dl class="facts mt-s">
         <div><dt>Camere</dt><dd>10</dd></div>
         <div><dt>Tipologie</dt><dd>5</dd></div>
@@ -111,52 +113,52 @@
     </div>
     <ul class="pcards">
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>Matrimoniale fronte mare]</div>
+        <div class="pcard__photo"><img src="img/palazzo-mare-1-1024.webp" srcset="img/palazzo-mare-1-480.webp 480w, img/palazzo-mare-1-768.webp 768w, img/palazzo-mare-1-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="768" alt="La piccola baia della Marina davanti al palazzo" loading="lazy" decoding="async"></div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">Fronte mare</p>
           <h3 class="pcard__name">Matrimoniale fronte mare</h3>
           <p class="small">2 persone · 2 camere</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <p class="pcard__price">Prezzo in base alle date</p>
           <a class="link-u sm self-start" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20%28Matrimoniale%20fronte%20mare%29%20per%20le%20date%3A%20" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: Matrimoniale fronte mare">Richiedi disponibilità</a>
         </div>
       </li>
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>Matrimoniale vista castello]</div>
+        <div class="pcard__photo"><img src="img/palazzo-castello-1024.webp" srcset="img/palazzo-castello-480.webp 480w, img/palazzo-castello-768.webp 768w, img/palazzo-castello-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="769" alt="Il Castello Murat visto dalla Marina" loading="lazy" decoding="async"></div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">Vista castello</p>
           <h3 class="pcard__name">Matrimoniale vista castello</h3>
           <p class="small">2 persone · 3 camere</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <p class="pcard__price">Prezzo in base alle date</p>
           <a class="link-u sm self-start" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20%28Matrimoniale%20vista%20castello%29%20per%20le%20date%3A%20" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: Matrimoniale vista castello">Richiedi disponibilità</a>
         </div>
       </li>
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>Fronte mare 2–4 persone]</div>
+        <div class="pcard__photo"><img src="img/palazzo-mare-2-1024.webp" srcset="img/palazzo-mare-2-480.webp 480w, img/palazzo-mare-2-768.webp 768w, img/palazzo-mare-2-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="768" alt="La spiaggia e il molo della Marina" loading="lazy" decoding="async"></div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">Fronte mare</p>
           <h3 class="pcard__name">Fronte mare 2–4 persone</h3>
           <p class="small">Da 2 a 4 persone · 3 camere</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <p class="pcard__price">Prezzo in base alle date</p>
           <a class="link-u sm self-start" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20%28Fronte%20mare%202%E2%80%934%20persone%29%20per%20le%20date%3A%20" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: Fronte mare 2–4 persone">Richiedi disponibilità</a>
         </div>
       </li>
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>Matrimoniale fronte mare piccola]</div>
+        <div class="pcard__photo"><img src="img/palazzo-mare-3-1024.webp" srcset="img/palazzo-mare-3-480.webp 480w, img/palazzo-mare-3-768.webp 768w, img/palazzo-mare-3-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="768" alt="Il mare e la scogliera della Marina di Pizzo" loading="lazy" decoding="async"></div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">Fronte mare</p>
           <h3 class="pcard__name">Matrimoniale fronte mare piccola</h3>
           <p class="small">2 persone · 1 camera</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <p class="pcard__price">Prezzo in base alle date</p>
           <a class="link-u sm self-start" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20%28Matrimoniale%20fronte%20mare%20piccola%29%20per%20le%20date%3A%20" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: Matrimoniale fronte mare piccola">Richiedi disponibilità</a>
         </div>
       </li>
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>Matrimoniale]</div>
+        <div class="pcard__photo"><img src="img/palazzo-facciata-1024.webp" srcset="img/palazzo-facciata-480.webp 480w, img/palazzo-facciata-768.webp 768w, img/palazzo-facciata-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 33vw" width="1024" height="767" alt="Palazzo Vacatello, sul lungomare" loading="lazy" decoding="async"></div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">Interna</p>
           <h3 class="pcard__name">Matrimoniale</h3>
           <p class="small">2 persone · 1 camera</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          <p class="pcard__price">Prezzo in base alle date</p>
           <a class="link-u sm self-start" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20%28Matrimoniale%29%20per%20le%20date%3A%20" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: Matrimoniale">Richiedi disponibilità</a>
         </div>
       </li>
@@ -188,7 +190,7 @@
     <div class="stack gap-m" style="flex:1.3 1 420px">
       <p class="eyebrow">Prenota direttamente</p>
       <h2 class="h-md" id="diretto">Scrivici le date: ti rispondiamo con disponibilità e prezzo</h2>
-      <p class="small">Prenotando con noi hai il prezzo migliore garantito e parli direttamente con chi ti accoglie. [Collegamento al motore di prenotazione delle Palace Suites, se attivo.]</p>
+      <p class="small">Prenotando con noi hai il prezzo migliore garantito e parli direttamente con chi ti accoglie.</p>
     </div>
     <div class="stack gap-s" style="flex:1 1 280px">
       <a class="btn btn-wine" href="https://wa.me/393337979883?text=Buongiorno%2C%20vorrei%20informazioni%20sull%E2%80%99Asterias%20Palace%20Suites%20per%20le%20date%3A%20" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -201,18 +203,18 @@
     <div>
       <p class="eyebrow">Due strutture diverse</p>
       <h2 class="h-sm" id="residence-link">Cerchi piscina e spa? Sono all’Asterias Residence</h2>
-      <p class="small">Le Palace Suites sono un indirizzo a sé, all’ultimo piano di Palazzo Vacatello. Piscina, giardino, bar e spa privata si trovano all’Asterias Residence, in Viale Martiri d’Ungheria 1–5. [Accesso per gli ospiti delle Palace Suites: da definire.]</p>
+      <p class="small">Le Palace Suites sono un indirizzo a sé, all’ultimo piano di Palazzo Vacatello. Piscina, giardino, bar e spa privata si trovano all’Asterias Residence, in Viale Martiri d’Ungheria 1–5.</p>
     </div>
     <a class="btn" href="residence.html">Scopri l’Asterias Residence</a>
   </div>
 </section>
 </main>
 <section class="cta" aria-labelledby="cta-titolo">
-  <img src="img/barca-sul-mare-1024.webp" srcset="img/barca-sul-mare-480.webp 480w, img/barca-sul-mare-768.webp 768w, img/barca-sul-mare-1024.webp 1024w, img/barca-sul-mare-1440.webp 1440w, img/barca-sul-mare-1920.webp 1920w" sizes="100vw" width="1920" height="1081" alt="" class="cta__img par" loading="lazy" decoding="async">
+  <img src="img/pizzo-notte-1024.webp" srcset="img/pizzo-notte-480.webp 480w, img/pizzo-notte-768.webp 768w, img/pizzo-notte-1024.webp 1024w, img/pizzo-notte-1440.webp 1440w, img/pizzo-notte-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" class="cta__img par" loading="lazy" decoding="async">
   <div class="cta__inner reveal">
     <p class="eyebrow">Estate 2027 · prenotazioni aperte</p>
-    <h2 id="cta-titolo">Il tuo posto sul mare <em>ti aspetta</em></h2>
-    <p>Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.</p>
+    <h2 id="cta-titolo">Il tuo posto sul mare <em class="nobr">ti aspetta</em></h2>
+    <p>Le date di luglio e agosto si riempiono per prime.</p>
     <div class="btn-row">
       <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
       <a class="btn btn-ghost" href="https://wa.me/393337979883" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -223,12 +225,12 @@
   <div class="site-footer__cols">
     <div class="site-footer__about">
       <div class="site-footer__logos">
-        <a href="residence.html"><img src="img/logo-residence-400.webp" width="400" height="276" alt="Asterias Residence" class="logo" loading="lazy" decoding="async"></a>
-        <a href="palace-suites.html"><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="Asterias Palace Suites" class="logo" loading="lazy" decoding="async"></a>
+        <a href="residence.html"><img src="img/logo-residence-chiaro-400.webp" width="400" height="276" alt="Asterias Residence" class="logo" loading="lazy" decoding="async"></a>
+        <a href="palace-suites.html"><img src="img/logo-palace-suites-chiaro-400.webp" width="400" height="349" alt="Asterias Palace Suites" class="logo" loading="lazy" decoding="async"></a>
       </div>
       <address>
         Residence: Viale Martiri d’Ungheria 1–5, Pizzo (VV)<br>
-        Palace Suites: Palazzo Vacatello, [indirizzo], Pizzo (VV)
+        Palace Suites: Palazzo Vacatello, Marina di Pizzo, Pizzo (VV)
       </address>
       <div class="site-footer__contacts">
         <a class="flink" href="tel:+393337979883">+39 333 797 9883</a>
@@ -264,18 +266,18 @@
   </div>
   <div class="site-footer__legal">
     <p>© 2026 Asterias Residence · Asterias Palace Suites · Pizzo</p>
-    <p>CIN Residence [codice] · CIN Palace Suites [codice] · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
+    <p><a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
   </div>
   <div class="site-footer__mark" aria-hidden="true"></div>
 <div class="mbar-spacer" aria-hidden="true"></div></footer>
-<div class="mbar">
+<nav class="mbar" aria-label="Prenota o scrivici">
   <a class="btn" href="prenota.html">Verifica disponibilità</a>
   <a class="mbar__wa" href="https://wa.me/393337979883" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z" stroke="#0F2A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 9.5c.3 1.8 2.2 3.8 4.2 4.3l1.1-1.1 1.7.8-.4 1.6c-3.4.2-7.4-3.6-7.2-7l1.6-.4.8 1.7z" fill="#0F2A3A"/></svg></a>
-</div>
+</nav>
 <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
   <div class="menu__head">
     <a class="brand" href="index.html" aria-label="Asterias Residence e Palace Suites – home">
-      <img src="img/logo-residence-400.webp" width="400" height="276" alt="" class="logo logo-res" loading="eager" decoding="async"><span class="brand__sep" aria-hidden="true"></span><img src="img/logo-palace-suites-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async">
+      <img src="img/logo-residence-chiaro-400.webp" width="400" height="276" alt="" class="logo logo-res" loading="eager" decoding="async"><span class="brand__sep" aria-hidden="true"></span><img src="img/logo-palace-suites-chiaro-400.webp" width="400" height="349" alt="" class="logo logo-pal" loading="eager" decoding="async">
     </a>
     <button class="round-btn" type="button" aria-label="Chiudi il menu" data-menu-close>
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="#FFFFFF" stroke-width="1.6"/></svg>

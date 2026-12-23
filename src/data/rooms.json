@@ -24,7 +24,8 @@
    "Asciugacapelli"
   ],
   "note": "",
-  "description": "Monolocale dell’Asterias Residence a Pizzo: letto matrimoniale, angolo cottura attrezzato e bagno privato, con piscina e spa e il mare a 50 metri."
+  "description": "Monolocale dell’Asterias Residence a Pizzo: letto matrimoniale, angolo cottura attrezzato e bagno privato, con piscina e spa e il mare a 50 metri.",
+  "price_from": ""
  },
  "superior": {
   "name": "Monolocale Superior",
@@ -51,7 +52,8 @@
    "Asciugacapelli"
   ],
   "note": "",
-  "description": "Monolocale Superior per 4 persone all’Asterias Residence di Pizzo: matrimoniale e divano letto, cucina completa, piscina e mare a 50 metri."
+  "description": "Monolocale Superior per 4 persone all’Asterias Residence di Pizzo: matrimoniale e divano letto, cucina completa, piscina e mare a 50 metri.",
+  "price_from": ""
  },
  "patio": {
   "name": "Superior con patio",
@@ -79,7 +81,8 @@
    "Asciugacapelli"
   ],
   "note": "",
-  "description": "Superior con patio privato arredato all’Asterias Residence di Pizzo: fino a 4 persone, angolo cottura, piscina e bar a due passi, mare a 50 metri."
+  "description": "Superior con patio privato arredato all’Asterias Residence di Pizzo: fino a 4 persone, angolo cottura, piscina e bar a due passi, mare a 50 metri.",
+  "price_from": ""
  },
  "suite": {
   "name": "Suite",
@@ -107,6 +110,7 @@
    "Asciugacapelli"
   ],
   "note": "La vasca idromassaggio è utilizzabile ogni giorno dalle 14:00 alle 22:00, per un massimo di 2 ore consecutive, per garantire quiete a tutti gli ospiti.",
-  "description": "Suite in mansarda all’Asterias Residence di Pizzo con vasca idromassaggio e cromoterapia in camera, balcone e prosecco di benvenuto."
+  "description": "Suite in mansarda all’Asterias Residence di Pizzo con vasca idromassaggio e cromoterapia in camera, balcone e prosecco di benvenuto.",
+  "price_from": ""
  }
 }

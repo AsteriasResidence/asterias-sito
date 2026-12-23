@@ -11,7 +11,7 @@
             <tr><td></td><th scope="col" class="is-us">Sito ufficiale</th><th scope="col" class="is-them">Portali</th></tr>
           </thead>
           <tbody>
-            {% for row in home.perks_compare %}
+            {% for row in pieno(home.perks_compare) %}
             <tr>
               <th scope="row">{{ row }}</th>
               <td><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="#9A4E36" stroke-width="1.8"/></svg><span class="sr-only">Sì</span></td>
@@ -27,10 +27,10 @@
       </div>
     </div>
     <ul class="perks__grid">
-      {% for title, text in home.perks %}
+      {% for title, text in home.perks if '[' not in text %}
       <li class="lift">
         {{ m.check_circle() }}
-        <h3>{{ title }}</h3>
+        <h3>{{ title|senza }}</h3>
         <p>{{ text }}</p>
       </li>
       {% endfor %}

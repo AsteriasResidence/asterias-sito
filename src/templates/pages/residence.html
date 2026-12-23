@@ -30,7 +30,7 @@
         <p class="eyebrow sm">{{ r.guests }}</p>
         <h3 class="room-card__name"><a href="{{ r.out }}">{{ r.name }}</a></h3>
         <p class="small">{{ r.card_desc }}</p>
-        <p class="small"><strong>da € [prezzo]</strong> a notte</p>
+        {{ m.prezzo(r) }}
         <div class="btn-row">
           <a class="btn btn-sm" href="prenota.html">Prenota</a>
           <a class="link-u sm self-center" href="{{ r.out }}" aria-label="Dettagli: {{ r.name }}">Dettagli</a>

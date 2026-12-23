@@ -15,7 +15,7 @@
     <div class="stack gap-l reveal" style="flex:1.1 1 460px">
       <h2 class="eyebrow" id="palazzo">Il palazzo</h2>
       <p class="lead">Si sale fino all’ultimo piano di Palazzo Vacatello e la Marina si apre sotto le finestre: il porto, le barche, il profilo del Castello Murat.</p>
-      <p class="text">[Breve storia di Palazzo Vacatello e della famiglia Vacatello: testo da inserire, ad esempio dal libricino per le camere.]</p>
+      {% if ok(home.palace_story) %}<p class="text">{{ home.palace_story }}</p>{% endif %}
       <dl class="facts mt-s">
         <div><dt>Camere</dt><dd>10</dd></div>
         <div><dt>Tipologie</dt><dd>5</dd></div>
@@ -41,12 +41,12 @@
     <ul class="pcards">
       {% for r in home.palace_rooms %}
       <li class="pcard lift">
-        <div class="pcard__photo">[Foto<br>{{ r.name }}]</div>
+        <div class="pcard__photo">{{ img(r.img, alt=r.img_alt, sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}</div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">{{ r.view }}</p>
           <h3 class="pcard__name">{{ r.name }}</h3>
           <p class="small">{{ r.guests }} · {{ r.count }}</p>
-          <p class="pcard__price">da € [prezzo] <small>a notte</small></p>
+          {{ m.prezzo(r, cls='pcard__price') }}
           <a class="link-u sm self-start" href="{{ wa(wa_info ~ ' (' ~ r.name ~ ') per le date: ') }}" target="_blank" rel="noopener" aria-label="Richiedi disponibilità: {{ r.name }}">Richiedi disponibilità</a>
         </div>
       </li>
@@ -62,7 +62,7 @@
     <div class="stack gap-m" style="flex:1.3 1 420px">
       <p class="eyebrow">Prenota direttamente</p>
       <h2 class="h-md" id="diretto">Scrivici le date: ti rispondiamo con disponibilità e prezzo</h2>
-      <p class="small">Prenotando con noi hai il prezzo migliore garantito e parli direttamente con chi ti accoglie. [Collegamento al motore di prenotazione delle Palace Suites, se attivo.]</p>
+      <p class="small">Prenotando con noi hai il prezzo migliore garantito e parli direttamente con chi ti accoglie.</p>
     </div>
     <div class="stack gap-s" style="flex:1 1 280px">
       <a class="btn btn-wine" href="{{ wa(wa_info ~ ' per le date: ') }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
@@ -76,7 +76,7 @@
     <div>
       <p class="eyebrow">Due strutture diverse</p>
       <h2 class="h-sm" id="residence-link">Cerchi piscina e spa? Sono all’Asterias Residence</h2>
-      <p class="small">Le Palace Suites sono un indirizzo a sé, all’ultimo piano di Palazzo Vacatello. Piscina, giardino, bar e spa privata si trovano all’Asterias Residence, in {{ site.residence.street }}. [Accesso per gli ospiti delle Palace Suites: da definire.]</p>
+      <p class="small">Le Palace Suites sono un indirizzo a sé, all’ultimo piano di Palazzo Vacatello. Piscina, giardino, bar e spa privata si trovano all’Asterias Residence, in {{ site.residence.street }}.</p>
     </div>
     <a class="btn" href="residence.html">Scopri l’Asterias Residence</a>
   </div>

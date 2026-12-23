@@ -1,0 +1,64 @@
+{# Apertura della home: Pizzo Marina in 3D (js/pizzo3d.js). Il testo scorre sopra la scena; ogni blocco con data-t indica a che punto del volo ci si trova.
+   Senza WebGL, con il risparmio dati o con le animazioni ridotte restano le fotografie. #}
+<section class="volo" data-volo data-v="{{ volo_v }}" aria-labelledby="titolo">
+  <div class="volo__stage" data-volo-stage>
+    <picture class="volo__poster"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/apertura-m.webp" width="900" height="1800"><img src="img/3d/apertura.webp" width="1920" height="1200" alt="Pizzo Marina vista dall’alto: il borgo, il porticciolo, le spiagge e la scogliera sul mare" fetchpriority="high"></picture>
+    <canvas class="volo__canvas" aria-hidden="true"></canvas>
+    <div class="volo__shade" aria-hidden="true"></div>
+    <div class="volo__shade volo__shade--lato" aria-hidden="true"></div>
+    <div class="volo__pins" aria-hidden="true">
+      <div class="volo__pin" data-pin="res" data-x="1181" data-y="392" data-up="7"><i></i><span class="volo__lab volo__lab--l"><b>Asterias Residence</b><small>Piscina · spa · giardino</small></span></div>
+      <div class="volo__pin" data-pin="pal" data-x="577" data-y="292" data-up="5"><i></i><span class="volo__lab"><b>Asterias Palace Suites</b><small>Ultimo piano · Palazzo Vacatello</small></span></div>
+    </div>
+  </div>
+
+  <div class="volo__flow">
+    <div class="volo__hero" data-t="0" data-at="top">
+      <div class="volo__title">
+        <div>
+        <p class="cap rise" style="--d:2.6s">Pizzo Marina · Costa degli Dei</p>
+        <h1 id="titolo">
+          {% for w in home.hero_words.split() %}<span class="rise{% if loop.index0 >= 5 %} it{% endif %}" style="--d:{{ '%.2f' % (2.7 + loop.index0 * 0.09) }}s">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}
+        </h1>
+        <p class="volo__sub rise" style="--d:3.7s">Monolocali con piscina e spa, camere in un palazzo storico: due indirizzi, un solo mare.</p>
+        </div>
+        <a class="volo__cue rise" style="--d:3.9s" href="#residence-dall-alto"><span>Vola sulla Marina</span><svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true"><path d="M7 0v27M1.5 21.5 7 27.5l5.5-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
+      </div>
+      {% set booking_home = True %}
+      {% include 'partials/booking.html' %}
+    </div>
+
+    <article class="volo__tappa volo__tappa--res" id="residence-dall-alto" aria-labelledby="volo-res">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-residence-m.webp" width="900" height="1475"><img src="img/3d/tappa-residence.webp" width="1600" height="1000" alt="L’Asterias Residence visto dal drone: l’edificio, il giardino e la piscina con gli ombrelloni" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-t="1.92">
+        <p class="cap">Asterias Residence</p>
+        <h2 id="volo-res" class="serif"><span class="volo__n">15</span> monolocali <em>con piscina e giardino</em></h2>
+        <p>Spa privata, bar e colazione all’aperto, a cinquanta metri dalla spiaggia.</p>
+        <a class="btn btn-light" href="residence.html">Scopri il Residence</a>
+      </div>
+    </article>
+
+    <article class="volo__tappa volo__tappa--pal" id="palace-dall-alto" aria-labelledby="volo-pal">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-palace-m.webp" width="900" height="1475"><img src="img/3d/tappa-palace.webp" width="1600" height="1000" alt="Palazzo Vacatello al tramonto sul lungomare di Pizzo Marina" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-t="3.90">
+        <p class="cap">Asterias Palace Suites</p>
+        <h2 id="volo-pal" class="serif"><span class="volo__n">10</span> camere <em>all’ultimo piano</em></h2>
+        <p>In Palazzo Vacatello, sul lungomare della Marina, ai piedi del Castello Murat.</p>
+        <a class="btn btn-light" href="palace-suites.html">Scopri le Palace Suites</a>
+      </div>
+    </article>
+
+    <div class="volo__fine">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-notte-m.webp" width="900" height="1475"><img src="img/3d/tappa-notte.webp" width="1600" height="1000" alt="Pizzo Marina di sera, con le luci del lungomare che si riflettono sull’acqua" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo volo__testo--c" data-t="5.75">
+        <p class="cap">Il tuo posto sul mare</p>
+        <p class="serif volo__big">Ti aspettiamo <em>a Pizzo</em></p>
+        <a class="btn btn-light" href="prenota.html">Prenota il soggiorno</a>
+      </div>
+    </div>
+  </div>
+  <div class="waves" aria-hidden="true">
+    <div class="waves__layer waves__layer--back"><svg width="2880" height="120" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 70 Q180 20 360 70 T720 70 T1080 70 T1440 70 T1800 70 T2160 70 T2520 70 T2880 70 V120 H0 Z" fill="#F4EFE6"/></svg></div>
+    <div class="waves__layer"><svg width="2880" height="90" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50 Q120 18 240 50 T480 50 T720 50 T960 50 T1200 50 T1440 50 T1680 50 T1920 50 T2160 50 T2400 50 T2640 50 T2880 50 V90 H0 Z" fill="#F4EFE6"/></svg></div>
+  </div>
+</section>

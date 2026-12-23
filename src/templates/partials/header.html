@@ -4,9 +4,9 @@
 <a class="{{ cls }}{% if section and href != page.out %} is-section{% endif %}" href="{{ href }}"{% if href == page.out %} aria-current="page"{% endif %}>{{ label }}</a>
 {%- endmacro %}
 {% macro logos() -%}
-{% if not in_pal %}{{ img('logo-residence', alt='', cls='logo logo-res', loading='eager') }}{% endif %}
+{% if not in_pal %}{{ img('logo-residence-chiaro', alt='', cls='logo logo-res', loading='eager') }}{% endif %}
 {% if not in_res and not in_pal %}<span class="brand__sep" aria-hidden="true"></span>{% endif %}
-{% if not in_res %}{{ img('logo-palace-suites', alt='', cls='logo logo-pal', loading='eager') }}{% endif %}
+{% if not in_res %}{{ img('logo-palace-suites-chiaro', alt='', cls='logo logo-pal', loading='eager') }}{% endif %}
 {%- endmacro %}
 {% set brand_label = ('Asterias Residence' if in_res else 'Asterias Palace Suites' if in_pal else 'Asterias Residence e Palace Suites') ~ ' – home' %}
 <header class="site-header{% if page.plain %} site-header--solid{% endif %}">

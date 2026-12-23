@@ -12,8 +12,6 @@
       <p class="text">{{ room.body }}</p>
       {% if room.photo %}
       {{ img(room.photo, alt=room.photo_alt, cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 60vw') }}
-      {% else %}
-      <div class="photo-missing">[Foto della {{ room.name }} da inserire]</div>
       {% endif %}
       <h2 class="eyebrow mt-s">I servizi a disposizione</h2>
       <ul class="rules">
@@ -24,12 +22,11 @@
     </div>
     <aside class="layout__aside info-card" aria-labelledby="prenota-camera">
       <p class="label" id="prenota-camera">Prenota questa sistemazione</p>
-      <p class="price">da € [prezzo] <small>a notte</small></p>
+      {% if ok(room.price_from) %}<p class="price">da € {{ room.price_from }} <small>a notte</small></p>{% else %}<p class="price price--txt">Prezzo in base alle date</p>{% endif %}
       <ul class="ticks">
         <li>{{ m.tick() }}Miglior prezzo garantito sul sito</li>
         <li>{{ m.tick() }}Colazione a buffet con la tariffa B&amp;B</li>
         <li>{{ m.tick() }}Parcheggio, ombrelloni e teli mare gratuiti</li>
-        <li>{{ m.tick() }}[Cancellazione gratuita fino a X giorni]</li>
       </ul>
       <a class="btn btn-lg" href="prenota.html">Verifica disponibilità</a>
       <a class="btn btn-outline" href="{{ wa('Buongiorno, vorrei informazioni sulla sistemazione ' ~ room.name ~ ' dell’Asterias Residence per le date: ') }}" target="_blank" rel="noopener">Chiedi su WhatsApp</a>

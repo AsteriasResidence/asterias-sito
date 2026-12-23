@@ -29,6 +29,7 @@ js/site.js            menu del telefono, modulo di prenotazione, carosello, mapp
 js/pizzo3d.js         scena 3D di Pizzo Marina e testate 3D del Residence e delle Palace Suites (vedi sotto)
 js/cookie.js          banner e preferenze cookie
 img/3d/               modello, luci e fotografie della scena 3D, più le immagini fisse di riserva
+src/volo3d/           programmi e fonti con cui è stata ricostruita la scena 3D
 img/                  foto in formato WebP in più larghezze (generate), img/og/ anteprime per social e WhatsApp
 fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a Google Fonts)
 ```
@@ -76,15 +77,18 @@ e indica il file e la voce da compilare. Appena il dato c'è, la parte torna vis
 
 ## La scena 3D
 
-La home si apre con Pizzo Marina in tre dimensioni. Il modello è ricavato dalla veduta aerea reale: `js/pizzo3d.js` lo disegna dal vivo
-con WebGL2, senza librerie esterne, e muove la camera seguendo lo scorrimento (giorno → Residence → tramonto → Palazzo → notte).
-Le testate di Residence e Palace Suites usano la stessa tecnica sulla foto dal drone e su quella della facciata.
+La home si apre con un volo continuo su Pizzo Marina: veduta aerea → borgo e castello → Residence → tramonto → Palazzo → notte.
+Il paese è ricostruito da dati reali (rilievo laser, mappa, ortofoto) e a ogni tappa la camera entra in una fotografia vera, nel punto esatto
+da cui è stata scattata. `js/pizzo3d.js` disegna tutto dal vivo con WebGL2, senza librerie esterne, seguendo lo scorrimento della pagina.
+Le testate di Residence e Palace Suites usano le stesse fotografie in rilievo.
 
-- **Testi della scena:** `src/templates/partials/volo.html`. Il valore `data-t` di ogni blocco dice a che punto del volo ci si trova.
-- **Riprese della camera:** in `js/pizzo3d.js`, funzione `direct` (soggetto, distanza, angolo, ora del giorno per ogni tappa).
-- **Se il dispositivo non regge il 3D**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le fotografie
+- **Testi della scena:** `src/templates/partials/volo.html`. `data-t="arrivo partenza"` dice per quale tratto del volo la camera resta sulla foto
+  mentre il testo attraversa lo schermo.
+- **Percorso della camera:** in `js/pizzo3d.js`, funzione `direct`: posizione in metri, direzione, campo e ora del giorno per ogni punto.
+- **Se il dispositivo non regge il 3D**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le immagini fisse
   (`img/3d/apertura`, `tappa-…`). La qualità si adatta da sola alla velocità del dispositivo.
-- La parte di costa oltre il bordo destro della foto è una ricostruzione, fatta con pezzi della foto stessa.
+- **Fonti e crediti:** in fondo alla mappa della home ("Da dove vengono il volo e questa veduta") e sotto il testo del castello. Vanno tenuti:
+  le licenze di OpenStreetMap (ODbL), Copernicus e della foto di Benjamin Smith (CC BY-SA 4.0) lo richiedono. Dettagli in `src/volo3d/README.md`.
 - Prove: aggiungere `?volo=1` all'indirizzo.
 
 ## Moduli (contatti e newsletter)

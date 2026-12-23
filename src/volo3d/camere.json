@@ -1,0 +1,61 @@
+{
+ "origine": "metri, UTM 33N (EPSG:32633) meno 600650 est e 4287850 nord; z = quota sul mare; angoli in radianti (rotta da nord verso est)",
+ "camere": {
+  "aerea": {
+   "larghezza": 1334,
+   "altezza": 784,
+   "focale": 1829.630264,
+   "x": -429.233579,
+   "y": 250.260169,
+   "z": 335.007185,
+   "rotta": 1.890601,
+   "picchiata": 0.493412,
+   "rollio": -0.005612,
+   "ppx": 94.025765,
+   "ppy": -141.166865,
+   "k1": 0.0
+  },
+  "castello": {
+   "larghezza": 3840,
+   "altezza": 2160,
+   "focale": 3980.019187,
+   "x": 2.770303,
+   "y": 136.503952,
+   "z": 4.210105,
+   "rotta": 0.921466,
+   "picchiata": -0.121446,
+   "rollio": 0.008852,
+   "ppx": 0.0,
+   "ppy": 0.0,
+   "k1": 0.0
+  },
+  "residence": {
+   "larghezza": 800,
+   "altezza": 1311,
+   "focale": 1253.988008,
+   "x": 20.828141,
+   "y": 13.980257,
+   "z": 37.843129,
+   "rotta": -2.76156,
+   "picchiata": 0.725735,
+   "rollio": -0.022907,
+   "ppx": 0.0,
+   "ppy": 0.0,
+   "k1": 0.0
+  },
+  "palazzo": {
+   "larghezza": 1320,
+   "altezza": 990,
+   "focale": 992.399956,
+   "x": 74.187215,
+   "y": 155.673374,
+   "z": 5.089133,
+   "rotta": 1.61163,
+   "picchiata": -0.317032,
+   "rollio": -0.059383,
+   "ppx": 0.0,
+   "ppy": 0.0,
+   "k1": 0.0
+  }
+ }
+}

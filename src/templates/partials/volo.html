@@ -7,8 +7,9 @@
     <div class="volo__shade" aria-hidden="true"></div>
     <div class="volo__shade volo__shade--lato" aria-hidden="true"></div>
     <div class="volo__pins" aria-hidden="true">
-      <div class="volo__pin" data-pin="res" data-x="1181" data-y="392" data-up="7"><i></i><span class="volo__lab volo__lab--l"><b>Asterias Residence</b><small>Piscina · spa · giardino</small></span></div>
-      <div class="volo__pin" data-pin="pal" data-x="577" data-y="292" data-up="5"><i></i><span class="volo__lab"><b>Asterias Palace Suites</b><small>Ultimo piano · Palazzo Vacatello</small></span></div>
+      <div class="volo__pin" data-pin="res" data-x="1184" data-y="384" data-up="7"><i></i><span class="volo__lab volo__lab--l"><b>Asterias Residence</b><small>Piscina · spa · giardino</small></span></div>
+      <div class="volo__pin" data-pin="pal" data-x="572" data-y="284" data-up="5"><i></i><span class="volo__lab"><b>Asterias Palace Suites</b><small>Ultimo piano · Palazzo Vacatello</small></span></div>
+      <div class="volo__pin" data-pin="cas" data-x="306" data-y="131" data-up="6"><i></i><span class="volo__lab"><b>Castello Murat</b><small>Il borgo di Pizzo</small></span></div>
     </div>
   </div>
 
@@ -25,15 +26,25 @@
         </h1>
         <p class="volo__sub rise" style="--d:3.7s">Monolocali con piscina e spa, camere in un palazzo storico: due indirizzi, un solo mare.</p>
         </div>
-        <a class="volo__cue rise" style="--d:3.9s" href="#residence-dall-alto"><span>Vola sulla Marina</span><svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true"><path d="M7 0v27M1.5 21.5 7 27.5l5.5-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="volo__cue rise" style="--d:3.9s" href="#borgo-dall-alto"><span>Vola sulla Marina</span><svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true"><path d="M7 0v27M1.5 21.5 7 27.5l5.5-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
       </div>
       {% set booking_home = True %}
       {% include 'partials/booking.html' %}
     </div>
 
+    <article class="volo__tappa volo__tappa--cas" id="borgo-dall-alto" aria-labelledby="volo-cas">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-borgo-m.webp" width="900" height="1475"><img src="img/3d/tappa-borgo.webp" width="1920" height="1200" alt="Il Castello Murat in cima alla rupe, visto dal mare, con il lungomare e le case della Marina" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-t="1.26 1.74">
+        <p class="cap">Pizzo Marina</p>
+        <h2 id="volo-cas" class="serif">Il borgo <em>sotto il castello</em></h2>
+        <p>Il Castello Murat in cima alla rupe e, ai suoi piedi, il lungomare e la spiaggia della Marina.</p>
+        <p class="volo__credito">Foto di <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">Benjamin Smith</a>, adattata · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
+      </div>
+    </article>
+
     <article class="volo__tappa volo__tappa--res" id="residence-dall-alto" aria-labelledby="volo-res">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-residence-m.webp" width="900" height="1475"><img src="img/3d/tappa-residence.webp" width="1600" height="1000" alt="L’Asterias Residence visto dal drone: l’edificio, il giardino e la piscina con gli ombrelloni" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo" data-t="1.92">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-residence-m.webp" width="900" height="1475"><img src="img/3d/tappa-residence.webp" width="1920" height="1200" alt="L’Asterias Residence visto dal drone: l’edificio, il giardino e la piscina con gli ombrelloni" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-t="2.46 3.02">
         <p class="cap">Asterias Residence</p>
         <h2 id="volo-res" class="serif"><span class="volo__n">15</span> monolocali <em>con piscina e giardino</em></h2>
         <p>Spa privata, bar e colazione all’aperto, a cinquanta metri dalla spiaggia.</p>
@@ -42,8 +53,8 @@
     </article>
 
     <article class="volo__tappa volo__tappa--pal" id="palace-dall-alto" aria-labelledby="volo-pal">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-palace-m.webp" width="900" height="1475"><img src="img/3d/tappa-palace.webp" width="1600" height="1000" alt="Palazzo Vacatello al tramonto sul lungomare di Pizzo Marina" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo" data-t="3.90">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-palace-m.webp" width="900" height="1475"><img src="img/3d/tappa-palace.webp" width="1920" height="1200" alt="Palazzo Vacatello al tramonto sul lungomare di Pizzo Marina" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-t="3.94 4.62">
         <p class="cap">Asterias Palace Suites</p>
         <h2 id="volo-pal" class="serif"><span class="volo__n">10</span> camere <em>all’ultimo piano</em></h2>
         <p>In Palazzo Vacatello, sul lungomare della Marina, ai piedi del Castello Murat.</p>
@@ -51,9 +62,9 @@
       </div>
     </article>
 
-    <div class="volo__fine">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-notte-m.webp" width="900" height="1475"><img src="img/3d/tappa-notte.webp" width="1600" height="1000" alt="Pizzo Marina di sera, con le luci del lungomare che si riflettono sull’acqua" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo volo__testo--c" data-t="5.75">
+    <div class="volo__fine" data-t="6" data-at="top">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-notte-m.webp" width="900" height="1475"><img src="img/3d/tappa-notte.webp" width="1920" height="1200" alt="Pizzo Marina di sera, con le luci del lungomare che si riflettono sull’acqua" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo volo__testo--c">
         <p class="cap">Il tuo posto sul mare</p>
         <p class="serif volo__big">Ti aspettiamo <em>a Pizzo</em></p>
         <a class="btn btn-light" href="prenota.html">Prenota il soggiorno</a>

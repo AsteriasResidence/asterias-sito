@@ -206,15 +206,11 @@
    "text": "15 monolocali con piscina, giardino, bar e spa privata, a 50 metri dalla spiaggia.",
    "href": "residence.html",
    "cta": "Scopri il Residence",
-   "foto": [
-    1181,
-    396,
-    6
-   ],
-   "x": 78.12,
-   "y": 38.54,
-   "xm": 88.72,
-   "ym": 30.21
+   "foto": [1184, 388, 6],
+   "x": 90.67,
+   "y": 46.38,
+   "xm": 92.64,
+   "ym": 41.25
   },
   {
    "name": "Asterias Palace Suites",
@@ -223,15 +219,11 @@
    "text": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina.",
    "href": "palace-suites.html",
    "cta": "Scopri le Palace Suites",
-   "foto": [
-    577,
-    296,
-    4
-   ],
-   "x": 37.28,
-   "y": 29.05,
-   "xm": 32.62,
-   "ym": 24.77
+   "foto": [572, 288, 4],
+   "x": 42.52,
+   "y": 33.27,
+   "xm": 32.27,
+   "ym": 32.85
   },
   {
    "name": "La spiaggia",
@@ -245,10 +237,10 @@
     552,
     1
    ],
-   "x": 68.84,
-   "y": 59.67,
-   "xm": 76.9,
-   "ym": 44.92
+   "x": 79.24,
+   "y": 71.07,
+   "xm": 78.31,
+   "ym": 57.08
   },
   {
    "name": "Castello Murat",
@@ -257,15 +249,11 @@
    "text": "La fortezza a picco sul mare, simbolo di Pizzo, a pochi minuti a piedi dal Residence.",
    "href": "",
    "cta": "",
-   "foto": [
-    330,
-    128,
-    4
-   ],
-   "x": 19.24,
-   "y": 8.87,
-   "xm": 7.35,
-   "ym": 11.02
+   "foto": [306, 134, 4],
+   "x": 21.62,
+   "y": 11.82,
+   "xm": 6.07,
+   "ym": 19.1
   },
   {
    "name": "Chiesa di Piedigrotta",

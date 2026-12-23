@@ -175,6 +175,14 @@
 .pinbtn[aria-pressed="true"] .pinbtn__name{background:var(--navy);color:var(--sand)}
 .pinbtn:focus-visible{outline:none}
 .pinbtn:focus-visible::before{outline:2px solid #FFFFFF;outline-offset:2px}
+.crediti{margin-top:34px;max-width:880px;font-size:14.5px;line-height:1.65;color:var(--muted)}
+.crediti summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.crediti summary::-webkit-details-marker{display:none}
+.crediti summary:hover{color:var(--navy)}
+.crediti ul{margin:12px 0 0;padding-left:18px;list-style:disc}
+.crediti li{margin-top:6px}
+.crediti a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.crediti a:hover{color:var(--navy)}
 .veduta__lontano{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-right:380px}
 .veduta__lontano .label{margin-right:10px}
 .chipbtn{min-height:44px;padding:0 18px;background:none;border:1px solid var(--line-2);color:var(--navy);font-size:15px;transition:background-color .25s,color .25s,border-color .25s}

@@ -172,7 +172,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
   <div class="wrap">
     <div class="head-row reveal">
       <h2 class="h-xl" id="mappa-titolo">Tutto <em>a due passi</em></h2>
-      <p>La Marina al tramonto, ricostruita dalla nostra veduta aerea. Tocca un luogo per scoprirlo.</p>
+      <p>La Marina al tramonto, ricostruita dalla nostra veduta aerea e dal rilievo laser del territorio. Tocca un luogo per scoprirlo.</p>
     </div>
     <div class="veduta reveal" data-map>
       <div class="veduta__foto">
@@ -200,6 +200,17 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
         {% endfor %}
       </div>
     </div>
+    <details class="crediti" id="crediti">
+      <summary>Da dove vengono il volo e questa veduta</summary>
+      <p>Il volo ricostruisce Pizzo a partire da dati reali: le altezze dal rilievo laser del territorio, le piante degli edifici dalla mappa, i colori dalle fotografie. Le facciate che nessuna fotografia mostra sono ricostruite.</p>
+      <ul>
+        <li>Rilievo laser (LiDAR) e ortofoto del 2012: Ministero dell’Ambiente, Geoportale Nazionale.</li>
+        <li>Edifici e strade: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
+        <li>Rilievi all’orizzonte: <span lang="en" translate="no">Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</span></li>
+        <li>Castello e lungomare dal mare: <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">“Pizzo - Vista della città vecchia”</a> di Benjamin Smith, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, adattata per la vista in rilievo e per la roccia dei versanti; anche la versione adattata è CC BY-SA 4.0.</li>
+        <li>Veduta aerea, Residence e Palazzo Vacatello: fotografie fornite dalle due strutture.</li>
+      </ul>
+    </details>
   </div>
 </section>
 <script type="application/json" id="luoghi">{{ pins_json() }}</script>

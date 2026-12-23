@@ -129,6 +129,12 @@ button{cursor:pointer}
 
 /* 6 · Intestazione, menu, barra mobile ------------------------------------- */
 .site-header{position:absolute;inset:0 0 auto;z-index:20;color:#FFFFFF;background:linear-gradient(180deg,rgba(8,24,34,.62) 0%,rgba(8,24,34,.25) 70%,rgba(8,24,34,0) 100%)}
+/* dietro i marchi la foto si scurisce appena, cosi' il logo dorato resta leggibile anche sopra i tetti */
+.site-header:not(.site-header--solid) .brand{position:relative;isolation:isolate}
+.site-header:not(.site-header--solid) .brand::before{content:"";position:absolute;z-index:-1;inset:-34% -16% -40%;background:radial-gradient(closest-side,rgba(6,20,30,.62) 0%,rgba(6,20,30,.44) 45%,rgba(6,20,30,0) 100%);pointer-events:none}
+.site-header .topbar,.site-header .subnav{position:relative;z-index:1}
+.site-header .logo{filter:drop-shadow(0 0 1px rgba(4,16,24,.6)) drop-shadow(0 1px 7px rgba(4,16,24,.55))}
+.site-header .logo-pal{filter:brightness(1.16) drop-shadow(0 0 1px rgba(4,16,24,.6)) drop-shadow(0 1px 7px rgba(4,16,24,.55))}
 .site-header--solid{position:relative;background:var(--navy)}
 .topbar{background:var(--sand-2);color:var(--navy);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 22px;padding:10px 20px;font-size:13px;line-height:1.4;text-align:center}
 .topbar strong{font-weight:500}

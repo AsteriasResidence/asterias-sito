@@ -1,61 +1,88 @@
 {
-  "name": "Asterias Residence & Palace Suites",
-  "short_name": "Asterias",
-  "base_url": "https://asteriasresidence.github.io/asterias-sito/",
-  "indexable": false,
-  "locale": "it_IT",
-  "phone": "+39 333 797 9883",
-  "phone2": "+39 338 706 1001",
-  "email": "appartamentopettinato@gmail.com",
-  "whatsapp": "393337979883",
-  "booking_url": "https://www.secure-reservation.cloud/booking-engine/?portal=asteriasresidence-pizzo&lang=it",
-  "booking_portal": "asteriasresidence-pizzo",
-  "instagram": "https://www.instagram.com/asterias_residence",
-  "facebook": "https://www.facebook.com/asteriasresidence",
-  "maps_residence": "https://www.google.com/maps/search/?api=1&query=Viale+Martiri+d%27Ungheria+1+Pizzo+VV",
-  "residence": {
-    "name": "Asterias Residence",
-    "street": "Viale Martiri d’Ungheria 1–5",
-    "postal_code": "89812",
-    "city": "Pizzo",
-    "province": "VV",
-    "rooms": 15
+ "name": "Asterias Residence & Palace Suites",
+ "short_name": "Asterias",
+ "base_url": "https://asteriasresidence.github.io/asterias-sito/",
+ "indexable": false,
+ "lingue": {
+  "it": {
+   "nome": "Italiano",
+   "locale": "it_IT",
+   "prenotazione": "it"
   },
-  "palace": {
-    "name": "Asterias Palace Suites",
-    "building": "Palazzo Vacatello",
-    "street": "[indirizzo]",
-    "city": "Pizzo",
-    "province": "VV",
-    "area": "Marina di Pizzo",
-    "rooms": 10
+  "en": {
+   "nome": "English",
+   "locale": "en_GB",
+   "prenotazione": "en"
   },
-  "cin_residence": "[codice]",
-  "cin_palace": "[codice]",
-  "cta": {
-    "eyebrow": "Estate 2027 · prenotazioni aperte",
-    "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.",
-    "text_breve": "Le date di luglio e agosto si riempiono per prime."
+  "de": {
+   "nome": "Deutsch",
+   "locale": "de_DE",
+   "prenotazione": "en"
   },
-  "prenotazioni_online": {
-    "_come_funziona": "stato = \"nascosta\": nessun pulsante, si prenota su WhatsApp · \"prova\": pulsanti visibili con la scritta In prova, le richieste restano sul telefono di chi prova · \"attiva\": le richieste arrivano nel Foglio Google (serve api_url, l'indirizzo che finisce con /exec)",
-    "spa": {
-      "nome": "spa",
-      "stato": "prova",
-      "cartella": "prenota-spa/",
-      "api_url": ""
-    },
-    "barca": {
-      "nome": "tour in barca",
-      "stato": "prova",
-      "cartella": "prenota-barca/",
-      "api_url": ""
-    }
+  "fr": {
+   "nome": "Français",
+   "locale": "fr_FR",
+   "prenotazione": "fr"
+  }
+ },
+ "phone": "+39 333 797 9883",
+ "phone2": "+39 338 706 1001",
+ "email": "appartamentopettinato@gmail.com",
+ "whatsapp": "393337979883",
+ "booking_url": "https://www.secure-reservation.cloud/booking-engine/?portal=asteriasresidence-pizzo&lang=it",
+ "booking_portal": "asteriasresidence-pizzo",
+ "instagram": "https://www.instagram.com/asterias_residence",
+ "facebook": "https://www.facebook.com/asteriasresidence",
+ "maps_residence": "https://www.google.com/maps/search/?api=1&query=Viale+Martiri+d%27Ungheria+1+Pizzo+VV",
+ "residence": {
+  "name": "Asterias Residence",
+  "street": "Viale Martiri d’Ungheria 1–5",
+  "postal_code": "89812",
+  "city": "Pizzo",
+  "province": "VV",
+  "rooms": 15
+ },
+ "palace": {
+  "name": "Asterias Palace Suites",
+  "building": "Palazzo Vacatello",
+  "street": "[indirizzo]",
+  "city": "Pizzo",
+  "province": "VV",
+  "area": "Marina di Pizzo",
+  "rooms": 10
+ },
+ "cin_residence": "IT102027B4WGP6V9MV",
+ "cin_palace": "[codice]",
+ "cir_residence": "102027-CAV-00013",
+ "azienda": {
+  "nome": "Appartamenti Pettinato",
+  "sede": "Via Antonino Anile 27, 89812 Pizzo (VV)",
+  "piva": "03375130790"
+ },
+ "cta": {
+  "eyebrow": "Estate 2027 · prenotazioni aperte",
+  "text": "Prenota entro il [data] e ricevi [vantaggio early booking]. Le date di luglio e agosto si riempiono per prime.",
+  "text_breve": "Le date di luglio e agosto si riempiono per prime."
+ },
+ "prenotazioni_online": {
+  "_come_funziona": "stato = \"nascosta\": nessun pulsante, si prenota su WhatsApp · \"prova\": pulsanti visibili con la scritta In prova, le richieste restano sul telefono di chi prova · \"attiva\": le richieste arrivano nel Foglio Google (serve api_url, l'indirizzo che finisce con /exec)",
+  "spa": {
+   "nome": "spa",
+   "stato": "prova",
+   "cartella": "prenota-spa/",
+   "api_url": ""
   },
-  "virtual_tour": {
-    "_come_funziona": "indirizzo Matterport del tour (pagina discover.matterport.com/space/... oppure my.matterport.com/show/?m=...)",
-    "residence": "https://discover.matterport.com/space/n6psPSFsbgb",
-    "palace": "https://discover.matterport.com/space/n6psPSFsbgb"
-  },
-  "mostra_testi_mancanti": false
+  "barca": {
+   "nome": "tour in barca",
+   "stato": "prova",
+   "cartella": "prenota-barca/",
+   "api_url": ""
+  }
+ },
+ "virtual_tour": {
+  "_come_funziona": "indirizzo Matterport del tour (pagina discover.matterport.com/space/... oppure my.matterport.com/show/?m=...)",
+  "residence": "https://discover.matterport.com/space/n6psPSFsbgb",
+  "palace": "https://discover.matterport.com/space/n6psPSFsbgb"
+ },
+ "mostra_testi_mancanti": false
 }

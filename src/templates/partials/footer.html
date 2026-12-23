@@ -57,8 +57,9 @@
     </nav>
   </div>
   <div class="site-footer__legal">
-    <p>© {{ year }} Asterias Residence · Asterias Palace Suites · Pizzo</p>
-    <p>{% if ok(site.cin_residence) %}CIN Residence {{ site.cin_residence }} · {% endif %}{% if ok(site.cin_palace) %}CIN Palace Suites {{ site.cin_palace }} · {% endif %}<a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
+    {{ m.lingue(page, esteso=True) }}
+    <p>© {{ year }} {{ site.azienda.nome }} · P.IVA {{ site.azienda.piva }}</p>
+    <p>{% if ok(site.cin_residence) %}CIN Residence {{ site.cin_residence }} · CIR {{ site.cir_residence }} · {% endif %}{% if ok(site.cin_palace) %}CIN Palace Suites {{ site.cin_palace }} · {% endif %}<a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
   </div>
   <div class="site-footer__mark" aria-hidden="true"></div>
   {% if not page.plain and page.out != 'prenota.html' %}<div class="mbar-spacer" aria-hidden="true"></div>{% endif %}

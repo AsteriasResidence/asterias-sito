@@ -18,7 +18,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 
 <section class="intro" aria-labelledby="benvenuti">
   <h2 class="eyebrow reveal" id="benvenuti">Benvenuti a Pizzo</h2>
-  <p class="intro__text">{% for w in home.intro.split() %}<span class="wfill">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  <p class="intro__text" data-tradotto>{% for w in t(home.intro).split() %}<span class="wfill">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
   <ul class="stats reveal">
     {% for n, label in home.stats %}
     <li><span class="stats__n serif">{{ n }}</span><span class="label">{{ label }}</span></li>
@@ -206,17 +206,25 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 
 {% include 'partials/perks.html' %}
 
-{% if ok(home.reviews.quote) %}
+{% if home.reviews.punteggi %}
 <section class="reviews" aria-labelledby="recensioni-titolo">
-  <span class="reviews__mark" aria-hidden="true">“</span>
-  <div class="reviews__body reveal">
-    <h2 class="eyebrow sm" id="recensioni-titolo">Dicono di noi{% if home.reviews.google %} · {{ home.reviews.google }} su Google{% endif %}{% if home.reviews.booking %} · {{ home.reviews.booking }} su Booking.com{% endif %}</h2>
-    <figure class="stack gap-m">
+  <div class="reviews__intro reveal">
+    <p class="eyebrow">Dicono di noi</p>
+    <h2 class="h-lg" id="recensioni-titolo">Il voto <em>di chi è stato qui</em></h2>
+    <p class="text">Sono i voti lasciati dagli ospiti dell’Asterias Residence dopo il soggiorno.</p>
+    {% if ok(home.reviews.quote) %}
+    <figure class="stack gap-s">
       <blockquote><p>{{ home.reviews.quote }}</p></blockquote>
-      <figcaption class="cap sm" style="color:var(--muted)">{{ home.reviews.author }} · {{ home.reviews.source }}</figcaption>
+      <figcaption class="cap sm">{{ home.reviews.author }} · {{ home.reviews.source }}</figcaption>
     </figure>
-    <a class="btn" href="offerte.html">Vedi le offerte del momento</a>
+    {% endif %}
   </div>
+  <ul class="reviews__voti reveal">
+    {% for p in home.reviews.punteggi %}
+    <li><span class="reviews__voto serif">{{ p.voto|replace(',', '.') if lang == 'en' else p.voto }}<small>/{{ p.su }}</small></span><span class="reviews__fonte">{{ p.fonte }}</span><span class="small">{{ p.note }}</span></li>
+    {% endfor %}
+  </ul>
+  <p class="note reviews__data">Punteggi letti a {{ home.reviews.aggiornato }}</p>
 </section>
 {% endif %}
 {% endblock %}

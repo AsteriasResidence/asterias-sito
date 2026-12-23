@@ -1,6 +1,6 @@
 {# Modulo "Verifica disponibilità". Senza JavaScript il pulsante apre comunque il motore di prenotazione. #}
 <div class="booking-wrap{% if booking_home is defined and booking_home %} booking-wrap--home" data-t="0.38{% endif %}">
-  <div class="booking" data-booking>
+  <div class="booking" data-booking data-lang="{{ L.prenotazione }}">
     <form class="booking__form" aria-label="Verifica disponibilità" novalidate>
       <label class="bb-field bb-field--wide">
         <span class="cap">Struttura</span>

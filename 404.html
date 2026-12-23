@@ -25,9 +25,27 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=2057c51e">
-<script src="js/cookie.js?v=65967743" defer></script>
-<script src="js/site.js?v=c2373f3e" defer></script>
+<link rel="stylesheet" href="css/site.css?v=26c80fd0">
+<script>
+/* Vecchi indirizzi (sito precedente, appartamentipizzocalabro.it): chi arriva da Google o da un link salvato va alla pagina nuova, nella sua lingua */
+(function () {
+  var base = new URL(document.baseURI).pathname, p = location.pathname;
+  try { p = decodeURIComponent(p); } catch (e) { /* indirizzo non leggibile: resta com'è */ }
+  p = p.toLowerCase(); if (p.indexOf(base.toLowerCase()) === 0) p = '/' + p.slice(base.length);
+  var lang = (p.match(/^\/(en|de|fr)(?=\/|$)/) || [])[1] || '';
+  var pagine = [
+    [/suite/, 'suite'], [/patio/, 'superior-patio'], [/superior/, 'monolocale-superior'], [/monolocal|studio/, 'monolocale'],
+    [/spa(?![a-z])|benessere|wellness|bien-etre/, 'spa'], [/piscin|pool|serviz|service/, 'servizi'], [/barca|boat|bateau|escursion|excursion|tour/, 'escursioni'],
+    [/offert|offer|offre|promo|angebot/, 'offerte'], [/contatt|contact|kontakt|dove-siamo/, 'contatti'], [/prenot|book|reserv|preventiv|quote|devis/, 'prenota'],
+    [/privacy/, 'privacy'], [/cookie/, 'cookie-policy'], [/asterias|residence/, 'residence']
+  ];
+  var x = pagine.find(function (r) { return r[0].test(p); });
+  var to = x ? x[1] + '.html' : /^\/(en|de|fr|it)?\/?$/.test(p) || /pettinato|appartament|apartment/.test(p) ? 'index.html' : '';
+  if (to) location.replace(document.baseURI + (lang ? lang + '/' : '') + to);
+})();
+</script>
+<script src="js/cookie.js?v=46ad0f31" defer></script>
+<script src="js/site.js?v=940437bd" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenuto">Vai al contenuto</a>
@@ -67,6 +85,11 @@
     <a class="btn" href="https://asteriasresidence.github.io/asterias-sito/">Torna alla home</a>
     <a class="btn btn-outline" href="https://asteriasresidence.github.io/asterias-sito/prenota.html">Verifica disponibilità</a>
   </div>
+  <p class="mt-m small" translate="no">
+    <span lang="en">This page doesn’t exist: <a href="https://asteriasresidence.github.io/asterias-sito/en/">English home</a></span> ·
+    <span lang="de">Diese Seite gibt es nicht: <a href="https://asteriasresidence.github.io/asterias-sito/de/">zur Startseite</a></span> ·
+    <span lang="fr">Cette page n’existe pas : <a href="https://asteriasresidence.github.io/asterias-sito/fr/">accueil</a></span>
+  </p>
 </section>
 </main>
 <footer class="site-footer">
@@ -113,8 +136,8 @@
     </nav>
   </div>
   <div class="site-footer__legal">
-    <p>© 2026 Asterias Residence · Asterias Palace Suites · Pizzo</p>
-    <p><a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
+    <p>© 2026 Appartamenti Pettinato · P.IVA 03375130790</p>
+    <p>CIN Residence IT102027B4WGP6V9MV · CIR 102027-CAV-00013 · <a href="privacy.html">Privacy</a> · <a href="cookie-policy.html">Cookie policy</a> · <button class="link-btn" type="button" data-cookie-open>Preferenze cookie</button></p>
   </div>
   <div class="site-footer__mark" aria-hidden="true"></div>
 </footer>

@@ -1,5 +1,5 @@
 {
- "hero_words": "Da qui il mare ti chiama con la sua dolce bellezza",
+ "hero_words": "Da qui il mare ti | chiama con la sua dolce bellezza",
  "intro": "Monolocali luminosi con piscina e spa a cinquanta metri dalla spiaggia. Dieci camere in un palazzo storico, affacciate sul mare e sul Castello Murat. Scegli il tuo modo di vivere la Costa degli Dei.",
  "stats": [
   [
@@ -354,15 +354,19 @@
   },
   {
    "q": "Posso cancellare la prenotazione?",
-   "a": "[Condizioni di cancellazione della tariffa flessibile e non rimborsabile]"
+   "a": "Dipende dalla tariffa che scegli: le condizioni di cancellazione sono indicate prima della conferma. Se hai un dubbio scrivici, ti rispondiamo prima che tu prenoti."
   },
   {
    "q": "A che ora sono check-in e check-out?",
-   "a": "[Orari di check-in e check-out]"
+   "a": "All’Asterias Residence il check-in va dalle 14:00 alle 22:00 e il check-out è entro le 10:00. Porta un documento con foto e dicci a che ora pensi di arrivare."
   },
   {
    "q": "La colazione è inclusa?",
    "a": "All’Asterias Residence sì, scegliendo la tariffa Bed & Breakfast: buffet dolce e salato servito in giardino. Per le Palace Suites chiedici la formula disponibile per le tue date."
+  },
+  {
+   "q": "La piscina è aperta tutto l’anno?",
+   "a": "No, è una piscina all’aperto e in inverno resta chiusa. Se viaggi fuori stagione, chiedici le date di apertura."
   },
   {
    "q": "Viaggio con un neonato: avete la culla?",
@@ -371,6 +375,14 @@
   {
    "q": "Organizzate il transfer dall’aeroporto?",
    "a": "Sì, la navetta è disponibile su richiesta da Lamezia Terme, Reggio Calabria e dalle stazioni di Pizzo, Vibo‑Pizzo e Lamezia."
+  },
+  {
+   "q": "Come posso pagare?",
+   "a": "All’Asterias Residence accettiamo contanti e carte Visa, Mastercard e Maestro."
+  },
+  {
+   "q": "Posso portare il mio animale?",
+   "a": "No, all’Asterias Residence gli animali non sono ammessi."
   }
  ],
  "offers": [
@@ -414,11 +426,26 @@
   "Ombrelloni e teli mare gratuiti"
  ],
  "reviews": {
-  "google": "",
-  "booking": "",
+  "_come_funziona": "punteggi: voto, scala, fonte e numero di recensioni; aggiornali quando cambiano, insieme al mese. quote/author/source: una frase vera di un ospite, facoltativa",
+  "punteggi": [
+   {
+    "voto": "9,2",
+    "su": "10",
+    "fonte": "Booking.com",
+    "note": "oltre 1.000 recensioni"
+   },
+   {
+    "voto": "4,7",
+    "su": "5",
+    "fonte": "Tripadvisor",
+    "note": "82 recensioni"
+   }
+  ],
+  "aggiornato": "dicembre 2026",
   "quote": "",
   "author": "",
   "source": ""
  },
- "palace_story": ""
+ "palace_story": "Porta il nome della famiglia Vacatello. Nell’Ottocento Paolo Vacatello commerciava all’ingrosso grano e olio con i velieri in partenza da Pizzo e da Santa Venere, l’odierna Vibo Marina, e i piani bassi del palazzo erano il suo granaio. Nel 1848 prese parte ai moti carbonari.",
+ "palace_story_fonte": "Orlando Accetta, «Paolo Vacatello, un carbonaro dimenticato da tutti»"
 }

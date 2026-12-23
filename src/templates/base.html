@@ -1,6 +1,6 @@
 {% import 'partials/macros.html' as m with context %}
 <!DOCTYPE html>
-<html lang="it">
+<html lang="{{ lang }}">
 <head>
 <meta charset="utf-8">
 {% block base %}{% endblock %}
@@ -11,9 +11,17 @@
 <meta name="robots" content="noindex, nofollow">
 {% endif %}
 <link rel="canonical" href="{{ canonical }}">
+{% if page.get('lingue', True) %}
+{% for l in lingue_pagina(page) %}
+<link rel="alternate" hreflang="{{ l.code }}" href="{{ l.url }}">
+{% if l.code == 'en' %}
+<link rel="alternate" hreflang="x-default" href="{{ l.url }}">
+{% endif %}
+{% endfor %}
+{% endif %}
 <meta name="theme-color" content="{{ '#2B211A' if page.theme == 'palace' else '#0F2A3A' }}">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="it_IT">
+<meta property="og:locale" content="{{ L.locale }}">
 <meta property="og:site_name" content="{{ site.name }}">
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
@@ -36,6 +44,9 @@
 <link rel="stylesheet" href="{{ v(c) }}">
 {% endfor %}
 {% block head %}{% endblock %}
+{% if lang != 'it' %}
+<script>window.ASTERIAS_T={{ testi_js() }}</script>
+{% endif %}
 <script src="{{ v('js/cookie.js') }}" defer></script>
 <script src="{{ v('js/site.js') }}" defer></script>
 {% if page.get('foto3d') %}<script src="{{ v('js/pizzo3d.js') }}" defer></script>

@@ -260,6 +260,7 @@
   "description": "La pagina che cerchi non esiste o è stata spostata.",
   "og": "barca-sul-mare",
   "plain": true,
-  "sitemap": false
+  "sitemap": false,
+  "lingue": false
  }
 ]

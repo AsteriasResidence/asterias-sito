@@ -17,8 +17,11 @@
       <div class="volo__title">
         <div>
         <p class="cap rise" style="--d:2.6s">Pizzo Marina · Costa degli Dei</p>
-        <h1 id="titolo">
-          {% for w in home.hero_words.split() %}<span class="rise{% if loop.index0 >= 5 %} it{% endif %}" style="--d:{{ '%.2f' % (2.7 + loop.index0 * 0.09) }}s">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}
+        <h1 id="titolo" data-tradotto>
+          {# la barra | nel testo separa le parole dritte da quelle in corsivo #}
+          {% set parti = t(home.hero_words).split('|') %}
+          {% set dritte = parti[0].split()|length %}
+          {% for w in (parti|join(' ')).split() %}<span class="rise{% if loop.index0 >= dritte %} it{% endif %}" style="--d:{{ '%.2f' % (2.7 + loop.index0 * 0.09) }}s">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}
         </h1>
         <p class="volo__sub rise" style="--d:3.7s">Monolocali con piscina e spa, camere in un palazzo storico: due indirizzi, un solo mare.</p>
         </div>

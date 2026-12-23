@@ -27,6 +27,7 @@
     </div>
   </nav>
   <div class="menu__foot">
+    {{ m.lingue(page, esteso=True) }}
     <a class="btn btn-light" href="prenota.html">Verifica disponibilità</a>
     <a class="btn btn-ghost" href="{{ wa() }}" target="_blank" rel="noopener">Scrivici su WhatsApp</a>
     <p class="menu__meta">Chiamaci: <a href="{{ tel(site.phone) }}">{{ site.phone }}</a></p>

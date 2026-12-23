@@ -20,7 +20,18 @@
     const t = new Date(Date.UTC(y, m - 1, d + days));
     return t.toISOString().slice(0, 10);
   };
-  const itDate = (iso) => { if (!iso) return ''; const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; };
+  /* ---------- Lingua ----------
+   * I testi qui sotto sono in italiano. Nelle altre lingue il generatore (src/build.py) mette le traduzioni in window.ASTERIAS_T. */
+  const LANG = document.documentElement.lang || 'it';
+  const T = window.ASTERIAS_T || {};
+  const t = (s, v = {}) => (T[s] || s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+
+  const niceDate = (iso) => {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-').map(Number);
+    return LANG === 'it' ? `${pad(d)}/${pad(m)}/${y}`
+      : new Date(y, m - 1, d).toLocaleDateString(LANG === 'en' ? 'en-GB' : LANG, { day: 'numeric', month: 'long', year: 'numeric' });
+  };
   const waLink = (text) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
   /* ---------- Tabella di confronto ----------
@@ -92,8 +103,8 @@
     const form = $('form', box);
     const ages = [];
     const NOTE = {
-      residence: 'Si apre la prenotazione sicura con date e ospiti già inseriti',
-      palace: 'Per le Palace Suites ti rispondiamo su WhatsApp con disponibilità e prezzo',
+      residence: t('Si apre la prenotazione sicura con date e ospiti già inseriti'),
+      palace: t('Per le Palace Suites ti rispondiamo su WhatsApp con disponibilità e prezzo'),
     };
 
     function renderKids() {
@@ -105,12 +116,12 @@
       kids.textContent = '';
       ages.forEach((age, i) => {
         const label = document.createElement('label');
-        label.append(`Età bambino ${i + 1}`);
+        label.append(t('Età bambino {n}', { n: i + 1 }));
         const sel = document.createElement('select');
         for (let k = 0; k <= 11; k++) {
           const o = document.createElement('option');
           o.value = String(k);
-          o.textContent = k === 0 ? 'meno di 1 anno' : k === 1 ? '1 anno' : `${k} anni`;
+          o.textContent = k === 0 ? t('meno di 1 anno') : k === 1 ? t('1 anno') : t('{n} anni', { n: k });
           sel.append(o);
         }
         sel.value = age;
@@ -122,10 +133,10 @@
 
     function problem() {
       if (!from.value && !to.value) return null;
-      if (!from.value) return { field: from, text: 'Indica anche la data di arrivo' };
-      if (!to.value) return { field: to, text: 'Indica anche la data di partenza' };
-      if (from.value < todayISO()) return { field: from, text: 'La data di arrivo è già passata' };
-      if (to.value <= from.value) return { field: to, text: 'La partenza deve essere dopo l’arrivo' };
+      if (!from.value) return { field: from, text: t('Indica anche la data di arrivo') };
+      if (!to.value) return { field: to, text: t('Indica anche la data di partenza') };
+      if (from.value < todayISO()) return { field: from, text: t('La data di arrivo è già passata') };
+      if (to.value <= from.value) return { field: to, text: t('La partenza deve essere dopo l’arrivo') };
       return null;
     }
 
@@ -137,14 +148,16 @@
       const a = parseInt(adults.value, 10) || 2;
       const code = (promo.value || '').trim().toUpperCase();
       if (palace) {
-        let text = 'Buongiorno, vorrei prenotare all’Asterias Palace Suites';
-        if (from.value && to.value) text += ` dal ${itDate(from.value)} al ${itDate(to.value)}`;
-        text += ` per ${a} ${a === 1 ? 'adulto' : 'adulti'}`;
-        if (ages.length) text += ` e ${ages.length} ${ages.length === 1 ? 'bambino' : 'bambini'} (${ages.join(', ')} anni)`;
-        if (code) text += `. Codice sconto: ${code}`;
-        go.href = waLink(text + '.');
+        const n = ages.length;
+        const parts = [t('Buongiorno, vorrei prenotare all’Asterias Palace Suites')];
+        if (from.value && to.value) parts.push(t('dal {a} al {b}', { a: niceDate(from.value), b: niceDate(to.value) }));
+        parts.push(a === 1 ? t('per 1 adulto') : t('per {n} adulti', { n: a }));
+        if (n) parts.push(n === 1 ? t('e 1 bambino ({eta} anni)', { eta: ages[0] }) : t('e {n} bambini ({eta} anni)', { n, eta: ages.join(', ') }));
+        let text = parts.join(' ') + '.';
+        if (code) text += ' ' + t('Codice sconto: {codice}.', { codice: code });
+        go.href = waLink(text);
       } else {
-        const q = new URLSearchParams({ portal: PORTAL, lang: 'it' });
+        const q = new URLSearchParams({ portal: PORTAL, lang: box.dataset.lang || 'it' });
         if (from.value && to.value && !problem()) { q.set('fromDate', from.value); q.set('toDate', to.value); }
         q.set('rooms', Array(a).fill('A').concat(ages).join(','));
         if (code) q.set('promoCode', code);
@@ -244,7 +257,7 @@
       e.preventDefault();
       const frame = document.createElement('iframe');
       frame.src = src;
-      frame.title = 'Tour virtuale 3D';
+      frame.title = t('Tour virtuale 3D');
       frame.allow = 'fullscreen; xr-spatial-tracking; autoplay';
       frame.setAttribute('allowfullscreen', '');
       box.append(frame);
@@ -275,12 +288,12 @@
    * e il visitatore lo invia lui, con WhatsApp o con la posta.
    */
   const MSG = {
-    valueMissing: 'Questo campo è obbligatorio',
-    typeMismatch: { email: 'Scrivi un indirizzo email valido, ad esempio nome@email.it' },
-    privacy: 'Per continuare conferma di aver letto la privacy policy',
-    tel: 'Scrivi un numero di telefono valido',
-    past: 'La data di arrivo è già passata',
-    order: 'La partenza deve essere dopo l’arrivo',
+    valueMissing: t('Questo campo è obbligatorio'),
+    typeMismatch: { email: t('Scrivi un indirizzo email valido, ad esempio nome@email.it') },
+    privacy: t('Per continuare conferma di aver letto la privacy policy'),
+    tel: t('Scrivi un numero di telefono valido'),
+    past: t('La data di arrivo è già passata'),
+    order: t('La partenza deve essere dopo l’arrivo'),
   };
   function showError(input, text) {
     const id = input.getAttribute('aria-describedby');
@@ -324,11 +337,11 @@
     p.textContent = title;
     const row = document.createElement('div');
     row.className = 'btn-row mt-s';
-    const a1 = Object.assign(document.createElement('a'), { className: 'btn', href: waLink(text), target: '_blank', rel: 'noopener', textContent: 'Invia su WhatsApp' });
+    const a1 = Object.assign(document.createElement('a'), { className: 'btn', href: waLink(text), target: '_blank', rel: 'noopener', textContent: t('Invia su WhatsApp') });
     const a2 = Object.assign(document.createElement('a'), {
       className: 'btn btn-outline',
       href: `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`,
-      textContent: 'Invia per email',
+      textContent: t('Invia per email'),
     });
     row.append(a1, a2);
     box.append(p, row);
@@ -351,22 +364,22 @@
       if (bad) { bad.focus(); if (status) status.hidden = true; return; }
       const v = (name) => (form.elements[name] ? form.elements[name].value.trim() : '');
       if (form.dataset.form === 'newsletter') {
-        statusLinks(status, 'Quasi fatto: invia la richiesta di iscrizione e ti mandiamo il codice sconto.',
-          `Buongiorno, vorrei iscrivermi alla newsletter di Asterias e ricevere il codice sconto. La mia email è ${v('email')}.`,
-          'Iscrizione alla newsletter');
+        statusLinks(status, t('Quasi fatto: invia la richiesta di iscrizione e ti mandiamo il codice sconto.'),
+          t('Buongiorno, vorrei iscrivermi alla newsletter di Asterias e ricevere il codice sconto. La mia email è {email}.', { email: v('email') }),
+          t('Iscrizione alla newsletter'));
         return;
       }
       const lines = [
-        'Buongiorno, vorrei informazioni per un soggiorno.',
-        `Nome: ${v('nome')} ${v('cognome')}`,
-        `Email: ${v('email')} · Telefono: ${v('telefono')}`,
-        `Struttura: ${v('struttura')}`,
-        `Date: dal ${itDate(v('arrivo'))} al ${itDate(v('partenza'))}`,
-        `Ospiti: ${v('adulti')} adulti${v('bambini') !== '0' ? `, ${v('bambini')} bambini` : ''}`,
+        t('Buongiorno, vorrei informazioni per un soggiorno.'),
+        t('Nome: {v}', { v: `${v('nome')} ${v('cognome')}` }),
+        t('Email: {email} · Telefono: {tel}', { email: v('email'), tel: v('telefono') }),
+        t('Struttura: {v}', { v: v('struttura') }),
+        t('Date: dal {a} al {b}', { a: niceDate(v('arrivo')), b: niceDate(v('partenza')) }),
+        v('bambini') !== '0' ? t('Ospiti: {a} adulti, {b} bambini', { a: v('adulti'), b: v('bambini') }) : t('Ospiti: {a} adulti', { a: v('adulti') }),
       ];
-      if (v('richieste')) lines.push(`Richieste: ${v('richieste')}`);
-      if (form.elements.newsletter && form.elements.newsletter.checked) lines.push('Vorrei anche iscrivermi alla newsletter e ricevere il codice sconto.');
-      statusLinks(status, 'Richiesta pronta. Scegli come inviarcela: ti rispondiamo il prima possibile.', lines.join('\n'), 'Richiesta informazioni dal sito');
+      if (v('richieste')) lines.push(t('Richieste: {v}', { v: v('richieste') }));
+      if (form.elements.newsletter && form.elements.newsletter.checked) lines.push(t('Vorrei anche iscrivermi alla newsletter e ricevere il codice sconto.'));
+      statusLinks(status, t('Richiesta pronta. Scegli come inviarcela: ti rispondiamo il prima possibile.'), lines.join('\n'), t('Richiesta informazioni dal sito'));
     });
   });
 })();

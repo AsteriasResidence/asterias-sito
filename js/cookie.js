@@ -13,10 +13,12 @@
   const RICORDA_GIORNI = 0;
   const KEY = 'asterias_cookie_consent';
   const VERSIONE = 1;
+  const T = window.ASTERIAS_T || {}; // traduzioni preparate da src/build.py per le altre lingue
+  const t = (s) => T[s] || s;
   const CATEGORIE = [
-    { id: 'necessari', nome: 'Necessari', testo: 'Fanno funzionare il sito e ricordano la tua scelta sui cookie. Non richiedono consenso.', fisso: true },
-    { id: 'statistiche', nome: 'Statistiche', testo: 'Ci aiuterebbero a capire, in forma aggregata, come viene usato il sito. Al momento non sono attivi.' },
-    { id: 'marketing', nome: 'Marketing', testo: 'Servirebbero a mostrarti le nostre offerte su altri siti e sui social. Al momento non sono attivi.' },
+    { id: 'necessari', nome: t('Necessari'), testo: t('Fanno funzionare il sito e ricordano la tua scelta sui cookie. Non richiedono consenso.'), fisso: true },
+    { id: 'statistiche', nome: t('Statistiche'), testo: t('Ci aiuterebbero a capire, in forma aggregata, come viene usato il sito. Al momento non sono attivi.') },
+    { id: 'marketing', nome: t('Marketing'), testo: t('Servirebbero a mostrarti le nostre offerte su altri siti e sui social. Al momento non sono attivi.') },
   ];
 
   const memoria = () => {
@@ -62,23 +64,23 @@
     el.setAttribute('aria-labelledby', 'ck-t');
     el.setAttribute('aria-describedby', 'ck-d');
     const righe = CATEGORIE.map((c) => `<label class="ck-row"><span><b>${c.nome}</b><small>${c.testo}</small></span>${
-      c.fisso ? '<span class="ck-fixed">Sempre attivi</span>' : `<input type="checkbox" role="switch" class="ck-sw" data-cat="${c.id}" aria-label="${c.nome}">`}</label>`).join('');
+      c.fisso ? '<span class="ck-fixed">' + t('Sempre attivi') + '</span>' : `<input type="checkbox" role="switch" class="ck-sw" data-cat="${c.id}" aria-label="${c.nome}">`}</label>`).join('');
     el.innerHTML = `
       <div class="ck-box">
-        <button type="button" class="ck-x" data-ck="x" aria-label="Chiudi e continua senza accettare" title="Chiudi e continua senza accettare">
+        <button type="button" class="ck-x" data-ck="x" aria-label="${t('Chiudi e continua senza accettare')}" title="${t('Chiudi e continua senza accettare')}">
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
         </button>
         <p class="ck-cap">Cookie</p>
-        <h2 class="ck-title" id="ck-t">Rispettiamo la tua privacy</h2>
-        <p class="ck-text" id="ck-d">Usiamo cookie tecnici, necessari al funzionamento del sito. Solo con il tuo consenso useremmo anche cookie di statistica e di marketing.
-          Chiudendo il banner con la X continui a navigare con le impostazioni predefinite, cioè senza cookie diversi da quelli tecnici.
-          <a href="cookie-policy.html">Leggi la cookie policy</a></p>
+        <h2 class="ck-title" id="ck-t">${t('Rispettiamo la tua privacy')}</h2>
+        <p class="ck-text" id="ck-d">${t('Usiamo cookie tecnici, necessari al funzionamento del sito. Solo con il tuo consenso useremmo anche cookie di statistica e di marketing.')}
+          ${t('Chiudendo il banner con la X continui a navigare con le impostazioni predefinite, cioè senza cookie diversi da quelli tecnici.')}
+          <a href="cookie-policy.html">${t('Leggi la cookie policy')}</a></p>
         <div class="ck-panel" hidden>${righe}</div>
         <div class="ck-actions">
-          <button type="button" class="btn btn-outline" data-ck="custom">Personalizza</button>
-          <button type="button" class="btn btn-outline" data-ck="save" hidden>Salva le scelte</button>
-          <button type="button" class="btn" data-ck="reject">Rifiuta</button>
-          <button type="button" class="btn" data-ck="accept">Accetta tutti</button>
+          <button type="button" class="btn btn-outline" data-ck="custom">${t('Personalizza')}</button>
+          <button type="button" class="btn btn-outline" data-ck="save" hidden>${t('Salva le scelte')}</button>
+          <button type="button" class="btn" data-ck="reject">${t('Rifiuta')}</button>
+          <button type="button" class="btn" data-ck="accept">${t('Accetta tutti')}</button>
         </div>
       </div>`;
     document.body.prepend(el);

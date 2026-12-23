@@ -15,7 +15,8 @@
     <div class="stack gap-l reveal" style="flex:1.1 1 460px">
       <h2 class="eyebrow" id="palazzo">Il palazzo</h2>
       <p class="lead">Si sale fino all’ultimo piano di Palazzo Vacatello e la Marina si apre sotto le finestre: il porto, le barche, il profilo del Castello Murat.</p>
-      {% if ok(home.palace_story) %}<p class="text">{{ home.palace_story }}</p>{% endif %}
+      {% if ok(home.palace_story) %}<p class="text">{{ home.palace_story }}</p>
+      <p class="note">Fonte: {{ home.palace_story_fonte }}</p>{% endif %}
       <dl class="facts mt-s">
         <div><dt>Camere</dt><dd>10</dd></div>
         <div><dt>Tipologie</dt><dd>5</dd></div>

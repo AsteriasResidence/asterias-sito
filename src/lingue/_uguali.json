@@ -1,0 +1,25 @@
+{
+ "_nota": "Testi uguali in tutte le lingue (nomi propri, codici, recapiti): sono espressioni regolari",
+ "testi": [
+  "Asterias Residence( & Palace Suites)?",
+  "Asterias Palace Suites",
+  "Asterias Residence · Asterias Palace Suites",
+  "ASTERIAS",
+  "WhatsApp",
+  "Instagram",
+  "Facebook",
+  "Residence & Palace Suites · Pizzo",
+  "[\\w.+-]+@[\\w.-]+",
+  "\\+?[\\d ]+",
+  "CI[NR] [A-Z0-9-]+",
+  "(asterias|barca)_\\w+",
+  "asterias_spa_prenotazioni_v1, barca_prenotazioni_v1",
+  "Booking\\.com|Tripadvisor|Google",
+  "\\d+ (k?m)",
+  "€\\s?\\d+",
+  "Spa",
+  "Pizzo|Briatico|Zambrone|Tropea|Vibo Marina",
+  "(IT|EN|DE|FR)( – \\w+)?",
+  "Italiano|English|Deutsch|Français"
+ ]
+}

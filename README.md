@@ -18,7 +18,10 @@ src/
   data/images.json    le foto e il loro testo alternativo (alt) per chi usa un lettore di schermo
   img/                foto originali (da qui si generano le versioni leggere)
   templates/          struttura delle pagine (base, intestazione, piè di pagina, modulo di prenotazione…)
-  build.py            costruisce il sito
+  lingue/             traduzioni: en.json, de.json, fr.json ("testo italiano": "traduzione")
+  build.py            costruisce il sito in tutte le lingue
+  lingue.py           il motore delle traduzioni, usato da build.py
+en/, de/, fr/         le pagine nelle altre lingue (generate: non si modificano a mano)
 prenota-spa/, prenota-barca/  app di prenotazione della spa e del tour in barca (vedi sotto)
 css/site.css          stile comune a tutte le pagine (colori e misure in cima, nelle variabili)
 css/home.css, css/volo.css    stile della sola home (volo.css: l'apertura in 3D su Pizzo Marina)
@@ -40,16 +43,36 @@ fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a
 
 Per aggiungere una foto: metterla in `src/img/`, aggiungerla in `src/data/images.json` con il suo testo alternativo e usarla con il suo nome.
 
+### Lingue
+
+I testi si scrivono **solo in italiano**. Le versioni in inglese, tedesco e francese nascono dai dizionari di `src/lingue/`:
+a sinistra il testo italiano, a destra la traduzione.
+
+- Se cambia un testo italiano, va aggiornata la riga corrispondente nei tre dizionari. Finché manca, su quella pagina resta l'italiano
+  e `python3 src/build.py --check` scrive quali testi mancano.
+- Se cambia **solo un numero** (un prezzo, un anno, il numero di camere) non serve toccare nulla: la traduzione si adegua da sola.
+- `<em>…</em>` è il corsivo; `<1>…</1>` è un link o un elemento dentro la frase: si può spostare, non togliere.
+- Anche i testi dei moduli, del banner cookie e i messaggi pronti per WhatsApp sono nella lingua dell'ospite.
+- In `src/data/site.json`, voce `lingue`, `prenotazione` è la lingua con cui si apre il motore 5stelle*
+  (per il tedesco è impostato l'inglese: se 5stelle* ha il tedesco, mettere `de`).
+- Le app di prenotazione di spa e barca sono solo in italiano: nelle altre lingue il pulsante apre WhatsApp.
+  Quando un'app sarà tradotta basta aggiungere alla sua voce in `prenotazioni_online`: `"lingue": ["it", "en"]`.
+
+### Vecchi indirizzi
+
+`404.html` riconosce gli indirizzi del sito precedente (ad esempio `/contatti-2` o `/en/residence-asterias/`) e porta il visitatore
+alla pagina nuova giusta, nella sua lingua. L'elenco delle parole riconosciute è in `src/templates/pages/404.html`.
+
 ### Informazioni ancora da completare
 
-I dati che mancano (prezzi di partenza, CIN, indirizzo del palazzo, offerte, una recensione vera…) **non compaiono sul sito**:
+I dati che mancano (prezzi di partenza, CIN delle Palace Suites, indirizzo del palazzo, offerte…) **non compaiono sul sito**:
 la parte resta nascosta finché non c'è il dato. L'elenco aggiornato è in `src/da-completare.md`, riscritto a ogni costruzione,
 e indica il file e la voce da compilare. Appena il dato c'è, la parte torna visibile da sola.
 
 - **Prezzi:** voce `price_from` di ogni sistemazione (`src/data/rooms.json` per il Residence, `src/data/home.json` → `palace_rooms`
   per le Palace Suites). Finché è vuota si legge "Prezzo in base alle date". I prezzi li inserisce solo chi gestisce le tariffe.
 - Per rivedere sul sito tutti i segnaposto fra parentesi quadre: `mostra_testi_mancanti: true` in `src/data/site.json`.
-- Privacy e cookie policy mostrano ancora `[ragione sociale]`, `[indirizzo]`, `[P.IVA]`: vanno completate prima della pubblicazione definitiva.
+- **Punteggi degli ospiti:** `src/data/home.json` → `reviews` → `punteggi` (voto, fonte, numero di recensioni) e `aggiornato` (il mese in cui sono stati letti).
 
 ## La scena 3D
 
@@ -113,5 +136,5 @@ le pagine delle camere hanno il link "Esplora il virtual tour". Per cambiarlo ba
 4. In `src/data/site.json`: `base_url` con il nuovo indirizzo (es. `https://www.asteriasgroup.it/`) e `"indexable": true`.
    Poi `python3 src/build.py --check`: toglie `noindex` da tutte le pagine, apre `robots.txt` e aggiorna sitemap, link canonici e anteprime social.
 5. Registrare il sito in Google Search Console e inviare `sitemap.xml`.
-6. Prima del lancio: completare i segnaposto `[…]`, far verificare privacy e cookie policy a un consulente,
+6. Prima del lancio: confermare i dati elencati in `src/da-completare.md`, far verificare privacy e cookie policy a un consulente,
    decidere lo stato delle prenotazioni online di spa e barca (`attiva` oppure `nascosta`, non `prova`).

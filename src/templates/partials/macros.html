@@ -91,3 +91,14 @@
 </section>
 {% endif %}
 {%- endmacro %}
+
+{# Selettore della lingua: porta alla stessa pagina nelle altre lingue. "esteso" scrive il nome intero (menu del telefono e piè di pagina). #}
+{% macro lingue(page, esteso=False) -%}
+{% if page.get('lingue', True) %}
+<{{ 'div' if esteso else 'nav' }} class="langs{% if esteso %} langs--full{% endif %}"{% if esteso %} role="group"{% endif %} aria-label="Lingua" translate="no">
+  {% for l in lingue_pagina(page) %}
+  <a class="langs__a" href="{{ l.href }}" hreflang="{{ l.code }}" lang="{{ l.code }}"{% if l.current %} aria-current="true"{% endif %}{% if not esteso %} aria-label="{{ l.code|upper }} – {{ l.nome }}"{% endif %}>{{ l.nome if esteso else l.code|upper }}</a>
+  {% endfor %}
+</{{ 'div' if esteso else 'nav' }}>
+{% endif %}
+{%- endmacro %}

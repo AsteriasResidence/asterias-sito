@@ -184,7 +184,7 @@ vec3 leggi(vec2 t){
  r+=textureLod(uF,vec2(b.x,a.y),0.).rgb*s.x*w0.y;k+=s.x*w0.y;r+=textureLod(uF,vec2(a.x,b.y),0.).rgb*w0.x*s.y;k+=w0.x*s.y;
  r+=textureLod(uF,vec2(d.x,b.y),0.).rgb*w3.x*s.y;k+=w3.x*s.y;r+=textureLod(uF,vec2(b.x,d.y),0.).rgb*s.x*w3.y;k+=s.x*w3.y;return clamp(r/k,0.,1.);}
 void main(){vec2 t=uQ.xy+v*uQ.zw;vec3 h=uM*vec3(t,1.);t=h.xy/h.z;float x=t.x;t.x=(t.x-uRit.x)/uRit.y;
- vec3 c=leggi(t);if(uLato>0.)c=mix(vec3(.027,.082,.114),c,smoothstep(0.,uLato,x));o=vec4(c,uA);}`;
+ vec3 c=leggi(t);if(uLato>0.)c=mix(vec3(.059,.165,.227),c,smoothstep(0.,uLato,x));o=vec4(c,uA);}`;
   let P;
   function programma() {
     const p = gl.createProgram();
@@ -309,9 +309,8 @@ void main(){vec2 t=uQ.xy+v*uQ.zw;vec3 h=uM*vec3(t,1.);t=h.xy/h.z;float x=t.x;t.x
       if (S.riserva && S.scio > 0 && film.su >= 0) { const w = ease(S.scio); const q = disegna(FILM, S.T, w, 0, FILM); forti = w < 0.5 ? [...forti.slice(0, 3), 1 - w * 2] : [FILM, S.T, q, w * 2 - 1]; }
     }
     cartellini(...forti);
-    const st = root.style; const ombra = (S.sc === AEREA && !pas ? 1 - ease((S.T - 0.35) / 0.5) : 0).toFixed(3); const w = pas ? ease((pas.p - 0.32) / 0.36) : 1; const con = (i) => (i === PAL ? 1 : i === FILM ? ease((S.T - S.b + 0.04) / 0.04) : 0);
-    const lato = ((con(S.sc) * w) + (pas ? con(pas.da) * (1 - w) : 0)).toFixed(3); const fine = (S.sc === FINE ? w * ease((S.T - 8.3) / 0.4) : 0).toFixed(3);
-    if (S.om !== ombra) { S.om = ombra; st.setProperty('--ombra', ombra); } if (S.la !== lato) { S.la = lato; st.setProperty('--lato', lato); } if (S.fi !== fine) { S.fi = fine; st.setProperty('--fine', fine); }
+    const st = root.style; const ombra = (S.sc === AEREA && !pas ? 1 - ease((S.T - 0.35) / 0.5) : 0).toFixed(3); const w = pas ? ease((pas.p - 0.32) / 0.36) : 1; const fine = (S.sc === FINE ? w * ease((S.T - 8.3) / 0.4) : 0).toFixed(3);
+    if (S.om !== ombra) { S.om = ombra; st.setProperty('--ombra', ombra); } if (S.fi !== fine) { S.fi = fine; st.setProperty('--fine', fine); }
     const salta = S.sc === FILM && !(pas && pas.p < 0.6); if (salta !== S.sa) { S.sa = salta; root.classList.toggle('in-volo', salta); }
   }
 

@@ -10,7 +10,6 @@
 .volo__shade{position:absolute;inset:0;pointer-events:none;background:
   linear-gradient(180deg,rgba(6,20,30,.46) 0%,rgba(6,20,30,.16) 16%,rgba(6,20,30,0) 30%),
   linear-gradient(12deg,rgba(5,20,31,.80) 0%,rgba(5,20,31,.46) 26%,rgba(5,20,31,0) 56%)}
-.volo__shade--lato{opacity:var(--lato,0);background:linear-gradient(90deg,rgba(5,18,28,.68) 0%,rgba(5,18,28,.50) 20%,rgba(5,18,28,.16) 38%,rgba(5,18,28,0) 52%)}
 .volo__shade--fine{opacity:var(--fine,0);background:linear-gradient(0deg,rgba(5,20,31,.82) 0%,rgba(5,20,31,.56) 34%,rgba(5,20,31,.32) 56%,rgba(5,20,31,0) 78%)}
 .volo__flow{position:relative;z-index:2}
 /* durante il video si puo' saltare al resto della pagina */
@@ -43,8 +42,7 @@
 /* Tappe del volo */
 .volo__tappa,.volo__fine{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .volo__still{position:absolute;inset:0;z-index:-1}
-.volo__still::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,28,.74) 0%,rgba(5,18,28,.56) 22%,rgba(5,18,28,.18) 40%,rgba(5,18,28,0) 54%)}
-.volo__fine .volo__still::after{background:linear-gradient(0deg,rgba(5,20,31,.84) 0%,rgba(5,20,31,.62) 34%,rgba(5,20,31,.34) 56%,rgba(5,20,31,0) 80%)}
+.volo__fine .volo__still::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,20,31,.84) 0%,rgba(5,20,31,.62) 34%,rgba(5,20,31,.34) 56%,rgba(5,20,31,0) 80%)}
 .volo__testo{width:100%;max-width:calc(1320px + 2 * var(--gutter));margin:0 auto;padding:90px var(--gutter) clamp(56px,11vh,120px);text-shadow:0 1px 22px rgba(4,14,22,.45)}
 .volo__testo .cap{color:var(--gold-2)}
 .volo__testo h2,.volo__big{font-size:clamp(44px,min(5.6vw,10vh),88px);line-height:.98;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
@@ -53,6 +51,21 @@
 .volo__n{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .volo__testo p:not(.cap):not(.volo__big){font-size:18px;line-height:1.6;max-width:440px;color:#F1F4F5}
 .volo__testo .btn{margin-top:28px;text-shadow:none}
+/* il testo sta su un cartoncino: la fotografia resta pulita, senza veli scuri sopra */
+.volo__tappa .volo__testo{width:auto;max-width:480px;margin:0 0 clamp(56px,11vh,120px) clamp(var(--gutter),5vw,120px);padding:32px 36px 36px;color:var(--navy);background:#FBF8F2;box-shadow:0 26px 60px -20px rgba(4,18,28,.6);text-shadow:none}
+.volo__tappa .volo__testo .cap{color:var(--terra)}
+.volo__tappa .volo__testo h2{font-size:clamp(40px,3.5vw,58px);line-height:1;margin:12px 0 14px}
+.volo__tappa .volo__testo p:not(.cap){font-size:17px;line-height:1.6;color:var(--ink)}
+.volo__tappa .volo__testo .btn{margin-top:22px;background:var(--navy);color:var(--sand)}
+.volo__tappa .volo__testo .btn:hover{background:var(--terra);color:#FFFFFF}
+/* sul computer la foto del Residence, verticale, sta a destra: il testo va direttamente sul fondo blu */
+@media (min-width:901px) and (min-aspect-ratio:4/5) and (min-height:521px){
+  .volo__tappa--res .volo__testo{max-width:760px;padding:0;color:#FFFFFF;background:none;box-shadow:none}
+  .volo__tappa--res .volo__testo .cap{color:var(--gold-2)}
+  .volo__tappa--res .volo__testo h2{font-size:clamp(44px,min(4.6vw,9vh),84px)}
+  .volo__tappa--res .volo__testo p:not(.cap){font-size:18px;color:#F1F4F5;max-width:440px}
+  .volo__tappa--res .volo__testo .btn{background:var(--sand);color:var(--navy)}
+}
 .volo__testo--c{text-align:center;padding-bottom:clamp(150px,24vh,230px)}
 .volo__testo--c .volo__big{margin-inline:auto}
 .volo>.waves{bottom:-2px;z-index:3}
@@ -81,7 +94,7 @@
 .volo-ok .volo__tappa--borgo{margin-top:370vh}
 .volo-ok .volo__tappa--pal{margin-top:44vh}
 .volo-ok .volo__fine{margin-top:60vh}
-.volo-ok .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){opacity:var(--ombra,1)}
+.volo-ok .volo__shade:not(.volo__shade--fine){opacity:var(--ombra,1)}
 
 @media (max-width:900px),(max-aspect-ratio:4/5){
   .volo__hero{padding:0 0 30px}
@@ -93,7 +106,7 @@
   .volo__cue:hover{color:var(--peach);background:none}
   .volo .booking-wrap--home{margin-top:0}
   .volo .bb-foot{padding:14px 16px 16px;background:rgba(7,27,39,.80)}
-  .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){background:
+  .volo__shade:not(.volo__shade--fine){background:
     linear-gradient(180deg,rgba(6,20,30,.50) 0%,rgba(6,20,30,.12) 16%,rgba(6,20,30,0) 28%),
     linear-gradient(0deg,rgba(5,20,31,.82) 0%,rgba(5,20,31,.54) 28%,rgba(5,20,31,.30) 48%,rgba(5,20,31,0) 66%)}
   .volo__testo{padding-bottom:max(110px,13vh)}
@@ -113,18 +126,14 @@
   .volo-ok .volo__fine{margin-top:54vh}
 }
 @media (max-width:900px),(max-aspect-ratio:4/5),(max-height:520px) and (orientation:landscape){
-  /* sul telefono il testo sta su un cartoncino: la fotografia resta pulita, senza veli scuri sopra */
-  .volo__shade--lato,.volo__tappa .volo__still::after{display:none}
-  .volo__tappa .volo__testo{width:auto;margin:0 14px max(104px,13vh);padding:24px 22px 22px;color:var(--navy);background:#FBF8F2;box-shadow:0 26px 60px -20px rgba(4,18,28,.6);text-shadow:none}
-  .volo__tappa .volo__testo .cap{color:var(--terra)}
-  .volo__tappa .volo__testo h2{font-size:clamp(33px,9.4vw,52px);margin:10px 0 12px}
-  .volo__tappa .volo__testo p:not(.cap){font-size:16px;line-height:1.55;color:var(--ink)}
-  .volo__tappa .volo__testo .btn{margin-top:18px;background:var(--navy);color:var(--sand)}
-  .volo__tappa .volo__testo .btn:hover{background:var(--terra);color:#FFFFFF}
+  .volo__tappa .volo__testo{max-width:calc(1320px + 2 * var(--gutter));margin:0 14px max(104px,13vh);padding:24px 22px 22px}
+  .volo__tappa .volo__testo h2{font-size:clamp(33px,9.4vw,52px);line-height:.98;margin:10px 0 12px}
+  .volo__tappa .volo__testo p:not(.cap){font-size:16px;line-height:1.55}
+  .volo__tappa .volo__testo .btn{margin-top:18px}
 }
 @media (max-height:760px) and (min-width:901px){
   .volo__sub,.volo__cue{display:none}
-  .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){background:
+  .volo__shade:not(.volo__shade--fine){background:
     linear-gradient(180deg,rgba(6,20,30,.46) 0%,rgba(6,20,30,.16) 18%,rgba(6,20,30,0) 34%),
     linear-gradient(14deg,rgba(5,20,31,.86) 0%,rgba(5,20,31,.60) 34%,rgba(5,20,31,0) 70%)}
 }

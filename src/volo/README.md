@@ -22,6 +22,8 @@ Servono ffmpeg, `opencv-python`, `numpy`, `scipy`, `pillow`; per l'ingrandimento
 5. `ingrandisci.py` e `aerea.py`: la fotografia aerea.
 6. `fissi.py`: le immagini fisse di riserva e quella della mappa, prese dalle stesse inquadrature.
 7. `foto_sito.py`: le altre fotografie del sito ricavate dalle riprese (il mare dal Residence, la spiaggia, il castello).
+8. `ingrandisci.py` e `grandi.py`: versioni più grandi delle fotografie del sito nate piccole (camere, piscina, castello), in `src/img/grandi/`. Le fotografie con
+   persone riconoscibili non passano dal modello: hanno solo un ingrandimento classico, così i visi restano identici.
 
 ## Formato dei file `.bin`
 

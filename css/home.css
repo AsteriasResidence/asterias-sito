@@ -261,6 +261,10 @@
   .versus tbody td{border:0;padding:0;font-size:15px;line-height:1.45}
   .versus tfoot td{padding:20px 0 0}
   .versus tfoot .btn{padding:0 8px;letter-spacing:.14em;font-size:11px}
-  .duo__card::after{background:linear-gradient(180deg,rgba(15,42,58,.10) 0%,rgba(15,42,58,.40) 26%,rgba(15,42,58,.74) 56%,rgba(15,42,58,.94) 100%)}
-  .duo__card--pal::after{background:linear-gradient(180deg,rgba(43,33,26,.12) 0%,rgba(43,33,26,.50) 24%,rgba(43,33,26,.80) 54%,rgba(43,33,26,.96) 100%)}
+  /* sul telefono la foto resta pulita e il testo sta sotto */
+  .duo__card{height:auto;display:flex;flex-direction:column}
+  .duo__card::after{content:none}
+  .duo__media{position:relative;inset:auto;flex:none;height:330px}
+  .duo__body{position:relative;inset:auto;padding:24px 24px 30px}
+  .duo__body .logo{height:88px}
 }

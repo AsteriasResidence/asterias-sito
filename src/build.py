@@ -42,7 +42,7 @@ WIDTHS = [480, 768, 1024, 1440, 1920, 2560]
 TAGLI = {"068": 0.68, "080": 0.80, "100": 1.0}
 TAGLI_W = [480, 800, 1200]
 PHOTO_QUALITY = 76
-LOGO_WIDTH = 400
+LOGO_WIDTHS = [400, 640]                                              # la seconda per i telefoni con tre pixel per punto
 
 
 def load(name: str):
@@ -114,7 +114,7 @@ def build_images() -> None:
         src = grande if kind != "logo" and grande.exists() else IMG_SRC / meta["src"]
         im = Image.open(src)
         if kind == "logo":
-            widths = [min(LOGO_WIDTH, im.width)]
+            widths = sorted({min(w, im.width) for w in LOGO_WIDTHS})
         else:
             widths = sorted(set([w for w in WIDTHS if w < im.width] + [min(im.width, WIDTHS[-1])]))
         variants = [(w, round(im.height * w / im.width), f"img/{slug}-{w}.webp") for w in widths]
@@ -212,6 +212,8 @@ def img(slug: str, alt: str | None = None, sizes: str = "100vw", cls: str | None
     box: proporzione (larghezza/altezza) del riquadro in cui la foto si vede, una sola o (telefono, tablet, computer).
     Con box si scaricano sempre abbastanza pixel per il riquadro; nei riquadri stretti si usa la foto già ritagliata."""
     r = REG[slug]
+    if r["kind"] == "logo" and sizes == "100vw":
+        sizes = "190px"
     stretto, largo = _misure(sizes)
     b_tel, b_tab, b_pc = box if isinstance(box, (tuple, list)) else (box, box, box)
     tel, vs = _fonte(slug, b_tel), _fonte(slug, b_pc)
@@ -241,7 +243,7 @@ def img(slug: str, alt: str | None = None, sizes: str = "100vw", cls: str | None
 
 def hero_box(page: dict) -> tuple[float, float, float]:
     """Proporzione della foto in testa alla pagina: telefono, tablet, computer."""
-    return (0.9, 1.6, 2.2) if page.get("volti") else (0.68, 1.25, 2.2)
+    return (0.78, 1.6, 2.2) if page.get("volti") else (0.68, 1.25, 2.2)
 
 
 def preload(slug: str, sizes: str = "100vw", box=(0.68, 1.25, 2.2)) -> Markup:

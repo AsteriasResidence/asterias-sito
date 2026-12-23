@@ -127,6 +127,7 @@
   "kind": "logo"
  },
  "palazzo-facciata": {
+  "fuoco": 0.34,
   "src": "palazzo-facciata.jpg",
   "alt": "La facciata di Palazzo Vacatello, con le finestre dell’ultimo piano illuminate"
  },

@@ -1,5 +1,6 @@
 {
  "barca-costa-degli-dei": {
+  "fuoco": 0.79,
   "src": "barca-costa-degli-dei.jpg",
   "alt": "Una barca lungo la Costa degli Dei"
  },
@@ -28,6 +29,7 @@
   "alt": "Colazione servita in giardino"
  },
  "giardino-bar": {
+  "fuoco": 0.55,
   "src": "giardino-bar.jpg",
   "alt": "Il giardino con il bar"
  },
@@ -42,6 +44,7 @@
   "kind": "logo"
  },
  "monolocale": {
+  "fuoco": 0.3,
   "src": "monolocale.jpg",
   "alt": "Il Monolocale"
  },
@@ -58,16 +61,13 @@
   "alt": "Interno del Monolocale Superior"
  },
  "piscina-relax": {
+  "fuoco": 0.56,
   "src": "piscina-relax.jpg",
   "alt": "Una coppia in piscina"
  },
  "pizzo-panorama": {
   "src": "pizzo-panorama.jpg",
   "alt": "Pizzo e il suo mare"
- },
- "pizzo-porto-dall-alto": {
-  "src": "pizzo-porto-dall-alto.jpg",
-  "alt": "Il porto di Pizzo visto dall’alto"
  },
  "residence-bar-giardino": {
   "src": "residence-bar-giardino.jpg",
@@ -82,6 +82,7 @@
   "alt": "L’acqua della piscina idromassaggio"
  },
  "spa-relax": {
+  "fuoco": 0.31,
   "src": "spa-relax.jpg",
   "alt": "Relax nella sauna"
  },
@@ -99,6 +100,7 @@
   "alt": "Lo spazio esterno della Suite"
  },
  "superior-patio": {
+  "fuoco": 0.66,
   "src": "superior-patio.jpg",
   "alt": "Il Superior con patio"
  },
@@ -144,12 +146,16 @@
   "src": "palazzo-mare-3.jpg",
   "alt": "La spiaggia e la scogliera della Marina di Pizzo"
  },
- "pizzo-notte": {
-  "src": "pizzo-notte.jpg",
-  "alt": "Pizzo Marina di notte, con le luci del borgo"
+ "mare-dal-residence": {
+  "src": "mare-dal-residence.jpg",
+  "alt": "Il mare davanti all’Asterias Residence visto dal drone"
  },
- "pizzo-tramonto": {
-  "src": "pizzo-tramonto.jpg",
-  "alt": "Pizzo Marina al tramonto vista dal mare"
+ "pizzo-borgo": {
+  "src": "pizzo-borgo.jpg",
+  "alt": "La Marina di Pizzo vista dal drone, con il castello, il borgo e la spiaggia"
+ },
+ "pizzo-dal-mare": {
+  "src": "pizzo-dal-mare.jpg",
+  "alt": "Pizzo vista dal mare, con il borgo sulla rupe e la Marina"
  }
 }

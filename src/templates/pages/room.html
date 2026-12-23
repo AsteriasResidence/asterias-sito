@@ -11,7 +11,7 @@
       <p class="lead">{{ room.lead }}</p>
       <p class="text">{{ room.body }}</p>
       {% if room.photo %}
-      {{ img(room.photo, alt=room.photo_alt, cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 60vw') }}
+      {{ img(room.photo, alt=room.photo_alt, cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 60vw', box=1.6) }}
       {% endif %}
       <h2 class="eyebrow mt-s">I servizi a disposizione</h2>
       <ul class="rules">
@@ -42,7 +42,7 @@
       {% for key, r in rooms.items() if key != room_key %}
       <li>
         <a class="card" href="{{ r.out }}">
-          <div class="card__media">{{ img(r.hero, alt='', cls='ratio-43', sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}</div>
+          <div class="card__media">{{ img(r.hero, alt='', cls='ratio-43', sizes='(max-width: 900px) 100vw, 33vw', box=1.33) }}</div>
           <h3 class="card__title">{{ r.name }}</h3>
           <p class="small">{{ r.guests }}</p>
           <span class="link-u sm">Scopri</span>

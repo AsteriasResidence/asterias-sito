@@ -1,3 +1,10 @@
 __pycache__/
 *.pyc
 .DS_Store
+src/volo/riprese/
+src/volo/pesi/
+src/volo/p/
+src/volo/*.png
+src/volo/*.mp4
+src/volo/*.bin
+src/volo/*.npy

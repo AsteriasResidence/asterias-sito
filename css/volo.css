@@ -1,5 +1,5 @@
-/* Asterias · apertura della home: Pizzo Marina in 3D -------------------------------
-   Base: fotografie una sotto l'altra. Con .volo-ok (WebGL disponibile) la scena resta
+/* Asterias · apertura della home: il volo del drone su Pizzo Marina ----------------
+   Base: fotografie una sotto l'altra. Con .volo-ok (il volo dal vivo e' possibile) la scena resta
    ferma sullo schermo e i testi le scorrono sopra. */
 .volo{position:relative;isolation:isolate;color:#FFFFFF;background:var(--deep)}
 .volo ::selection{background:var(--peach);color:var(--navy)}
@@ -11,7 +11,13 @@
   linear-gradient(180deg,rgba(6,20,30,.46) 0%,rgba(6,20,30,.16) 16%,rgba(6,20,30,0) 30%),
   linear-gradient(12deg,rgba(5,20,31,.80) 0%,rgba(5,20,31,.46) 26%,rgba(5,20,31,0) 56%)}
 .volo__shade--lato{opacity:var(--lato,0);background:linear-gradient(90deg,rgba(5,18,28,.68) 0%,rgba(5,18,28,.50) 20%,rgba(5,18,28,.16) 38%,rgba(5,18,28,0) 52%)}
+.volo__shade--fine{opacity:var(--fine,0);background:linear-gradient(0deg,rgba(5,20,31,.82) 0%,rgba(5,20,31,.56) 34%,rgba(5,20,31,.32) 56%,rgba(5,20,31,0) 78%)}
 .volo__flow{position:relative;z-index:2}
+/* durante il video si puo' saltare al resto della pagina */
+.volo__salta{display:none}
+.volo-ok .volo__salta{display:block;position:sticky;z-index:4;top:14px;width:max-content;height:40px;margin:-40px 16px 0 auto;padding:0 16px;line-height:40px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:#FFFFFF;background:rgba(7,27,39,.55);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.volo-ok .in-volo .volo__salta,.volo-ok .volo__salta:focus-visible{opacity:1;visibility:visible}
+.volo__salta:hover{background:var(--navy)}
 
 /* Prima schermata */
 .volo__hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:200px 0 22px}
@@ -21,8 +27,8 @@
 .volo h1 span{display:inline-block}
 .volo h1 .it{font-style:italic}
 .volo__sub{margin-top:16px;font-size:17px;line-height:1.5;color:#F1F4F5}
-.volo__cue{flex:none;display:inline-flex;align-items:center;gap:14px;color:#FFFFFF;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:8px 0;white-space:nowrap}
-.volo__cue:hover{color:var(--peach)}
+.volo__cue{flex:none;display:inline-flex;align-items:center;gap:14px;color:#FFFFFF;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:8px 18px 8px 20px;background:rgba(7,27,39,.58);text-shadow:none;white-space:nowrap;transition:background-color .25s}
+.volo__cue:hover{color:#FFFFFF;background:var(--navy)}
 .volo .booking-wrap--home{margin:26px 0 0;width:100%}
 .volo .booking__form{background:none;box-shadow:none}
 .volo .bb-field,.volo .bb-kids{background:#FFFFFF}
@@ -37,7 +43,8 @@
 /* Tappe del volo */
 .volo__tappa,.volo__fine{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;isolation:isolate}
 .volo__still{position:absolute;inset:0;z-index:-1}
-.volo__still::after{content:"";position:absolute;inset:0;background:linear-gradient(20deg,rgba(6,18,27,.84) 0%,rgba(6,18,27,.42) 36%,rgba(6,18,27,0) 66%)}
+.volo__still::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,18,28,.74) 0%,rgba(5,18,28,.56) 22%,rgba(5,18,28,.18) 40%,rgba(5,18,28,0) 54%)}
+.volo__fine .volo__still::after{background:linear-gradient(0deg,rgba(5,20,31,.84) 0%,rgba(5,20,31,.62) 34%,rgba(5,20,31,.34) 56%,rgba(5,20,31,0) 80%)}
 .volo__testo{width:100%;max-width:calc(1320px + 2 * var(--gutter));margin:0 auto;padding:90px var(--gutter) clamp(56px,11vh,120px);text-shadow:0 1px 22px rgba(4,14,22,.45)}
 .volo__testo .cap{color:var(--gold-2)}
 .volo__testo h2,.volo__big{font-size:clamp(44px,min(5.6vw,10vh),88px);line-height:.98;letter-spacing:-.01em;margin:14px 0 18px;text-wrap:balance}
@@ -46,9 +53,6 @@
 .volo__n{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
 .volo__testo p:not(.cap):not(.volo__big){font-size:18px;line-height:1.6;max-width:440px;color:#F1F4F5}
 .volo__testo .btn{margin-top:28px;text-shadow:none}
-.volo__testo p.volo__credito:not(.cap):not(.volo__big){margin-top:20px;font-size:12.5px;line-height:1.7;color:#DCE4E8}
-.volo__credito a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.volo__credito a:hover{color:#FFFFFF}
 .volo__testo--c{text-align:center;padding-bottom:clamp(150px,24vh,230px)}
 .volo__testo--c .volo__big{margin-inline:auto}
 .volo>.waves{bottom:-2px;z-index:3}
@@ -62,26 +66,22 @@
 .volo__lab--l{left:auto;right:-1px;text-align:right}
 .volo__lab b{font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.1}
 .volo__lab small{font-size:12px;color:var(--muted)}
-/* didascalia di una fotografia senza testo: compare con lei */
-.volo__didascalia{display:none;position:absolute;z-index:1;left:max(20px,calc((100vw - 1220px)/2 + 20px));bottom:30px;max-width:calc(100% - 40px);margin:0;padding:8px 14px 9px;font-size:13px;line-height:1.5;color:#FFFFFF;background:rgba(6,18,27,.66)}
-.volo__didascalia a{white-space:nowrap;color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.volo-ok .volo__didascalia{display:block;opacity:0;visibility:hidden}
 /* la veduta resta toccabile fra un testo e l'altro */
 .volo-ok .volo__flow,.volo-ok .volo__tappa,.volo-ok .volo__fine{pointer-events:none}
 .volo-ok .volo__hero,.volo-ok .volo__testo{pointer-events:auto}
 
-/* Con la scena 3D */
+/* Con il volo dal vivo */
 .volo-ok .volo__stage{position:sticky;inset:auto;top:0;height:100vh;height:100lvh;min-height:0}
 .volo-ok .volo__pins{display:block}
 .volo-ok .volo__flow{margin-top:-100vh;margin-top:-100lvh;pointer-events:none}
 .volo-ok .volo__flow :is(a,button,input,select,textarea,label,form,.booking){pointer-events:auto}
 .volo-ok .volo__still{display:none}
 .volo-ok .volo__tappa,.volo-ok .volo__fine{overflow:visible;min-height:100vh;min-height:100svh}
-.volo-ok .volo__tappa--cas{margin-top:46vh}
-.volo-ok .volo__tappa--res{margin-top:118vh}
-.volo-ok .volo__tappa--pal{margin-top:116vh}
+.volo-ok .volo__tappa--res{margin-top:46vh}
+.volo-ok .volo__tappa--borgo{margin-top:370vh}
+.volo-ok .volo__tappa--pal{margin-top:44vh}
 .volo-ok .volo__fine{margin-top:60vh}
-.volo-ok .volo__shade:not(.volo__shade--lato){opacity:var(--ombra,1)}
+.volo-ok .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){opacity:var(--ombra,1)}
 
 @media (max-width:900px),(max-aspect-ratio:4/5){
   .volo__hero{padding:0 0 30px}
@@ -89,49 +89,57 @@
   .volo__title .cap{font-size:11px;margin-bottom:12px}
   .volo h1{font-size:clamp(40px,min(12vw,7.2vh),64px);max-width:9.4em}
   .volo__sub{font-size:16px;line-height:1.5;margin-top:14px}
-  .volo__cue{margin-top:12px;min-height:44px}
+  .volo__cue{margin-top:12px;min-height:44px;padding:8px 0;background:none}
+  .volo__cue:hover{color:var(--peach);background:none}
   .volo .booking-wrap--home{margin-top:0}
   .volo .bb-foot{padding:14px 16px 16px;background:rgba(7,27,39,.80)}
-  .volo__shade{background:
+  .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){background:
     linear-gradient(180deg,rgba(6,20,30,.50) 0%,rgba(6,20,30,.12) 16%,rgba(6,20,30,0) 28%),
-    linear-gradient(0deg,rgba(5,20,31,.86) 0%,rgba(5,20,31,.55) 30%,rgba(5,20,31,0) 62%)}
+    linear-gradient(0deg,rgba(5,20,31,.82) 0%,rgba(5,20,31,.54) 28%,rgba(5,20,31,.30) 48%,rgba(5,20,31,0) 66%)}
   .volo__testo{padding-bottom:max(110px,13vh)}
   .volo__testo h2,.volo__big{font-size:clamp(40px,11vw,60px)}
   .volo__testo p:not(.cap):not(.volo__big){font-size:17px}
   .volo__testo .btn{width:100%}
-  .volo__still::after{background:linear-gradient(0deg,rgba(6,18,27,.88) 0%,rgba(6,18,27,.5) 36%,rgba(6,18,27,0) 70%)}
-  /* sul telefono il testo sta su un cartoncino: la fotografia resta pulita, senza veli scuri sopra */
-  .volo__shade--lato,.volo__tappa .volo__still::after{display:none}
-  .volo__tappa .volo__testo{width:auto;margin:0 14px max(104px,13vh);padding:24px 22px 22px;color:var(--navy);background:#FBF8F2;box-shadow:0 26px 60px -20px rgba(4,18,28,.6);text-shadow:none}
-  .volo__tappa .volo__testo .cap{color:var(--terra)}
-  .volo__tappa .volo__testo h2{font-size:clamp(33px,9.4vw,52px);margin:10px 0 12px}
-  .volo__tappa .volo__testo p:not(.cap){font-size:16px;line-height:1.55;color:var(--ink)}
-  .volo__tappa .volo__testo p.volo__credito:not(.cap){margin-top:12px;font-size:12.5px;color:var(--muted)}
-  .volo__tappa .volo__credito a:hover{color:var(--navy)}
-  .volo__tappa .volo__testo .btn{margin-top:18px;background:var(--navy);color:var(--sand)}
-  .volo__tappa .volo__testo .btn:hover{background:var(--terra);color:#FFFFFF}
   .volo__lab{padding:8px 12px 9px;bottom:44px}
   .volo__pin::before{height:36px}
   .volo__pin[data-pin="pal"] .volo__lab{bottom:72px}
   .volo__pin[data-pin="pal"]::before{height:64px}
   .volo__lab b{font-size:18px}
   .volo__lab small{font-size:11.5px}
-  .volo__didascalia{bottom:96px;font-size:12.5px}
-  .volo-ok .volo__tappa--cas{margin-top:58vh}
-  .volo-ok .volo__tappa--res{margin-top:114vh}
-  .volo-ok .volo__tappa--pal{margin-top:114vh}
+  .volo-ok .volo__salta{height:34px;line-height:34px;margin:-34px 12px 0 auto;padding:0 13px;font-size:11px}
+  .volo-ok .volo__tappa--res{margin-top:58vh}
+  .volo-ok .volo__tappa--borgo{margin-top:365vh}
+  .volo-ok .volo__tappa--pal{margin-top:46vh}
   .volo-ok .volo__fine{margin-top:54vh}
+}
+@media (max-width:900px),(max-aspect-ratio:4/5),(max-height:520px) and (orientation:landscape){
+  /* sul telefono il testo sta su un cartoncino: la fotografia resta pulita, senza veli scuri sopra */
+  .volo__shade--lato,.volo__tappa .volo__still::after{display:none}
+  .volo__tappa .volo__testo{width:auto;margin:0 14px max(104px,13vh);padding:24px 22px 22px;color:var(--navy);background:#FBF8F2;box-shadow:0 26px 60px -20px rgba(4,18,28,.6);text-shadow:none}
+  .volo__tappa .volo__testo .cap{color:var(--terra)}
+  .volo__tappa .volo__testo h2{font-size:clamp(33px,9.4vw,52px);margin:10px 0 12px}
+  .volo__tappa .volo__testo p:not(.cap){font-size:16px;line-height:1.55;color:var(--ink)}
+  .volo__tappa .volo__testo .btn{margin-top:18px;background:var(--navy);color:var(--sand)}
+  .volo__tappa .volo__testo .btn:hover{background:var(--terra);color:#FFFFFF}
 }
 @media (max-height:760px) and (min-width:901px){
   .volo__sub,.volo__cue{display:none}
-  .volo__shade:not(.volo__shade--lato){background:
+  .volo__shade:not(.volo__shade--lato):not(.volo__shade--fine){background:
     linear-gradient(180deg,rgba(6,20,30,.46) 0%,rgba(6,20,30,.16) 18%,rgba(6,20,30,0) 34%),
     linear-gradient(14deg,rgba(5,20,31,.86) 0%,rgba(5,20,31,.60) 34%,rgba(5,20,31,0) 70%)}
 }
 @media (max-height:520px) and (orientation:landscape){
   .volo-ok .volo__pins,.volo .volo__sub,.volo .volo__cue{display:none}
   .volo .volo__title{padding-bottom:96px}
-  .volo .volo__tappa .volo__testo{max-width:380px;padding:18px 20px;margin-bottom:84px}
+  .volo .volo__tappa .volo__testo{max-width:372px;padding:18px 20px;margin:0 0 max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
   .volo .volo__tappa .volo__testo h2{font-size:30px;margin:8px 0}
   .volo .volo__tappa .volo__testo .btn{margin-top:14px}
+  .volo .volo__testo--c{padding:0 20px 76px}
+  .volo .volo__big{font-size:44px;margin:10px 0 0}
+  .volo .volo__testo--c .btn{width:auto;margin-top:18px}
+  .volo .volo__shade--fine{background:linear-gradient(0deg,rgba(5,20,31,.84) 0%,rgba(5,20,31,.62) 46%,rgba(5,20,31,0) 88%)}
+}
+@media (max-height:520px) and (max-width:900px) and (orientation:landscape){
+  .volo .volo__tappa .volo__testo{margin-bottom:84px}
+  .volo .volo__testo--c{padding-bottom:104px}
 }

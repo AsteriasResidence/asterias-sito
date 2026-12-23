@@ -44,7 +44,7 @@
         ('barca', 'barca-costa-degli-dei', 'Per gli ospiti di entrambe le strutture', 'Tour in barca', 'Calette raggiungibili solo dal mare, tuffi e aperitivo a bordo lungo la Costa degli Dei.', 'escursioni.html', 'Buongiorno, vorrei prenotare l’escursione in barca lungo la Costa degli Dei per il giorno: ')] %}
       {% set o = online(key) %}
       <li class="xbook__item reveal">
-        {{ img(slug, alt='', cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 50vw', max_w=1024) }}
+        {{ img(slug, alt='', cls='media ratio-1610', sizes='(max-width: 900px) 100vw, 50vw', box=1.6) }}
         <div class="xbook__body">
           <p class="eyebrow sm">{{ kicker }}</p>
           <h3 class="xbook__title">{{ title }}</h3>

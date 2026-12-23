@@ -26,7 +26,7 @@
     <ul class="grid-cards" style="list-style:none;margin:0;padding:0">
       {% for key, r in rooms.items() %}
       <li class="room-card reveal">
-        <a class="card__media" href="{{ r.out }}" tabindex="-1" aria-hidden="true">{{ img(r.hero, alt='', cls='ratio-45', sizes='(max-width: 900px) 100vw, 25vw', max_w=1024) }}</a>
+        <a class="card__media" href="{{ r.out }}" tabindex="-1" aria-hidden="true">{{ img(r.hero, alt='', cls='ratio-45', sizes='(max-width: 900px) 100vw, 25vw', box=0.8) }}</a>
         <p class="eyebrow sm">{{ r.guests }}</p>
         <h3 class="room-card__name"><a href="{{ r.out }}">{{ r.name }}</a></h3>
         <p class="small">{{ r.card_desc }}</p>
@@ -44,7 +44,7 @@
 {% call m.vtour('residence', 'residence-piscina', 'Muoviti tra monolocali, piscina e giardino con il tour virtuale in 3D, come se fossi già qui.') %}Entra nel Residence <em>prima di arrivare</em>{% endcall %}
 
 <section class="feature dark reveal" aria-labelledby="ospiti">
-  {{ img('residence-bar-giardino', cls='feature__img', sizes='(max-width: 900px) 100vw, 55vw') }}
+  {{ img('residence-bar-giardino', cls='feature__img', sizes='(max-width: 900px) 100vw, 55vw', box=(1.29, 1.45, 1.2)) }}
   <div class="feature__body">
     <p class="eyebrow">Per i nostri ospiti</p>
     <h2 class="h-md" id="ospiti">Piscina, giardino <em>e colazione</em></h2>
@@ -65,7 +65,7 @@
     </div>
     <div class="grid-2">
       <a class="tile reveal" href="servizi.html">
-        {{ img('residence-piscina', sizes='(max-width: 900px) 100vw, 50vw') }}
+        {{ img('residence-piscina', sizes='(max-width: 900px) 100vw, 50vw', box=(0.95, 0.86, 1.24)) }}
         <span class="tile__body">
           <span class="cap sm">Inclusa nel soggiorno</span>
           <span class="tile__title">La piscina</span>
@@ -73,7 +73,7 @@
         </span>
       </a>
       <a class="tile reveal" href="spa.html">
-        {{ img('spa-sauna', alt='La sauna della spa dell’Asterias Residence', sizes='(max-width: 900px) 100vw, 50vw') }}
+        {{ img('spa-sauna', alt='La sauna della spa dell’Asterias Residence', sizes='(max-width: 900px) 100vw, 50vw', box=(0.95, 0.86, 1.24)) }}
         <span class="tile__body">
           <span class="cap sm">Su prenotazione · €70 per gli ospiti</span>
           <span class="tile__title">La spa privata</span>

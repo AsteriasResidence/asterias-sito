@@ -24,12 +24,12 @@ src/
 en/, de/, fr/         le pagine nelle altre lingue (generate: non si modificano a mano)
 prenota-spa/, prenota-barca/  app di prenotazione della spa e del tour in barca (vedi sotto)
 css/site.css          stile comune a tutte le pagine (colori e misure in cima, nelle variabili)
-css/home.css, css/volo.css    stile della sola home (volo.css: l'apertura in 3D su Pizzo Marina)
+css/home.css, css/volo.css    stile della sola home (volo.css: il volo del drone in apertura)
 js/site.js            menu del telefono, modulo di prenotazione, carosello, mappa, moduli di contatto
-js/pizzo3d.js         scena 3D di Pizzo Marina e testate 3D del Residence e delle Palace Suites (vedi sotto)
+js/volo.js            il volo su Pizzo Marina: foto e video veri del drone, mossi dallo scorrimento della pagina (vedi sotto)
 js/cookie.js          banner e preferenze cookie
-img/3d/               modello, luci e fotografie della scena 3D, più le immagini fisse di riserva
-src/volo3d/           programmi e fonti con cui è stata ricostruita la scena 3D
+img/volo/             fotografie e video del volo, più le immagini fisse di riserva
+src/volo/             programmi con cui sono stati preparati i file del volo
 img/                  foto in formato WebP in più larghezze (generate), img/og/ anteprime per social e WhatsApp
 fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a Google Fonts)
 ```
@@ -43,6 +43,13 @@ fonts/                caratteri Cormorant Garamond e Jost (nessun collegamento a
 3. Caricare le modifiche su GitHub: il sito si aggiorna da solo in un paio di minuti.
 
 Per aggiungere una foto: metterla in `src/img/`, aggiungerla in `src/data/images.json` con il suo testo alternativo e usarla con il suo nome.
+
+- `fuoco` (in `images.json`, da 0 a 1): dove si trova il soggetto da sinistra a destra. Serve quando il riquadro è più stretto della foto,
+  per esempio nelle testate sul telefono. Se manca, si tiene il centro.
+- `box` (nei modelli delle pagine, dentro `img(...)`): proporzione del riquadro. Il programma sceglie così una versione con abbastanza pixel per
+  gli schermi ad alta definizione.
+- `src/img/grandi/`: la stessa foto ingrandita, se l'originale è piccolo. Se c'è, il programma parte da lì.
+- Le versioni che nessuna pagina usa più vengono tolte da sole da `img/`.
 
 ### Lingue
 
@@ -75,22 +82,24 @@ e indica il file e la voce da compilare. Appena il dato c'è, la parte torna vis
 - Per rivedere sul sito tutti i segnaposto fra parentesi quadre: `mostra_testi_mancanti: true` in `src/data/site.json`.
 - **Punteggi degli ospiti:** `src/data/home.json` → `reviews` → `punteggi` (voto, fonte, numero di recensioni) e `aggiornato` (il mese in cui sono stati letti).
 
-## La scena 3D
+## Il volo su Pizzo Marina
 
-La home si apre con un volo su Pizzo Marina in sette scene, sempre intere e nitide: veduta aerea → castello dal mare → la Marina dall'alto →
-Residence → il borgo al tramonto → Palazzo → la Marina all'ora blu. Le tre vedute aeree hanno la profondità vera (rilievo laser, mappa, ortofoto);
-le quattro fotografie si vedono come sono state scattate, alla piena definizione dello schermo. Lo scorrimento muove la camera dentro la scena;
-il passaggio alla scena dopo parte e finisce da solo, in un secondo: ovunque ci si fermi si vede una foto intera.
-`js/pizzo3d.js` disegna tutto dal vivo con WebGL2, senza librerie esterne. Le testate di Residence e Palace Suites usano le stesse fotografie.
+La home si apre con un volo fatto **solo di riprese vere**, in cinque scene: la fotografia aerea dal mare → il Residence dall'alto → **il video del drone**
+(dall'insegna, sopra il tetto, verso il mare, fino al borgo con il castello) → Palazzo Vacatello → di nuovo la Marina. Niente è ricostruito in 3D.
 
-- **Testi della scena:** `src/templates/partials/volo.html`. La fotografia di una tappa resta finché il suo testo è sullo schermo; `data-t="arrivo partenza"`
-  dice a quale tratto del volo corrisponde. Sul telefono il testo sta su un cartoncino chiaro, così la foto resta pulita.
-- **Percorso della camera:** in `js/pizzo3d.js`, funzione `direct`: posizione in metri, direzione, campo e ora del giorno per ogni punto.
-- **Se il dispositivo non regge il 3D**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le immagini fisse
-  (`img/3d/apertura`, `tappa-…`). La qualità si adatta da sola alla velocità del dispositivo.
-- **Fonti e crediti:** in fondo alla mappa della home ("Da dove vengono il volo e questa veduta") e sotto le due foto di Benjamin Smith. Vanno tenuti:
-  le licenze di OpenStreetMap (ODbL), Copernicus e delle foto di Benjamin Smith (CC BY-SA 4.0) lo richiedono. Dettagli in `src/volo3d/README.md`.
-- Prove: aggiungere `?volo=1` all'indirizzo.
+Lo scorrimento della pagina muove la camera: nel video manda avanti e indietro la ripresa, nelle fotografie la avvicina. Il passaggio da una scena
+all'altra parte e finisce da solo in un secondo: ovunque ci si fermi si vede un'immagine intera e nitida. `js/volo.js` disegna tutto dal vivo con
+WebGL2 e WebCodecs, senza librerie esterne.
+
+- **Testi:** `src/templates/partials/volo.html`. `data-tappa` dice a quale scena appartiene un testo; la scena resta finché il suo testo è sullo schermo.
+- **Inquadrature:** in `js/volo.js`, oggetto `quadro` (fotografie) e `src/volo/ritaglio.py` (ritaglio verticale del video per i telefoni).
+- **File:** `img/volo/volo-v.bin` (telefono, 14 MB) e `volo-h.bin` (computer, 28 MB) sono in HEVC; `volo-v264.bin` e `volo-h264.bin` sono la riserva in H.264
+  per i browser che non leggono l'HEVC. Si scarica un solo file, mentre il visitatore guarda le prime scene; se tarda, al suo posto c'è l'ultima inquadratura del video.
+- **Se il dispositivo non regge il volo**, se il visitatore ha chiesto meno animazioni o attivato il risparmio dati, restano le fotografie una sotto l'altra
+  (`img/volo/apertura`, `tappa-…`).
+- Le testate di Residence e Palace Suites usano le stesse fotografie. La mappa della home è la fotografia aerea; i luoghi si spostano in `src/data/home.json` → `pins`
+  (percentuali della foto: `x`, `y` per il computer, `xm`, `ym` per il telefono).
+- **Per usare altre riprese** vedi `src/volo/README.md`. Prove: aggiungere `?volo=1` all'indirizzo.
 
 ## Moduli (contatti e newsletter)
 

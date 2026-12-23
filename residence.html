@@ -30,11 +30,10 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/3d/residence-apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" href="img/3d/residence-apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=398d2abc">
+<link rel="preload" as="image" href="img/volo/residence-apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/volo/residence-apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=1e29a3ae">
 <script src="js/cookie.js?v=46ad0f31" defer></script>
 <script src="js/site.js?v=940437bd" defer></script>
-<script src="js/pizzo3d.js?v=a5ad74b1" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://asteriasresidence.github.io/asterias-sito/"}, {"@type": "ListItem", "position": 2, "name": "Asterias Residence", "item": "https://asteriasresidence.github.io/asterias-sito/residence.html"}]}</script>
 </head>
 <body>
@@ -79,9 +78,8 @@
     <a class="navlink cap" href="spa.html">Spa privata</a>
   </nav>
 </header><main id="contenuto" tabindex="-1">
-<section class="page-hero page-hero--3d" data-foto3d="residence" data-v="342ca792" style="--hero-h:680px;--hero-pb:130px;--hero-mw:1050px" aria-labelledby="titolo">
-  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/residence-apertura-m.webp" width="1200" height="2000"><img class="page-hero__img" src="img/3d/residence-apertura.webp" width="2200" height="1146" alt="" fetchpriority="high"></picture>
-  <canvas class="page-hero__canvas" aria-hidden="true"></canvas>
+<section class="page-hero page-hero--foto" style="--hero-h:680px;--hero-pb:130px;--hero-mw:1050px" aria-labelledby="titolo">
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/residence-apertura-m.webp" width="1200" height="2000"><img class="page-hero__img kb" src="img/volo/residence-apertura.webp" width="2200" height="1146" alt="" fetchpriority="high"></picture>
   <div class="page-hero__body">
     <nav class="crumbs cap sm" aria-label="Percorso">
   <ol>
@@ -157,7 +155,7 @@
     <h2 class="h-lg reveal" id="sistemazioni" style="margin-bottom:50px">Scegli la tua <em>sistemazione</em></h2>
     <ul class="grid-cards" style="list-style:none;margin:0;padding:0">
       <li class="room-card reveal">
-        <a class="card__media" href="monolocale.html" tabindex="-1" aria-hidden="true"><img src="img/monolocale-1000.webp" srcset="img/monolocale-480.webp 480w, img/monolocale-768.webp 768w, img/monolocale-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 25vw" width="1000" height="651" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
+        <a class="card__media" href="monolocale.html" tabindex="-1" aria-hidden="true"><img src="img/monolocale-r080f30-521.webp" srcset="img/monolocale-r080f30-480.webp 480w, img/monolocale-r080f30-521.webp 521w" sizes="(max-width: 900px) 100vw, 25vw" width="521" height="651" alt="" class="ratio-45" loading="lazy" decoding="async" style="object-position:30% 50%"></a>
         <p class="eyebrow sm">Ideale per 2/3 persone</p>
         <h3 class="room-card__name"><a href="monolocale.html">Monolocale</a></h3>
         <p class="small">Letto matrimoniale, angolo cottura e bagno con box doccia. Perfetto in coppia.</p>
@@ -168,7 +166,7 @@
         </div>
       </li>
       <li class="room-card reveal">
-        <a class="card__media" href="monolocale-superior.html" tabindex="-1" aria-hidden="true"><img src="img/monolocale-superior-1000.webp" srcset="img/monolocale-superior-480.webp 480w, img/monolocale-superior-768.webp 768w, img/monolocale-superior-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 25vw" width="1000" height="651" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
+        <a class="card__media" href="monolocale-superior.html" tabindex="-1" aria-hidden="true"><img src="img/monolocale-superior-r080-521.webp" srcset="img/monolocale-superior-r080-480.webp 480w, img/monolocale-superior-r080-521.webp 521w" sizes="(max-width: 900px) 100vw, 25vw" width="521" height="651" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
         <p class="eyebrow sm">Ideale per 4 persone</p>
         <h3 class="room-card__name"><a href="monolocale-superior.html">Monolocale Superior</a></h3>
         <p class="small">Matrimoniale e divano letto, cucina completa: pensato per le famiglie.</p>
@@ -179,7 +177,7 @@
         </div>
       </li>
       <li class="room-card reveal">
-        <a class="card__media" href="superior-patio.html" tabindex="-1" aria-hidden="true"><img src="img/superior-patio-1000.webp" srcset="img/superior-patio-480.webp 480w, img/superior-patio-768.webp 768w, img/superior-patio-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 25vw" width="1000" height="651" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
+        <a class="card__media" href="superior-patio.html" tabindex="-1" aria-hidden="true"><img src="img/superior-patio-r080f66-521.webp" srcset="img/superior-patio-r080f66-480.webp 480w, img/superior-patio-r080f66-521.webp 521w" sizes="(max-width: 900px) 100vw, 25vw" width="521" height="651" alt="" class="ratio-45" loading="lazy" decoding="async" style="object-position:66% 50%"></a>
         <p class="eyebrow sm">Ideale per 4 persone · patio privato</p>
         <h3 class="room-card__name"><a href="superior-patio.html">Superior con patio</a></h3>
         <p class="small">Tutto il Superior, più un patio privato arredato per colazioni al sole.</p>
@@ -190,7 +188,7 @@
         </div>
       </li>
       <li class="room-card reveal">
-        <a class="card__media" href="suite.html" tabindex="-1" aria-hidden="true"><img src="img/suite-terrazzo-1024.webp" srcset="img/suite-terrazzo-480.webp 480w, img/suite-terrazzo-768.webp 768w, img/suite-terrazzo-1024.webp 1024w" sizes="(max-width: 900px) 100vw, 25vw" width="1024" height="410" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
+        <a class="card__media" href="suite.html" tabindex="-1" aria-hidden="true"><img src="img/suite-terrazzo-r080-614.webp" srcset="img/suite-terrazzo-r080-480.webp 480w, img/suite-terrazzo-r080-614.webp 614w" sizes="(max-width: 900px) 100vw, 25vw" width="614" height="768" alt="" class="ratio-45" loading="lazy" decoding="async"></a>
         <p class="eyebrow sm">Ideale per 2/3 persone · vasca idromassaggio</p>
         <h3 class="room-card__name"><a href="suite.html">Suite</a></h3>
         <p class="small">In mansarda, con vasca idromassaggio e cromoterapia e prosecco di benvenuto.</p>
@@ -213,7 +211,7 @@
       <p>Muoviti tra monolocali, piscina e giardino con il tour virtuale in 3D, come se fossi già qui.</p>
     </div>
     <div class="vtour reveal" data-vtour="https://my.matterport.com/show/?m=n6psPSFsbgb&amp;play=1&amp;lang=it&amp;qs=1">
-      <img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 1400px) 100vw, 1320px" width="1000" height="687" alt="" class="vtour__poster" loading="lazy" decoding="async">
+      <picture><source media="(max-width: 600px)" srcset="img/residence-piscina-r080-480.webp 480w, img/residence-piscina-r080-550.webp 550w" sizes="100vw" width="550" height="687"><img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 1320px" width="1000" height="687" alt="" class="vtour__poster" loading="lazy" decoding="async"></picture>
       <a class="vtour__play" href="https://discover.matterport.com/space/n6psPSFsbgb" target="_blank" rel="noopener" data-vtour-play>
         <span class="vtour__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9 5.5v17l14-8.5z" fill="#0F2A3A"/></svg></span>
         <span>Avvia il tour virtuale 3D</span>
@@ -224,7 +222,7 @@
   </div>
 </section>
 <section class="feature dark reveal" aria-labelledby="ospiti">
-  <img src="img/residence-bar-giardino-1000.webp" srcset="img/residence-bar-giardino-480.webp 480w, img/residence-bar-giardino-768.webp 768w, img/residence-bar-giardino-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 55vw" width="1000" height="687" alt="Il bar in giardino dell’Asterias Residence" class="feature__img" loading="lazy" decoding="async">
+  <img src="img/residence-bar-giardino-1000.webp" srcset="img/residence-bar-giardino-480.webp 480w, img/residence-bar-giardino-768.webp 768w, img/residence-bar-giardino-1000.webp 1000w" sizes="(max-width: 600px) calc(100vw * 1.13), (max-width: 900px) 100vw, calc(55vw * 1.21)" width="1000" height="687" alt="Il bar in giardino dell’Asterias Residence" class="feature__img" loading="lazy" decoding="async">
   <div class="feature__body">
     <p class="eyebrow">Per i nostri ospiti</p>
     <h2 class="h-md" id="ospiti">Piscina, giardino <em>e colazione</em></h2>
@@ -245,7 +243,7 @@
     </div>
     <div class="grid-2">
       <a class="tile reveal" href="servizi.html">
-        <img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 50vw" width="1000" height="687" alt="La piscina dell’Asterias Residence" loading="lazy" decoding="async">
+        <picture><source media="(max-width: 600px)" srcset="img/residence-piscina-r100-480.webp 480w, img/residence-piscina-r100-687.webp 687w" sizes="calc(100vw * 1.05)" width="687" height="687"><img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 900px) calc(100vw * 1.69), calc(50vw * 1.17)" width="1000" height="687" alt="La piscina dell’Asterias Residence" loading="lazy" decoding="async"></picture>
         <span class="tile__body">
           <span class="cap sm">Inclusa nel soggiorno</span>
           <span class="tile__title">La piscina</span>
@@ -253,7 +251,7 @@
         </span>
       </a>
       <a class="tile reveal" href="spa.html">
-        <img src="img/spa-sauna-1024.webp" srcset="img/spa-sauna-480.webp 480w, img/spa-sauna-768.webp 768w, img/spa-sauna-1024.webp 1024w, img/spa-sauna-1440.webp 1440w, img/spa-sauna-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1081" alt="La sauna della spa dell’Asterias Residence" loading="lazy" decoding="async">
+        <picture><source media="(max-width: 600px)" srcset="img/spa-sauna-r100-480.webp 480w, img/spa-sauna-r100-800.webp 800w, img/spa-sauna-r100-1081.webp 1081w" sizes="calc(100vw * 1.05)" width="1081" height="1081"><img src="img/spa-sauna-1024.webp" srcset="img/spa-sauna-480.webp 480w, img/spa-sauna-768.webp 768w, img/spa-sauna-1024.webp 1024w, img/spa-sauna-1440.webp 1440w, img/spa-sauna-1920.webp 1920w" sizes="(max-width: 900px) calc(100vw * 2.07), calc(50vw * 1.43)" width="1920" height="1081" alt="La sauna della spa dell’Asterias Residence" loading="lazy" decoding="async"></picture>
         <span class="tile__body">
           <span class="cap sm">Su prenotazione · €70 per gli ospiti</span>
           <span class="tile__title">La spa privata</span>
@@ -334,7 +332,7 @@
   </div>
 </section></main>
 <section class="cta" aria-labelledby="cta-titolo">
-  <img src="img/pizzo-notte-1024.webp" srcset="img/pizzo-notte-480.webp 480w, img/pizzo-notte-768.webp 768w, img/pizzo-notte-1024.webp 1024w, img/pizzo-notte-1440.webp 1440w, img/pizzo-notte-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" class="cta__img par" loading="lazy" decoding="async">
+  <picture><source media="(max-width: 600px)" srcset="img/mare-dal-residence-r080-480.webp 480w, img/mare-dal-residence-r080-800.webp 800w, img/mare-dal-residence-r080-1152.webp 1152w" sizes="100vw" width="1152" height="1440"><img src="img/mare-dal-residence-1024.webp" srcset="img/mare-dal-residence-480.webp 480w, img/mare-dal-residence-768.webp 768w, img/mare-dal-residence-1024.webp 1024w, img/mare-dal-residence-1440.webp 1440w, img/mare-dal-residence-1920.webp 1920w, img/mare-dal-residence-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" class="cta__img par" loading="lazy" decoding="async"></picture>
   <div class="cta__inner reveal">
     <p class="eyebrow">Estate 2027 · prenotazioni aperte</p>
     <h2 id="cta-titolo">Il tuo posto sul mare <em class="nobr">ti aspetta</em></h2>

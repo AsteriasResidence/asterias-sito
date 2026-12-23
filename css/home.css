@@ -27,7 +27,7 @@
   .seen .volo .rise{animation-delay:calc(var(--d,0s) - 2.5s)}
 }
 
-/* Onde in fondo all'apertura 3D */
+/* Onde in fondo all'apertura */
 .waves{position:absolute;left:0;right:0;bottom:-2px;height:120px;overflow:hidden;z-index:1;pointer-events:none}
 .waves__layer{position:absolute;bottom:0;display:flex;width:max-content}
 .waves__layer--back{opacity:.45}
@@ -175,14 +175,6 @@
 .pinbtn[aria-pressed="true"] .pinbtn__name{background:var(--navy);color:var(--sand)}
 .pinbtn:focus-visible{outline:none}
 .pinbtn:focus-visible::before{outline:2px solid #FFFFFF;outline-offset:2px}
-.crediti{margin-top:34px;max-width:880px;font-size:14.5px;line-height:1.65;color:var(--muted)}
-.crediti summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-.crediti summary::-webkit-details-marker{display:none}
-.crediti summary:hover{color:var(--navy)}
-.crediti ul{margin:12px 0 0;padding-left:18px;list-style:disc}
-.crediti li{margin-top:6px}
-.crediti a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
-.crediti a:hover{color:var(--navy)}
 .veduta__lontano{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px;padding-right:380px}
 .veduta__lontano .label{margin-right:10px}
 .chipbtn{min-height:44px;padding:0 18px;background:none;border:1px solid var(--line-2);color:var(--navy);font-size:15px;transition:background-color .25s,color .25s,border-color .25s}
@@ -201,7 +193,7 @@
   .veduta__lontano{padding-right:0}
 }
 @media (max-width:900px){
-  .veduta__foto{aspect-ratio:10/11;margin:0 calc(-1 * var(--gutter))}
+  .veduta__foto{aspect-ratio:11/10;margin:0 calc(-1 * var(--gutter))}
   .pinbtn{left:var(--xm);top:var(--ym)}
   .pinbtn__name{font-size:16px;padding:6px 10px 7px;bottom:38px}
   .pinbtn::after{height:30px}
@@ -209,8 +201,6 @@
   .pinbtn--rm .pinbtn__name{left:auto;right:-1px}
   .pinbtn--giu .pinbtn__name{top:auto;bottom:38px}
   .pinbtn--giu::after{top:auto;bottom:9px;height:30px}
-  .pinbtn--su .pinbtn__name{bottom:62px}
-  .pinbtn--su::after{height:54px}
   .pinbtn--gium .pinbtn__name{bottom:auto;top:32px}
   .pinbtn--gium::after{bottom:auto;top:9px;height:24px}
   .place{margin:-34px 0 0;flex-direction:column}

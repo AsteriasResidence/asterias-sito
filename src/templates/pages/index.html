@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
-{% block preload %}<link rel="preload" as="image" href="img/3d/apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" href="img/3d/apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">{% endblock %}
+{% block preload %}<link rel="preload" as="image" href="img/volo/apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/volo/apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high">{% endblock %}
 {% block head %}
 <script>try{if(sessionStorage.getItem('asterias_intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('asterias_intro','1')}catch(e){}
-try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.DecompressionStream&&!(c&&c.saveData)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('volo-ok')}catch(e){}</script>
-<script src="{{ v('js/pizzo3d.js') }}" defer></script>
+try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.VideoDecoder&&!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('volo-ok')}catch(e){}</script>
+<script src="{{ v('js/volo.js') }}" defer></script>
 {% endblock %}
 {% block before_header %}
 <div class="curtain" aria-hidden="true">
@@ -16,7 +16,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 {% block main %}
 {% include 'partials/volo.html' %}
 
-<section class="intro" aria-labelledby="benvenuti">
+<section class="intro" id="dopo-il-volo" aria-labelledby="benvenuti">
   <h2 class="eyebrow reveal" id="benvenuti">Benvenuti a Pizzo</h2>
   <p class="intro__text" data-tradotto>{% for w in t(home.intro).split() %}<span class="wfill">{{ w }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
   <ul class="stats reveal">
@@ -32,7 +32,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     <div class="duo">
       <div class="duo__item unfold">
         <a class="duo__card tilt" href="residence.html" data-tilt>
-          <div class="duo__media">{{ img('residence-piscina', cls='par', sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+          <div class="duo__media">{{ img('residence-piscina', cls='par', sizes='(max-width: 900px) 100vw, 50vw', box=(0.77, 1.45, 0.94)) }}</div>
           <div class="duo__body pop">
             {{ img('logo-residence-chiaro', alt='', cls='logo') }}
             <p class="cap duo__kicker">Asterias Residence · 15 monolocali</p>
@@ -45,7 +45,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       </div>
       <div class="duo__item duo__item--offset unfoldR">
         <a class="duo__card duo__card--pal tilt" href="palace-suites.html" data-tilt>
-          <div class="duo__media">{{ img('palazzo-facciata', cls='par', sizes='(max-width: 900px) 100vw, 50vw', style='object-position:34% 40%') }}</div>
+          <div class="duo__media">{{ img('palazzo-facciata', cls='par', sizes='(max-width: 900px) 100vw, 50vw', box=(1.25, 1.45, 1.25), style='object-position:34% 40%') }}</div>
           <div class="duo__body pop">
             {{ img('logo-palace-suites-chiaro', alt='', cls='logo') }}
             <p class="cap duo__kicker">Asterias Palace Suites · 10 camere</p>
@@ -105,7 +105,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       <h3 class="eyebrow">Asterias Residence</h3>
       <ul>
         {% for key, r in rooms.items() %}
-        <li><a href="{{ r.out }}">{{ img(r.hero, alt='', cls='roomlist__foto', sizes='132px', max_w=480) }}<span><span class="roomlist__name">{{ r.get("home_name") or r.name }}</span><span class="roomlist__meta">{{ r.home_guests }}</span></span>{% if ok(r.price_from) %}<span class="roomlist__price">da € {{ r.price_from }}</span>{% endif %}<span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
+        <li><a href="{{ r.out }}">{{ img(r.hero, alt='', cls='roomlist__foto', sizes='150px', max_w=480) }}<span><span class="roomlist__name">{{ r.get("home_name") or r.name }}</span><span class="roomlist__meta">{{ r.home_guests }}</span></span>{% if ok(r.price_from) %}<span class="roomlist__price">da € {{ r.price_from }}</span>{% endif %}<span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
         {% endfor %}
       </ul>
     </div>
@@ -113,7 +113,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       <h3 class="eyebrow">Asterias Palace Suites</h3>
       <ul>
         {% for r in home.palace_rooms %}
-        <li><a href="palace-suites.html#camere">{{ img(r.img, alt='', cls='roomlist__foto', sizes='132px', max_w=480) }}<span><span class="roomlist__name">{{ r.name }}</span><span class="roomlist__meta">{{ r.guests }} · {{ r.count }}</span></span>{% if ok(r.price_from) %}<span class="roomlist__price">da € {{ r.price_from }}</span>{% endif %}<span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
+        <li><a href="palace-suites.html#camere">{{ img(r.img, alt='', cls='roomlist__foto', sizes='150px', max_w=480) }}<span><span class="roomlist__name">{{ r.name }}</span><span class="roomlist__meta">{{ r.guests }} · {{ r.count }}</span></span>{% if ok(r.price_from) %}<span class="roomlist__price">da € {{ r.price_from }}</span>{% endif %}<span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
         {% endfor %}
       </ul>
     </div>
@@ -128,7 +128,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     </div>
     {% for c in home.stack %}
     <article class="stk stk--{{ c.theme }}" style="--top:{{ 90 + loop.index0 * 30 }}px">
-      <div class="stk__media">{{ img(c.img, alt=c.alt, sizes='(max-width: 900px) 100vw, 50vw') }}</div>
+      <div class="stk__media">{{ img(c.img, alt=c.alt, sizes='(max-width: 900px) 100vw, 50vw', box=(1.21, 2, 1.23)) }}</div>
       <div class="stk__body">
         <span class="stk__n" aria-hidden="true">{{ c.n }}</span>
         <p class="cap stk__kicker">{{ c.kicker }}</p>
@@ -159,7 +159,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
   <ul class="track" id="giornata" tabindex="0" aria-label="Una giornata ad Asterias, dalle 8:30 alle 20:30" data-track>
     {% for d in home.day %}
     <li class="daycard">
-      <div class="daycard__media">{{ img(d.img, alt='', sizes='(max-width: 900px) 80vw, 400px', max_w=1024) }}<span class="daycard__time">{{ d.time }}</span></div>
+      <div class="daycard__media">{{ img(d.img, alt='', sizes='(max-width: 900px) 80vw, 400px', box=0.8) }}<span class="daycard__time">{{ d.time }}</span></div>
       <p class="label">{{ d.tag }}</p>
       <h3 class="daycard__title">{{ d.title }}</h3>
       <p>{{ d.text }}</p>
@@ -172,20 +172,20 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
   <div class="wrap">
     <div class="head-row reveal">
       <h2 class="h-xl" id="mappa-titolo">Tutto <em>a due passi</em></h2>
-      <p>La Marina al tramonto, ricostruita dalla nostra veduta aerea e dal rilievo laser del territorio. Tocca un luogo per scoprirlo.</p>
+      <p>La Marina vista dal nostro drone. Tocca un luogo per scoprirlo.</p>
     </div>
     <div class="veduta reveal" data-map>
       <div class="veduta__foto">
-        <picture><source media="(max-width: 900px)" srcset="img/3d/veduta-m.webp" width="1320" height="1452"><img src="img/3d/veduta.webp" width="2400" height="1350" alt="Pizzo Marina al tramonto: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
+        <picture><source media="(max-width: 900px)" srcset="img/volo/veduta-m.webp" width="1540" height="1400"><img src="img/volo/veduta.webp" width="2400" height="1350" alt="Pizzo Marina vista dal drone: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
         {% for p in home.pins if p.get('foto') %}
-        <button class="pinbtn{% if p.x > 70 %} pinbtn--r{% endif %}{% if p.xm > 70 %} pinbtn--rm{% endif %}{% if p.y < 15 %} pinbtn--giu{% endif %}{% if p.ym < 17 or p.name == 'La spiaggia' %} pinbtn--gium{% endif %}{% if p.name == 'Asterias Palace Suites' %} pinbtn--su{% endif %}" type="button" style="--x:{{ p.x }}%;--y:{{ p.y }}%;--xm:{{ p.xm }}%;--ym:{{ p.ym }}%" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="luogo" data-pin="{{ home.pins.index(p) }}">
+        <button class="pinbtn{% if p.x > 70 %} pinbtn--r{% endif %}{% if p.xm > 70 %} pinbtn--rm{% endif %}{% if p.y < 15 %} pinbtn--giu{% endif %}{% if p.ym < 17 or p.name == 'La spiaggia' %} pinbtn--gium{% endif %}" type="button" style="--x:{{ p.x }}%;--y:{{ p.y }}%;--xm:{{ p.xm }}%;--ym:{{ p.ym }}%" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="luogo" data-pin="{{ home.pins.index(p) }}">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">{{ p.name }}</span>
         </button>
         {% endfor %}
       </div>
       {% set p0 = home.pins[0] %}
       <aside class="place" id="luogo" aria-live="polite" aria-label="Il luogo selezionato">
-        {{ img(p0.img, alt=p0.name, cls='place__img', sizes='(max-width: 900px) 100vw, 480px', max_w=1024, data_place_img=True) }}
+        {{ img(p0.img, alt=p0.name, cls='place__img', sizes='(max-width: 900px) 100vw, 480px', max_w=1440, data_place_img=True) }}
         <div class="place__body">
           <p class="label" data-place="kind">{{ p0.kind }}</p>
           <h3 class="place__name" data-place="name">{{ p0.name }}</h3>
@@ -200,18 +200,6 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
         {% endfor %}
       </div>
     </div>
-    <details class="crediti" id="crediti">
-      <summary>Da dove vengono il volo e questa veduta</summary>
-      <p>Il volo ricostruisce Pizzo a partire da dati reali: le altezze dal rilievo laser del territorio, le piante degli edifici dalla mappa, i colori dalle fotografie. Le facciate che nessuna fotografia mostra sono ricostruite.</p>
-      <ul>
-        <li>Rilievo laser (LiDAR) e ortofoto del 2012: Ministero dell’Ambiente, Geoportale Nazionale.</li>
-        <li>Edifici e strade: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
-        <li>Rilievi all’orizzonte: <span lang="en" translate="no">Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</span></li>
-        <li>Castello dal mare e Marina dall’alto: <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Marina.jpg" target="_blank" rel="noopener">“Pizzo - Marina”</a> e <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_dalla_Piazza_della_Repubblica.jpg" target="_blank" rel="noopener">“Pizzo - Vista dalla Piazza della Repubblica”</a> di Benjamin Smith, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, ritagliate e ridimensionate.</li>
-        <li>Roccia dei versanti: ricavata da <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">“Pizzo - Vista della città vecchia”</a> di Benjamin Smith; anche la versione adattata è CC BY-SA 4.0.</li>
-        <li>Veduta aerea, Residence e Palazzo Vacatello: fotografie fornite dalle due strutture.</li>
-      </ul>
-    </details>
   </div>
 </section>
 <script type="application/json" id="luoghi">{{ pins_json() }}</script>

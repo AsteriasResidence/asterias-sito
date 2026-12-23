@@ -5,7 +5,7 @@
   "nav": "home",
   "title": "Asterias Residence & Palace Suites · Pizzo Marina, Costa degli Dei",
   "description": "Asterias Residence con piscina e spa a 50 m dal mare e Asterias Palace Suites in un palazzo storico della Marina di Pizzo. Prenota sul sito al miglior prezzo.",
-  "og": "pizzo-tramonto",
+  "og": "pizzo-borgo",
   "css": [
    "css/home.css",
    "css/volo.css"
@@ -25,7 +25,7 @@
    ]
   ],
   "hero": "colazione-in-giardino",
-  "foto3d": "residence"
+  "testata": "residence"
  },
  {
   "out": "palace-suites.html",
@@ -42,7 +42,7 @@
    ]
   ],
   "hero": "pizzo-panorama",
-  "foto3d": "palazzo"
+  "testata": "palazzo"
  },
  {
   "out": "monolocale.html",
@@ -141,7 +141,8 @@
     ""
    ]
   ],
-  "hero": "spa-relax"
+  "hero": "spa-relax",
+  "volti": true
  },
  {
   "out": "servizi.html",
@@ -160,7 +161,8 @@
     ""
    ]
   ],
-  "hero": "piscina-relax"
+  "hero": "piscina-relax",
+  "volti": true
  },
  {
   "out": "escursioni.html",

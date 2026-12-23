@@ -18,6 +18,7 @@ import datetime as _dt
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
@@ -35,7 +36,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "src"
 IMG_SRC = SRC / "img"
 IMG_OUT = ROOT / "img"
-WIDTHS = [480, 768, 1024, 1440, 1920]
+WIDTHS = [480, 768, 1024, 1440, 1920, 2560]
+# Tagli per i riquadri stretti: la foto si ritaglia sul riquadro, così tutti i pixel scaricati si vedono.
+# 068: testate sul telefono · 080: schede verticali · 100: riquadri quadrati
+TAGLI = {"068": 0.68, "080": 0.80, "100": 1.0}
+TAGLI_W = [480, 800, 1200]
 PHOTO_QUALITY = 76
 LOGO_WIDTH = 400
 
@@ -96,29 +101,93 @@ def testi_js() -> Markup:
 REG: dict[str, dict] = {}
 
 
+def _salva_webp(im: Image.Image, w: int, h: int, out: Path, src: Path, q: int) -> None:
+    if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
+        (im if im.size == (w, h) else im.resize((w, h), Image.LANCZOS)).save(out, "WEBP", quality=q, method=5)
+
+
 def build_images() -> None:
     IMG_OUT.mkdir(exist_ok=True)
     for slug, meta in IMAGES.items():
-        src = IMG_SRC / meta["src"]
-        im = Image.open(src)
         kind = meta.get("kind", "photo")
-        variants = []
+        grande = IMG_SRC / "grandi" / f"{slug}.webp"        # la stessa foto ingrandita, se c'è: serve agli schermi ad alta definizione
+        src = grande if kind != "logo" and grande.exists() else IMG_SRC / meta["src"]
+        im = Image.open(src)
         if kind == "logo":
             widths = [min(LOGO_WIDTH, im.width)]
         else:
-            widths = [w for w in WIDTHS if w < im.width] + [min(im.width, WIDTHS[-1])]
-            widths = sorted(set(widths))
+            widths = sorted(set([w for w in WIDTHS if w < im.width] + [min(im.width, WIDTHS[-1])]))
+        variants = [(w, round(im.height * w / im.width), f"img/{slug}-{w}.webp") for w in widths]
+        REG[slug] = {"variants": variants, "w": variants[-1][0], "h": variants[-1][1], "kind": kind, "ar": im.width / im.height,
+                     "alt": meta.get("alt", ""), "src": src, "tagli": {}, "fuoco": meta.get("fuoco", 0.5)}
+
+
+USATE: set[str] = set()                                             # i file scritti o richiesti in questa costruzione
+
+
+def versioni(slug: str) -> list[tuple[int, int, str]]:
+    """Le versioni della foto intera, create la prima volta che una pagina le usa."""
+    r = REG[slug]
+    if slug not in USATE:
+        USATE.update([slug] + [Path(p).name for _, _, p in r["variants"]])
+        frame = None
+        for w, h, p in r["variants"]:
+            out = ROOT / p
+            if not out.exists() or out.stat().st_mtime < r["src"].stat().st_mtime:
+                frame = frame or Image.open(r["src"]).convert("RGBA" if r["kind"] == "logo" else "RGB")
+                _salva_webp(frame, w, h, out, r["src"], 88 if r["kind"] == "logo" else PHOTO_QUALITY)
+    return r["variants"]
+
+
+def pulisci_immagini() -> int:
+    """Toglie da img/ le versioni generate che nessuna pagina usa più (si ricreano da src/img quando servono)."""
+    n = 0
+    for p in IMG_OUT.glob("*.webp"):
+        m = re.match(r"(.+?)(?:-r\d{3}(?:f\d\d)?)?-\d+\.webp$", p.name)
+        if m and m[1] in IMAGES and p.name not in USATE:
+            p.unlink()
+            n += 1
+    return n
+
+
+def taglio(slug: str, nome: str) -> list[tuple[int, int, str]]:
+    """Versioni della foto ritagliate alla proporzione del riquadro (create la prima volta che servono)."""
+    r = REG[slug]
+    if nome not in r["tagli"]:
+        im = Image.open(r["src"])
+        tw = min(im.width, round(im.height * TAGLI[nome]))
+        x = round((im.width - tw) * r["fuoco"])
+        widths = sorted(set([w for w in TAGLI_W if w < tw] + [min(tw, TAGLI_W[-1])]))
+        frame = None
+        out = []
         for w in widths:
-            h = round(im.height * w / im.width)
-            out = IMG_OUT / f"{slug}-{w}.webp"
-            if not out.exists() or out.stat().st_mtime < src.stat().st_mtime:
-                frame = im.convert("RGBA" if kind == "logo" else "RGB")
-                if w != im.width:
-                    frame = frame.resize((w, h), Image.LANCZOS)
-                frame.save(out, "WEBP", quality=88 if kind == "logo" else PHOTO_QUALITY, method=5)
-            variants.append((w, h, f"img/{out.name}"))
-        REG[slug] = {"variants": variants, "w": variants[-1][0], "h": variants[-1][1], "kind": kind,
-                     "alt": meta.get("alt", ""), "src": src}
+            p = IMG_OUT / f"{slug}-r{nome}{'' if r['fuoco'] == 0.5 else 'f%02d' % round(r['fuoco'] * 100)}-{w}.webp"
+            h = round(im.height * w / tw)
+            if not p.exists() or p.stat().st_mtime < r["src"].stat().st_mtime:
+                frame = frame or im.convert("RGB").crop((x, 0, x + tw, im.height))
+                _salva_webp(frame, w, h, p, r["src"], PHOTO_QUALITY)
+            out.append((w, h, f"img/{p.name}"))
+        r["tagli"][nome] = out
+        USATE.update(Path(p).name for _, _, p in out)
+    return r["tagli"][nome]
+
+
+def _fonte(slug: str, box: float | None) -> list[tuple[int, int, str]]:
+    """Le versioni giuste per un riquadro largo `box` volte la sua altezza: foto intera, o già ritagliata se il riquadro è stretto."""
+    r = REG[slug]
+    if box and box < 1.2 and r["ar"] / box > 1.2:
+        return taglio(slug, min(TAGLI, key=lambda n: abs(math.log(TAGLI[n] / box))))
+    return versioni(slug)
+
+
+def _misura(vs: list[tuple[int, int, str]], box: float | None, larghezza: str) -> str:
+    """Quanto è larga la foto disegnata: il riquadro, più quello che sporge ai lati (object-fit: cover)."""
+    k = vs[-1][0] / vs[-1][1] / box if box else 1
+    return larghezza if k <= 1.02 else f"calc({larghezza} * {k:.2f})"
+
+
+def _srcset(vs: list[tuple[int, int, str]]) -> str:
+    return ", ".join(f"{p} {w}w" for w, _, p in vs)
 
 
 def _attrs(d: dict) -> str:
@@ -130,35 +199,63 @@ def _attrs(d: dict) -> str:
     return " ".join(out)
 
 
-def img(slug: str, alt: str | None = None, sizes: str = "100vw", cls: str | None = None,
-        loading: str = "lazy", priority: bool = False, max_w: int | None = None, **extra) -> Markup:
-    """<img> responsiva con srcset, dimensioni intrinseche (niente salti di layout) e lazy loading."""
+def _misure(sizes: str) -> tuple[str, str]:
+    """'(max-width: 900px) 100vw, 25vw' -> ('100vw', '25vw')"""
+    m = re.match(r"\(max-width: 900px\) ([^,]+), (.+)$", sizes)
+    return (m[1], m[2]) if m else (sizes, sizes)
+
+
+def img(slug: str, alt: str | None = None, sizes: str = "100vw", cls: str | None = None, loading: str = "lazy",
+        priority: bool = False, max_w: int | None = None, box=None, **extra) -> Markup:
+    """<img> responsiva con srcset, dimensioni intrinseche (niente salti di layout) e lazy loading.
+
+    box: proporzione (larghezza/altezza) del riquadro in cui la foto si vede, una sola o (telefono, tablet, computer).
+    Con box si scaricano sempre abbastanza pixel per il riquadro; nei riquadri stretti si usa la foto già ritagliata."""
     r = REG[slug]
-    vs = [v for v in r["variants"] if not max_w or v[0] <= max_w] or r["variants"][:1]
-    big = vs[-1]
-    mid = next((v for v in vs if v[0] >= 1024), big)
+    stretto, largo = _misure(sizes)
+    b_tel, b_tab, b_pc = box if isinstance(box, (tuple, list)) else (box, box, box)
+    tel, vs = _fonte(slug, b_tel), _fonte(slug, b_pc)
+    m_tel, m_tab, m_pc = _misura(tel, b_tel, stretto), _misura(vs, b_tab, stretto), _misura(vs, b_pc, largo)
+    scelte = [v for v in vs if not max_w or v[0] <= max_w] or vs[:1]
+    big = scelte[-1]
+    mid = next((v for v in scelte if v[0] >= 1024), big)
     attrs = {"src": mid[2]}
-    if len(vs) > 1:
-        attrs["srcset"] = ", ".join(f"{p} {w}w" for w, _, p in vs)
-        attrs["sizes"] = sizes
+    if len(scelte) > 1:
+        attrs["srcset"] = _srcset(scelte)
+        pezzi = [f"(max-width: 600px) {m_tel}"] if tel is vs and m_tel != m_tab else []
+        pezzi += [f"(max-width: 900px) {m_tab}"] if m_tab != m_pc else []
+        attrs["sizes"] = ", ".join(pezzi + [m_pc])
+    fonte = "" if tel is vs else (f'<source media="(max-width: 600px)" srcset="{_srcset(tel)}" sizes="{m_tel}" '
+                                  f'width="{tel[-1][0]}" height="{tel[-1][1]}">')
     attrs.update({"width": big[0], "height": big[1], "alt": r["alt"] if alt is None else alt, "class": cls,
                   "loading": None if priority else loading, "decoding": "async" if not priority else None,
                   "fetchpriority": "high" if priority else None})
+    if r["fuoco"] != 0.5:                                               # dove sta il soggetto, se non è al centro
+        attrs["style"] = f"object-position:{r['fuoco'] * 100:.0f}% 50%"
     for k, v in extra.items():
-        attrs[k.replace("_", "-")] = v
-    return Markup(f"<img {_attrs(attrs)}>")
+        if v is not None:
+            attrs[k.replace("_", "-")] = v
+    foto = f"<img {_attrs(attrs)}>"
+    return Markup(f"<picture>{fonte}{foto}</picture>" if fonte else foto)
 
 
-def preload(slug: str, sizes: str = "100vw") -> Markup:
-    """<link rel=preload> per l'immagine principale della pagina (la scarica subito)."""
-    r = REG[slug]
-    vs = r["variants"]
-    srcset = ", ".join(f"{p} {w}w" for w, _, p in vs)
-    return Markup(f'<link rel="preload" as="image" imagesrcset="{escape(srcset)}" imagesizes="{escape(sizes)}" fetchpriority="high">')
+def hero_box(page: dict) -> tuple[float, float, float]:
+    """Proporzione della foto in testa alla pagina: telefono, tablet, computer."""
+    return (0.9, 1.6, 2.2) if page.get("volti") else (0.68, 1.25, 2.2)
+
+
+def preload(slug: str, sizes: str = "100vw", box=(0.68, 1.25, 2.2)) -> Markup:
+    """<link rel=preload> per l'immagine principale della pagina (la scarica subito), con le stesse versioni scelte da img()."""
+    tel, vs = _fonte(slug, box[0]), _fonte(slug, box[2])
+    m_tab, m_pc = _misura(vs, box[1], sizes), _misura(vs, box[2], sizes)
+    pc = m_pc if m_tab == m_pc else f"(max-width: 900px) {m_tab}, {m_pc}"
+    return Markup("\n".join(
+        f'<link rel="preload" as="image" imagesrcset="{escape(_srcset(v))}" imagesizes="{escape(m)}" media="{q}" fetchpriority="high">'
+        for v, m, q in ((tel, _misura(tel, box[0], sizes), "(max-width: 600px)"), (vs, pc, "(min-width: 600.02px)"))))
 
 
 def img_url(slug: str, width: int = 1024) -> str:
-    vs = REG[slug]["variants"]
+    vs = versioni(slug)
     return next((p for w, _, p in vs if w >= width), vs[-1][2])
 
 
@@ -255,7 +352,7 @@ def pins_json() -> Markup:
     for p in HOME["pins"]:
         item = CUR.deep({k: p[k] for k in ("name", "kind", "text", "href", "cta")})
         if p.get("img"):
-            vs = [v for v in REG[p["img"]]["variants"] if v[0] <= 1024] or REG[p["img"]]["variants"][:1]
+            vs = [v for v in versioni(p["img"]) if v[0] <= 1440] or versioni(p["img"])[:1]
             item.update(src=CUR.path(next((x for w, _, x in vs if w >= 768), vs[-1][2])),
                         srcset=CUR.srcset(", ".join(f"{x} {w}w" for w, _, x in vs)), w=vs[-1][0], h=vs[-1][1])
         out.append(item)
@@ -369,9 +466,9 @@ def build_pages() -> list[dict]:
     today = _dt.date.today()
     env.filters["street_name"] = street_name
     env.filters["senza"] = lambda x: re.sub(r"\s*\[[^\]]*\]", "", x).strip()  # toglie la parte da completare
-    env.globals.update(rooms=ROOMS, home=HOME, img=img, preload=preload, img_url=img_url, t=t, lingue_pagina=lingue_pagina, testi_js=testi_js,
+    env.globals.update(rooms=ROOMS, home=HOME, img=img, preload=preload, hero_box=hero_box, img_url=img_url, t=t, lingue_pagina=lingue_pagina, testi_js=testi_js,
                        og_image=og_image, alt_of=alt_of, wa=wa, tel=tel, ok=ok, pieno=pieno, v=asset_version, year=today.year,
-                       pins_json=pins_json, volo_v=folder_version("img/3d"), structured_data=structured_data, online=online, tour=tour,
+                       pins_json=pins_json, volo_v=folder_version("img/volo"), structured_data=structured_data, online=online, tour=tour,
                        pages={p["out"]: p for p in PAGES})
     built = []
     for code, L in LINGUE.items():
@@ -463,7 +560,10 @@ def main() -> int:
     print(f"Da completare: {len(todo)} informazioni (src/da-completare.md)")
     for note in build_apps():
         print("  ! prenotazioni " + note)
-    print(f"Costruite {len(pages)} pagine in {len(LINGUE)} lingue, {sum(len(r['variants']) for r in REG.values())} immagini WebP.")
+    tolte = pulisci_immagini()
+    if tolte:
+        print(f"Tolte {tolte} immagini che nessuna pagina usa più")
+    print(f"Costruite {len(pages)} pagine in {len(LINGUE)} lingue, {sum(n.endswith('.webp') for n in USATE)} immagini WebP.")
     for code, d in DIZIONARI.items():
         old = [k for k in d.words if k not in d.used and "€ 0" not in k]
         if d.missing or old:

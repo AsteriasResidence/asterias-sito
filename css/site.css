@@ -224,10 +224,7 @@ button{cursor:pointer}
 /* 7 · Hero delle pagine ------------------------------------------------------ */
 .page-hero{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;min-height:var(--hero-h,680px);padding-top:200px;color:#FFFFFF;background:var(--navy);overflow:hidden}
 .page-hero__img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
-.page-hero__canvas{position:absolute;inset:0;z-index:-2;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.2s ease}
-.page-hero.is-live .page-hero__canvas{opacity:1}
-.page-hero.is-live .page-hero__img{animation:none}
-.page-hero--3d{--hero-shade:linear-gradient(180deg,rgba(6,20,30,.42) 0%,rgba(6,20,30,.06) 34%,rgba(6,20,30,0) 50%,rgba(6,20,30,.5) 100%),linear-gradient(78deg,rgba(6,20,30,.72) 0%,rgba(6,20,30,.40) 32%,rgba(6,20,30,0) 62%)!important}
+.page-hero--foto{--hero-shade:linear-gradient(180deg,rgba(6,20,30,.42) 0%,rgba(6,20,30,.06) 34%,rgba(6,20,30,0) 50%,rgba(6,20,30,.5) 100%),linear-gradient(78deg,rgba(6,20,30,.72) 0%,rgba(6,20,30,.40) 32%,rgba(6,20,30,0) 62%)!important}
 .page-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-shade,linear-gradient(180deg,rgba(8,24,34,0) 40%,rgba(8,24,34,.62) 100%))}
 .page-hero__body{padding:0 var(--gutter) var(--hero-pb,80px);max-width:calc(var(--hero-mw,1050px) + 2 * var(--gutter))}
 .page-hero .display em{font-style:italic}
@@ -240,9 +237,12 @@ button{cursor:pointer}
 @media (max-width:900px){
   .page-hero{padding-top:170px;min-height:min(var(--hero-h,680px),92svh)}
   /* sul telefono: foto pulita sopra, fondo scuro solo dove c'e' il testo */
-  .page-hero--3d{--hero-shade:linear-gradient(180deg,rgba(6,20,30,.40) 0%,rgba(6,20,30,.05) 24%,rgba(6,20,30,0) 34%,rgba(6,20,30,.58) 54%,rgba(6,20,30,.84) 100%)!important}
-  .page-hero--3d .page-hero__body{text-shadow:0 1px 18px rgba(4,14,22,.55)}
-  .page-hero--3d .btn{text-shadow:none}
+  .page-hero--foto{--hero-shade:linear-gradient(180deg,rgba(6,20,30,.40) 0%,rgba(6,20,30,.05) 24%,rgba(6,20,30,0) 34%,rgba(6,20,30,.58) 54%,rgba(6,20,30,.84) 100%)!important}
+  .page-hero--foto .page-hero__body{text-shadow:0 1px 18px rgba(4,14,22,.55)}
+  .page-hero--foto .btn{text-shadow:none}
+  .page-hero--volti{min-height:min(740px,94svh)}
+  .page-hero--volti .page-hero__img{top:172px;height:calc(100% - 172px);transform-origin:50% 0}
+  body:has(.page-hero--volti) .subnav{background:var(--navy)}
 }
 
 /* 8 · Prenotazione ---------------------------------------------------------- */

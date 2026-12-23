@@ -26,7 +26,7 @@
     </div>
     <div class="unfoldR" style="flex:1 1 460px;perspective:1400px">
       <figure class="photo-frame tilt" data-tilt>
-        {{ img('castello-murat-tramonto', cls='par', sizes='(max-width: 900px) 100vw, 45vw') }}
+        {{ img('castello-murat-tramonto', cls='par', sizes='(max-width: 900px) 100vw, 45vw', box=0.8) }}
         <figcaption class="cap photo-frame__cap pop">Il Castello Murat, dalla Marina</figcaption>
       </figure>
     </div>
@@ -42,7 +42,7 @@
     <ul class="pcards">
       {% for r in home.palace_rooms %}
       <li class="pcard lift">
-        <div class="pcard__photo">{{ img(r.img, alt=r.img_alt, sizes='(max-width: 900px) 100vw, 33vw', max_w=1024) }}</div>
+        <div class="pcard__photo">{{ img(r.img, alt=r.img_alt, sizes='(max-width: 900px) 100vw, 45vw') }}</div>
         <div class="pcard__body">
           <p class="cap sm pcard__view">{{ r.view }}</p>
           <h3 class="pcard__name">{{ r.name }}</h3>
@@ -56,7 +56,7 @@
   </div>
 </section>
 
-{% call m.vtour('palace', 'pizzo-porto-dall-alto', 'Guarda gli ambienti con il tour virtuale in 3D, prima di scegliere la tua camera.') %}Le nostre strutture <em>in 3D</em>{% endcall %}
+{% call m.vtour('palace', 'pizzo-borgo', 'Guarda gli ambienti con il tour virtuale in 3D, prima di scegliere la tua camera.') %}Le nostre strutture <em>in 3D</em>{% endcall %}
 
 <section class="section" aria-labelledby="diretto">
   <div class="wrap wrap-md split reveal" style="align-items:center;gap:40px 64px">

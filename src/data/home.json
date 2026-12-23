@@ -206,11 +206,14 @@
    "text": "15 monolocali con piscina, giardino, bar e spa privata, a 50 metri dalla spiaggia.",
    "href": "residence.html",
    "cta": "Scopri il Residence",
-   "foto": [1184, 388, 6],
-   "x": 90.67,
-   "y": 46.38,
-   "xm": 93.99,
-   "ym": 33.76
+   "foto": [
+    2457,
+    885
+   ],
+   "x": 95.19,
+   "y": 63.53,
+   "xm": 92.23,
+   "ym": 63.53
   },
   {
    "name": "Asterias Palace Suites",
@@ -219,28 +222,30 @@
    "text": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina.",
    "href": "palace-suites.html",
    "cta": "Scopri le Palace Suites",
-   "foto": [572, 288, 4],
-   "x": 42.52,
-   "y": 33.27,
-   "xm": 32.28,
-   "ym": 25.17
+   "foto": [
+    1512,
+    764
+   ],
+   "x": 57.04,
+   "y": 54.85,
+   "xm": 30.56,
+   "ym": 54.85
   },
   {
    "name": "La spiaggia",
    "kind": "A 50 m dal Residence",
-   "img": "camera-vista-mare",
+   "img": "palazzo-mare-3",
    "text": "La spiaggia della Marina è a cinquanta metri dall’Asterias Residence. Ombrelloni e teli mare li offriamo noi.",
    "href": "servizi.html",
    "cta": "Tutti i servizi",
    "foto": [
-    1040,
-    552,
-    1
+    2061,
+    1030
    ],
-   "x": 79.24,
-   "y": 71.07,
-   "xm": 79.34,
-   "ym": 49.93
+   "x": 79.2,
+   "y": 73.94,
+   "xm": 66.39,
+   "ym": 73.94
   },
   {
    "name": "Castello Murat",
@@ -249,11 +254,14 @@
    "text": "La fortezza a picco sul mare, simbolo di Pizzo, a pochi minuti a piedi dal Residence.",
    "href": "",
    "cta": "",
-   "foto": [306, 134, 4],
-   "x": 21.62,
-   "y": 11.82,
-   "xm": 5.5,
-   "ym": 11.12
+   "foto": [
+    1254,
+    592
+   ],
+   "x": 46.62,
+   "y": 42.5,
+   "xm": 13.72,
+   "ym": 42.5
   },
   {
    "name": "Chiesa di Piedigrotta",
@@ -266,7 +274,7 @@
   {
    "name": "Porto di Vibo Marina",
    "kind": "Esperienze",
-   "img": "pizzo-porto-dall-alto",
+   "img": "barca-costa-degli-dei",
    "text": "Da qui partono le escursioni in barca lungo la Costa degli Dei fino a Tropea.",
    "href": "escursioni.html",
    "cta": "Scopri l’escursione"

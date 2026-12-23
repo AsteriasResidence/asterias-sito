@@ -19,10 +19,10 @@
 <meta property="og:title" content="Asterias Residence &amp; Palace Suites · Pizzo Marina, Costa degli Dei">
 <meta property="og:description" content="Asterias Residence con piscina e spa a 50 m dal mare e Asterias Palace Suites in un palazzo storico della Marina di Pizzo. Prenota sul sito al miglior prezzo.">
 <meta property="og:url" content="https://asteriasresidence.github.io/asterias-sito/">
-<meta property="og:image" content="https://asteriasresidence.github.io/asterias-sito/img/og/pizzo-tramonto.jpg">
+<meta property="og:image" content="https://asteriasresidence.github.io/asterias-sito/img/og/pizzo-borgo.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pizzo Marina al tramonto vista dal mare">
+<meta property="og:image:alt" content="La Marina di Pizzo vista dal drone, con il castello, il borgo e la spiaggia">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="icon" href="favicon.png" sizes="192x192" type="image/png">
@@ -30,13 +30,13 @@
 <link rel="preload" href="fonts/Jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/CormorantGaramond-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/3d/apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
-<link rel="preload" as="image" href="img/3d/apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=398d2abc">
-<link rel="stylesheet" href="css/home.css?v=053cf0f8">
-<link rel="stylesheet" href="css/volo.css?v=1a251d79">
+<link rel="preload" as="image" href="img/volo/apertura.webp" media="not all and (max-aspect-ratio: 4/5)" fetchpriority="high">
+<link rel="preload" as="image" href="img/volo/apertura-m.webp" media="(max-aspect-ratio: 4/5)" fetchpriority="high"><link rel="stylesheet" href="css/site.css?v=1e29a3ae">
+<link rel="stylesheet" href="css/home.css?v=1d6d6861">
+<link rel="stylesheet" href="css/volo.css?v=f76d196c">
 <script>try{if(sessionStorage.getItem('asterias_intro'))document.documentElement.classList.add('seen');else sessionStorage.setItem('asterias_intro','1')}catch(e){}
-try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.DecompressionStream&&!(c&&c.saveData)&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('volo-ok')}catch(e){}</script>
-<script src="js/pizzo3d.js?v=a5ad74b1" defer></script>
+try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.VideoDecoder&&!(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||'')))&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('volo-ok')}catch(e){}</script>
+<script src="js/volo.js?v=565fe41e" defer></script>
 <script src="js/cookie.js?v=46ad0f31" defer></script>
 <script src="js/site.js?v=940437bd" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Asterias Residence & Palace Suites", "url": "https://asteriasresidence.github.io/asterias-sito/", "inLanguage": "it"}</script>
@@ -84,21 +84,22 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     <a class="btn btn-light" href="prenota.html">Prenota</a>
   </div>
 </header><main id="contenuto" tabindex="-1">
-<section class="volo" data-volo data-v="342ca792" aria-labelledby="titolo">
+<section class="volo" data-volo data-v="4ddfd09c" aria-labelledby="titolo">
   <div class="volo__stage" data-volo-stage>
-    <picture class="volo__poster"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/apertura-m.webp" width="1200" height="2400"><img src="img/3d/apertura.webp" width="2400" height="1500" alt="Pizzo Marina vista dall’alto: il borgo, il porticciolo, le spiagge e la scogliera sul mare" fetchpriority="high"></picture>
+    <picture class="volo__poster"><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/apertura-m.webp" width="1200" height="2400"><img src="img/volo/apertura.webp" width="2400" height="1500" alt="Pizzo Marina vista dal mare: il borgo sulla rupe con il Castello Murat, il porticciolo, le spiagge e la scogliera" fetchpriority="high"></picture>
     <canvas class="volo__canvas" aria-hidden="true"></canvas>
     <div class="volo__shade" aria-hidden="true"></div>
     <div class="volo__shade volo__shade--lato" aria-hidden="true"></div>
+    <div class="volo__shade volo__shade--fine" aria-hidden="true"></div>
     <div class="volo__pins" aria-hidden="true">
-      <div class="volo__pin" data-pin="res" data-x="1184" data-y="384" data-up="7"><i></i><span class="volo__lab volo__lab--l"><b>Asterias Residence</b><small>Piscina · spa · giardino</small></span></div>
-      <div class="volo__pin" data-pin="pal" data-x="572" data-y="284" data-up="5"><i></i><span class="volo__lab"><b>Asterias Palace Suites</b><small>Ultimo piano · Palazzo Vacatello</small></span></div>
-      <div class="volo__pin" data-pin="cas" data-x="306" data-y="131" data-up="6"><i></i><span class="volo__lab"><b>Castello Murat</b><small>Il borgo di Pizzo</small></span></div>
+      <div class="volo__pin" data-pin="res"><i></i><span class="volo__lab"><b>Asterias Residence</b><small>Piscina · spa · giardino</small></span></div>
+      <div class="volo__pin" data-pin="pal"><i></i><span class="volo__lab"><b>Asterias Palace Suites</b><small>Ultimo piano · Palazzo Vacatello</small></span></div>
+      <div class="volo__pin" data-pin="cas"><i></i><span class="volo__lab"><b>Castello Murat</b><small>Il borgo di Pizzo</small></span></div>
     </div>
-    <p class="volo__didascalia" data-scena="bel">La Marina vista da Piazza della Repubblica · Foto di <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_dalla_Piazza_della_Repubblica.jpg" target="_blank" rel="noopener">Benjamin Smith</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
   </div>
+  <a class="volo__salta" href="#dopo-il-volo">Salta il volo</a>
   <div class="volo__flow">
-    <div class="volo__hero" data-t="0" data-at="top">
+    <div class="volo__hero">
       <div class="volo__title">
         <div>
         <p class="cap rise" style="--d:2.6s">Pizzo Marina · Costa degli Dei</p>
@@ -106,7 +107,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 <span class="rise" style="--d:2.70s">Da</span> <span class="rise" style="--d:2.79s">qui</span> <span class="rise" style="--d:2.88s">il</span> <span class="rise" style="--d:2.97s">mare</span> <span class="rise" style="--d:3.06s">ti</span> <span class="rise it" style="--d:3.15s">chiama</span> <span class="rise it" style="--d:3.24s">con</span> <span class="rise it" style="--d:3.33s">la</span> <span class="rise it" style="--d:3.42s">sua</span> <span class="rise it" style="--d:3.51s">dolce</span> <span class="rise it" style="--d:3.60s">bellezza</span>        </h1>
         <p class="volo__sub rise" style="--d:3.7s">Monolocali con piscina e spa, camere in un palazzo storico: due indirizzi, un solo mare.</p>
         </div>
-        <a class="volo__cue rise" style="--d:3.9s" href="#borgo-dall-alto"><span>Vola sulla Marina</span><svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true"><path d="M7 0v27M1.5 21.5 7 27.5l5.5-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
+        <a class="volo__cue rise" style="--d:3.9s" href="#residence-dall-alto"><span>Vola sulla Marina</span><svg width="14" height="30" viewBox="0 0 14 30" fill="none" aria-hidden="true"><path d="M7 0v27M1.5 21.5 7 27.5l5.5-6" stroke="currentColor" stroke-width="1.3"/></svg></a>
       </div>
 <div class="booking-wrap booking-wrap--home" data-t="0.38">
   <div class="booking" data-booking data-lang="it">
@@ -154,35 +155,34 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#9A4E36" stroke-width="1.6"/></svg>Miglior prezzo garantito</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#9A4E36" stroke-width="1.6"/></svg>Palazzo storico sulla Marina</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#9A4E36" stroke-width="1.6"/></svg>Camere fronte mare o vista castello</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8.5l3 3 7-7" stroke="#9A4E36" stroke-width="1.6"/></svg>Risposta diretta su WhatsApp</li>    </ul>
   </div>
 </div>    </div>
-    <article class="volo__tappa volo__tappa--cas" id="borgo-dall-alto" aria-labelledby="volo-cas">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-borgo-m.webp" width="1200" height="1967"><img src="img/3d/tappa-borgo.webp" width="2000" height="1250" alt="Il Castello Murat in cima alla rupe, visto dal mare, con il lungomare e le case della Marina" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo" data-t="1.26 1.74">
-        <p class="cap">Pizzo Marina</p>
-        <h2 id="volo-cas" class="serif">Il borgo <em>sotto il castello</em></h2>
-        <p>Il Castello Murat in cima alla rupe e, ai suoi piedi, il lungomare e la spiaggia della Marina.</p>
-        <p class="volo__credito">Foto di <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Marina.jpg" target="_blank" rel="noopener">Benjamin Smith</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a></p>
-      </div>
-    </article>
     <article class="volo__tappa volo__tappa--res" id="residence-dall-alto" aria-labelledby="volo-res">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-residence-m.webp" width="1200" height="1967"><img src="img/3d/tappa-residence.webp" width="2000" height="1250" alt="L’Asterias Residence visto dal drone: l’edificio, il giardino e la piscina con gli ombrelloni" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo" data-t="2.46 3.02">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/tappa-residence-m.webp" width="1200" height="1967"><img src="img/volo/tappa-residence.webp" width="2000" height="1250" alt="L’Asterias Residence visto dal drone: l’edificio, il giardino e la piscina con gli ombrelloni" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-tappa="res">
         <p class="cap">Asterias Residence</p>
         <h2 id="volo-res" class="serif"><span class="volo__n">15</span> monolocali <em>con piscina e giardino</em></h2>
         <p>Spa privata, bar e colazione all’aperto, a cinquanta metri dalla spiaggia.</p>
         <a class="btn btn-light" href="residence.html">Scopri il Residence</a>
       </div>
     </article>
+    <article class="volo__tappa volo__tappa--borgo" id="borgo-dall-alto" aria-labelledby="volo-borgo">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/tappa-borgo-m.webp" width="1137" height="2160"><img src="img/volo/tappa-borgo.webp" width="2400" height="1350" alt="La Marina di Pizzo vista dal drone: il Castello Murat sulla rupe, il borgo, la spiaggia e il mare" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-tappa="borgo">
+        <p class="cap">Pizzo Marina</p>
+        <h2 id="volo-borgo" class="serif">Il borgo <em>sotto il castello</em></h2>
+        <p>Il Castello Murat in cima alla rupe e, ai suoi piedi, il lungomare e la spiaggia della Marina.</p>
+      </div>
+    </article>
     <article class="volo__tappa volo__tappa--pal" id="palace-dall-alto" aria-labelledby="volo-pal">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-palace-m.webp" width="1200" height="1967"><img src="img/3d/tappa-palace.webp" width="2000" height="1250" alt="Palazzo Vacatello al tramonto sul lungomare di Pizzo Marina" loading="lazy" decoding="async"></picture>
-      <div class="volo__testo" data-t="3.94 4.62">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/tappa-palace-m.webp" width="1200" height="1967"><img src="img/volo/tappa-palace.webp" width="2000" height="1250" alt="Palazzo Vacatello al tramonto sul lungomare di Pizzo Marina" loading="lazy" decoding="async"></picture>
+      <div class="volo__testo" data-tappa="pal">
         <p class="cap">Asterias Palace Suites</p>
         <h2 id="volo-pal" class="serif"><span class="volo__n">10</span> camere <em>all’ultimo piano</em></h2>
         <p>In Palazzo Vacatello, sul lungomare della Marina, ai piedi del Castello Murat.</p>
         <a class="btn btn-light" href="palace-suites.html">Scopri le Palace Suites</a>
       </div>
     </article>
-    <div class="volo__fine" data-t="6" data-at="top">
-      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/tappa-notte-m.webp" width="1200" height="1967"><img src="img/3d/tappa-notte.webp" width="2000" height="1250" alt="Pizzo Marina di sera, con le luci del lungomare che si riflettono sull’acqua" loading="lazy" decoding="async"></picture>
+    <div class="volo__fine" data-tappa="fine">
+      <picture class="volo__still"><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/tappa-fine-m.webp" width="1200" height="1967"><img src="img/volo/tappa-fine.webp" width="2000" height="1250" alt="Pizzo Marina vista dal mare, con il borgo e la rupe del castello" loading="lazy" decoding="async"></picture>
       <div class="volo__testo volo__testo--c">
         <p class="cap">Il tuo posto sul mare</p>
         <p class="serif volo__big">Ti aspettiamo <em>a Pizzo</em></p>
@@ -195,7 +195,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     <div class="waves__layer"><svg width="2880" height="90" viewBox="0 0 2880 90" preserveAspectRatio="none"><path d="M0 50 Q120 18 240 50 T480 50 T720 50 T960 50 T1200 50 T1440 50 T1680 50 T1920 50 T2160 50 T2400 50 T2640 50 T2880 50 V90 H0 Z" fill="#F4EFE6"/></svg></div>
   </div>
 </section>
-<section class="intro" aria-labelledby="benvenuti">
+<section class="intro" id="dopo-il-volo" aria-labelledby="benvenuti">
   <h2 class="eyebrow reveal" id="benvenuti">Benvenuti a Pizzo</h2>
   <p class="intro__text"><span class="wfill">Monolocali</span> <span class="wfill">luminosi</span> <span class="wfill">con</span> <span class="wfill">piscina</span> <span class="wfill">e</span> <span class="wfill">spa</span> <span class="wfill">a</span> <span class="wfill">cinquanta</span> <span class="wfill">metri</span> <span class="wfill">dalla</span> <span class="wfill">spiaggia.</span> <span class="wfill">Dieci</span> <span class="wfill">camere</span> <span class="wfill">in</span> <span class="wfill">un</span> <span class="wfill">palazzo</span> <span class="wfill">storico,</span> <span class="wfill">affacciate</span> <span class="wfill">sul</span> <span class="wfill">mare</span> <span class="wfill">e</span> <span class="wfill">sul</span> <span class="wfill">Castello</span> <span class="wfill">Murat.</span> <span class="wfill">Scegli</span> <span class="wfill">il</span> <span class="wfill">tuo</span> <span class="wfill">modo</span> <span class="wfill">di</span> <span class="wfill">vivere</span> <span class="wfill">la</span> <span class="wfill">Costa</span> <span class="wfill">degli</span> <span class="wfill">Dei.</span></p>
   <ul class="stats reveal">
@@ -211,7 +211,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     <div class="duo">
       <div class="duo__item unfold">
         <a class="duo__card tilt" href="residence.html" data-tilt>
-          <div class="duo__media"><img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 900px) 100vw, 50vw" width="1000" height="687" alt="La piscina dell’Asterias Residence" class="par" loading="lazy" decoding="async"></div>
+          <div class="duo__media"><picture><source media="(max-width: 600px)" srcset="img/residence-piscina-r080-480.webp 480w, img/residence-piscina-r080-550.webp 550w" sizes="calc(100vw * 1.04)" width="550" height="687"><img src="img/residence-piscina-r100-687.webp" srcset="img/residence-piscina-r100-480.webp 480w, img/residence-piscina-r100-687.webp 687w" sizes="(max-width: 900px) 100vw, calc(50vw * 1.06)" width="687" height="687" alt="La piscina dell’Asterias Residence" class="par" loading="lazy" decoding="async"></picture></div>
           <div class="duo__body pop">
             <img src="img/logo-residence-chiaro-400.webp" width="400" height="276" alt="" class="logo" loading="lazy" decoding="async">
             <p class="cap duo__kicker">Asterias Residence · 15 monolocali</p>
@@ -224,7 +224,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       </div>
       <div class="duo__item duo__item--offset unfoldR">
         <a class="duo__card duo__card--pal tilt" href="palace-suites.html" data-tilt>
-          <div class="duo__media"><img src="img/palazzo-facciata-1024.webp" srcset="img/palazzo-facciata-480.webp 480w, img/palazzo-facciata-768.webp 768w, img/palazzo-facciata-1024.webp 1024w, img/palazzo-facciata-1440.webp 1440w, img/palazzo-facciata-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1439" alt="La facciata di Palazzo Vacatello, con le finestre dell’ultimo piano illuminate" class="par" loading="lazy" decoding="async" style="object-position:34% 40%"></div>
+          <div class="duo__media"><img src="img/palazzo-facciata-1024.webp" srcset="img/palazzo-facciata-480.webp 480w, img/palazzo-facciata-768.webp 768w, img/palazzo-facciata-1024.webp 1024w, img/palazzo-facciata-1440.webp 1440w, img/palazzo-facciata-1920.webp 1920w" sizes="(max-width: 600px) calc(100vw * 1.07), (max-width: 900px) 100vw, calc(50vw * 1.07)" width="1920" height="1439" alt="La facciata di Palazzo Vacatello, con le finestre dell’ultimo piano illuminate" class="par" loading="lazy" decoding="async" style="object-position:34% 40%"></div>
           <div class="duo__body pop">
             <img src="img/logo-palace-suites-chiaro-400.webp" width="400" height="349" alt="" class="logo" loading="lazy" decoding="async">
             <p class="cap duo__kicker">Asterias Palace Suites · 10 camere</p>
@@ -319,9 +319,9 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
     <div class="roomlist reveal">
       <h3 class="eyebrow">Asterias Residence</h3>
       <ul>
-        <li><a href="monolocale.html"><img src="img/monolocale-480.webp" width="480" height="312" alt="" class="roomlist__foto" loading="lazy" decoding="async"><span><span class="roomlist__name">Monolocale</span><span class="roomlist__meta">Fino a 2 persone</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
+        <li><a href="monolocale.html"><img src="img/monolocale-480.webp" width="480" height="312" alt="" class="roomlist__foto" loading="lazy" decoding="async" style="object-position:30% 50%"><span><span class="roomlist__name">Monolocale</span><span class="roomlist__meta">Fino a 2 persone</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
         <li><a href="monolocale-superior.html"><img src="img/monolocale-superior-480.webp" width="480" height="312" alt="" class="roomlist__foto" loading="lazy" decoding="async"><span><span class="roomlist__name">Monolocale Superior</span><span class="roomlist__meta">Fino a 4 persone</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
-        <li><a href="superior-patio.html"><img src="img/superior-patio-480.webp" width="480" height="312" alt="" class="roomlist__foto" loading="lazy" decoding="async"><span><span class="roomlist__name">Superior con patio</span><span class="roomlist__meta">Fino a 4 persone · patio privato</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
+        <li><a href="superior-patio.html"><img src="img/superior-patio-480.webp" width="480" height="312" alt="" class="roomlist__foto" loading="lazy" decoding="async" style="object-position:66% 50%"><span><span class="roomlist__name">Superior con patio</span><span class="roomlist__meta">Fino a 4 persone · patio privato</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
         <li><a href="suite.html"><img src="img/suite-terrazzo-480.webp" width="480" height="192" alt="" class="roomlist__foto" loading="lazy" decoding="async"><span><span class="roomlist__name">Suite in mansarda</span><span class="roomlist__meta">2 persone · idromassaggio</span></span><span class="roomlist__go" aria-hidden="true"><svg width="22" height="10" viewBox="0 0 22 10" fill="none"><path d="M0 5h20M16 1l4.5 4L16 9" stroke="currentColor" stroke-width="1.2"/></svg></span></a></li>
       </ul>
     </div>
@@ -344,7 +344,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       <p>Scorri: le esperienze si sovrappongono come le pagine di un diario di viaggio.</p>
     </div>
     <article class="stk stk--sand" style="--top:90px">
-      <div class="stk__media"><img src="img/spa-sauna-1024.webp" srcset="img/spa-sauna-480.webp 480w, img/spa-sauna-768.webp 768w, img/spa-sauna-1024.webp 1024w, img/spa-sauna-1440.webp 1440w, img/spa-sauna-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1081" alt="Ospite in sauna" loading="lazy" decoding="async"></div>
+      <div class="stk__media"><img src="img/spa-sauna-1024.webp" srcset="img/spa-sauna-480.webp 480w, img/spa-sauna-768.webp 768w, img/spa-sauna-1024.webp 1024w, img/spa-sauna-1440.webp 1440w, img/spa-sauna-1920.webp 1920w" sizes="(max-width: 600px) calc(100vw * 1.47), (max-width: 900px) 100vw, calc(50vw * 1.44)" width="1920" height="1081" alt="Ospite in sauna" loading="lazy" decoding="async"></div>
       <div class="stk__body">
         <span class="stk__n" aria-hidden="true">01</span>
         <p class="cap stk__kicker">Spa privata · Asterias Residence</p>
@@ -357,7 +357,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       </div>
     </article>
     <article class="stk stk--navy" style="--top:120px">
-      <div class="stk__media"><img src="img/barca-costa-degli-dei-1024.webp" srcset="img/barca-costa-degli-dei-480.webp 480w, img/barca-costa-degli-dei-768.webp 768w, img/barca-costa-degli-dei-1024.webp 1024w, img/barca-costa-degli-dei-1440.webp 1440w, img/barca-costa-degli-dei-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="768" alt="Barca sul mare blu" loading="lazy" decoding="async"></div>
+      <div class="stk__media"><img src="img/barca-costa-degli-dei-1024.webp" srcset="img/barca-costa-degli-dei-480.webp 480w, img/barca-costa-degli-dei-768.webp 768w, img/barca-costa-degli-dei-1024.webp 1024w, img/barca-costa-degli-dei-1440.webp 1440w, img/barca-costa-degli-dei-1920.webp 1920w" sizes="(max-width: 600px) calc(100vw * 2.07), (max-width: 900px) calc(100vw * 1.25), calc(50vw * 2.03)" width="1920" height="768" alt="Barca sul mare blu" loading="lazy" decoding="async" style="object-position:79% 50%"></div>
       <div class="stk__body">
         <span class="stk__n" aria-hidden="true">02</span>
         <p class="cap stk__kicker">Esperienze · per gli ospiti di entrambe le strutture</p>
@@ -370,7 +370,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
       </div>
     </article>
     <article class="stk stk--light" style="--top:150px">
-      <div class="stk__media"><img src="img/colazione-buffet-1024.webp" srcset="img/colazione-buffet-480.webp 480w, img/colazione-buffet-768.webp 768w, img/colazione-buffet-1024.webp 1024w, img/colazione-buffet-1440.webp 1440w, img/colazione-buffet-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 50vw" width="1920" height="1081" alt="Colazione in giardino" loading="lazy" decoding="async"></div>
+      <div class="stk__media"><img src="img/colazione-buffet-1024.webp" srcset="img/colazione-buffet-480.webp 480w, img/colazione-buffet-768.webp 768w, img/colazione-buffet-1024.webp 1024w, img/colazione-buffet-1440.webp 1440w, img/colazione-buffet-1920.webp 1920w" sizes="(max-width: 600px) calc(100vw * 1.47), (max-width: 900px) 100vw, calc(50vw * 1.44)" width="1920" height="1081" alt="Colazione in giardino" loading="lazy" decoding="async"></div>
       <div class="stk__body">
         <span class="stk__n" aria-hidden="true">03</span>
         <p class="cap stk__kicker">Piscina &amp; servizi · Asterias Residence</p>
@@ -397,37 +397,37 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
   </div>
   <ul class="track" id="giornata" tabindex="0" aria-label="Una giornata ad Asterias, dalle 8:30 alle 20:30" data-track>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/colazione-in-giardino-1024.webp" srcset="img/colazione-in-giardino-480.webp 480w, img/colazione-in-giardino-768.webp 768w, img/colazione-in-giardino-1024.webp 1024w" sizes="(max-width: 900px) 80vw, 400px" width="1024" height="577" alt="" loading="lazy" decoding="async"><span class="daycard__time">08:30</span></div>
+      <div class="daycard__media"><img src="img/colazione-in-giardino-r080-865.webp" srcset="img/colazione-in-giardino-r080-480.webp 480w, img/colazione-in-giardino-r080-800.webp 800w, img/colazione-in-giardino-r080-865.webp 865w" sizes="(max-width: 900px) 80vw, 400px" width="865" height="1081" alt="" loading="lazy" decoding="async"><span class="daycard__time">08:30</span></div>
       <p class="label">Asterias Residence</p>
       <h3 class="daycard__title">Colazione in giardino</h3>
       <p>Torte fatte in casa e sfizi salati sotto gli alberi, con la tariffa B&amp;B.</p>
     </li>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/camera-vista-mare-1024.webp" srcset="img/camera-vista-mare-480.webp 480w, img/camera-vista-mare-768.webp 768w, img/camera-vista-mare-1024.webp 1024w" sizes="(max-width: 900px) 80vw, 400px" width="1024" height="577" alt="" loading="lazy" decoding="async"><span class="daycard__time">10:00</span></div>
+      <div class="daycard__media"><img src="img/camera-vista-mare-r080-865.webp" srcset="img/camera-vista-mare-r080-480.webp 480w, img/camera-vista-mare-r080-800.webp 800w, img/camera-vista-mare-r080-865.webp 865w" sizes="(max-width: 900px) 80vw, 400px" width="865" height="1081" alt="" loading="lazy" decoding="async"><span class="daycard__time">10:00</span></div>
       <p class="label">Spiaggia di Pizzo</p>
       <h3 class="daycard__title">Cinquanta passi e sei in acqua</h3>
       <p>Ombrelloni e teli mare li offriamo noi.</p>
     </li>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/residence-bar-giardino-1000.webp" srcset="img/residence-bar-giardino-480.webp 480w, img/residence-bar-giardino-768.webp 768w, img/residence-bar-giardino-1000.webp 1000w" sizes="(max-width: 900px) 80vw, 400px" width="1000" height="687" alt="" loading="lazy" decoding="async"><span class="daycard__time">13:00</span></div>
+      <div class="daycard__media"><img src="img/residence-bar-giardino-r080-550.webp" srcset="img/residence-bar-giardino-r080-480.webp 480w, img/residence-bar-giardino-r080-550.webp 550w" sizes="(max-width: 900px) 80vw, 400px" width="550" height="687" alt="" loading="lazy" decoding="async"><span class="daycard__time">13:00</span></div>
       <p class="label">Asterias Residence</p>
       <h3 class="daycard__title">I sapori di Pizzo</h3>
       <p>Tartufo di Pizzo e ’nduja al bar, o i ristoranti convenzionati a due passi.</p>
     </li>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/residence-piscina-1000.webp" srcset="img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w" sizes="(max-width: 900px) 80vw, 400px" width="1000" height="687" alt="" loading="lazy" decoding="async"><span class="daycard__time">15:30</span></div>
+      <div class="daycard__media"><img src="img/residence-piscina-r080-550.webp" srcset="img/residence-piscina-r080-480.webp 480w, img/residence-piscina-r080-550.webp 550w" sizes="(max-width: 900px) 80vw, 400px" width="550" height="687" alt="" loading="lazy" decoding="async"><span class="daycard__time">15:30</span></div>
       <p class="label">Asterias Residence</p>
       <h3 class="daycard__title">Un tuffo in piscina</h3>
       <p>Un lettino, un libro, il rumore dell’acqua.</p>
     </li>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/spa-sauna-1024.webp" srcset="img/spa-sauna-480.webp 480w, img/spa-sauna-768.webp 768w, img/spa-sauna-1024.webp 1024w" sizes="(max-width: 900px) 80vw, 400px" width="1024" height="577" alt="" loading="lazy" decoding="async"><span class="daycard__time">18:30</span></div>
+      <div class="daycard__media"><img src="img/spa-sauna-r080-865.webp" srcset="img/spa-sauna-r080-480.webp 480w, img/spa-sauna-r080-800.webp 800w, img/spa-sauna-r080-865.webp 865w" sizes="(max-width: 900px) 80vw, 400px" width="865" height="1081" alt="" loading="lazy" decoding="async"><span class="daycard__time">18:30</span></div>
       <p class="label">Asterias Residence</p>
       <h3 class="daycard__title">La spa tutta per voi</h3>
       <p>Idromassaggio, sauna e bagno turco su prenotazione.</p>
     </li>
     <li class="daycard">
-      <div class="daycard__media"><img src="img/castello-murat-tramonto-1020.webp" srcset="img/castello-murat-tramonto-480.webp 480w, img/castello-murat-tramonto-768.webp 768w, img/castello-murat-tramonto-1020.webp 1020w" sizes="(max-width: 900px) 80vw, 400px" width="1020" height="533" alt="" loading="lazy" decoding="async"><span class="daycard__time">20:30</span></div>
+      <div class="daycard__media"><img src="img/castello-murat-tramonto-r080-426.webp" width="426" height="533" alt="" loading="lazy" decoding="async"><span class="daycard__time">20:30</span></div>
       <p class="label">Pizzo</p>
       <h3 class="daycard__title">Tramonto al Castello</h3>
       <p>Una passeggiata fino al Castello Murat, a 400 metri.</p>
@@ -438,21 +438,21 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
   <div class="wrap">
     <div class="head-row reveal">
       <h2 class="h-xl" id="mappa-titolo">Tutto <em>a due passi</em></h2>
-      <p>La Marina al tramonto, ricostruita dalla nostra veduta aerea e dal rilievo laser del territorio. Tocca un luogo per scoprirlo.</p>
+      <p>La Marina vista dal nostro drone. Tocca un luogo per scoprirlo.</p>
     </div>
     <div class="veduta reveal" data-map>
       <div class="veduta__foto">
-        <picture><source media="(max-width: 900px)" srcset="img/3d/veduta-m.webp" width="1320" height="1452"><img src="img/3d/veduta.webp" width="2400" height="1350" alt="Pizzo Marina al tramonto: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
-        <button class="pinbtn pinbtn--r pinbtn--rm" type="button" style="--x:90.67%;--y:46.38%;--xm:93.99%;--ym:33.76%" aria-pressed="true" aria-controls="luogo" data-pin="0">
+        <picture><source media="(max-width: 900px)" srcset="img/volo/veduta-m.webp" width="1540" height="1400"><img src="img/volo/veduta.webp" width="2400" height="1350" alt="Pizzo Marina vista dal drone: il Castello Murat, il borgo, le spiagge e la posizione delle due strutture" loading="lazy" decoding="async"></picture>
+        <button class="pinbtn pinbtn--r pinbtn--rm" type="button" style="--x:95.19%;--y:63.53%;--xm:92.23%;--ym:63.53%" aria-pressed="true" aria-controls="luogo" data-pin="0">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">Asterias Residence</span>
         </button>
-        <button class="pinbtn pinbtn--su" type="button" style="--x:42.52%;--y:33.27%;--xm:32.28%;--ym:25.17%" aria-pressed="false" aria-controls="luogo" data-pin="1">
+        <button class="pinbtn" type="button" style="--x:57.04%;--y:54.85%;--xm:30.56%;--ym:54.85%" aria-pressed="false" aria-controls="luogo" data-pin="1">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">Asterias Palace Suites</span>
         </button>
-        <button class="pinbtn pinbtn--r pinbtn--rm pinbtn--gium" type="button" style="--x:79.24%;--y:71.07%;--xm:79.34%;--ym:49.93%" aria-pressed="false" aria-controls="luogo" data-pin="2">
+        <button class="pinbtn pinbtn--r pinbtn--gium" type="button" style="--x:79.2%;--y:73.94%;--xm:66.39%;--ym:73.94%" aria-pressed="false" aria-controls="luogo" data-pin="2">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">La spiaggia</span>
         </button>
-        <button class="pinbtn pinbtn--giu pinbtn--gium" type="button" style="--x:21.62%;--y:11.82%;--xm:5.5%;--ym:11.12%" aria-pressed="false" aria-controls="luogo" data-pin="3">
+        <button class="pinbtn" type="button" style="--x:46.62%;--y:42.5%;--xm:13.72%;--ym:42.5%" aria-pressed="false" aria-controls="luogo" data-pin="3">
           <span class="pinbtn__dot" aria-hidden="true"></span><span class="pinbtn__name">Castello Murat</span>
         </button>
       </div>
@@ -473,21 +473,9 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
         <button class="chipbtn" type="button" aria-pressed="false" aria-controls="luogo" data-pin="7">Aeroporto di Lamezia</button>
       </div>
     </div>
-    <details class="crediti" id="crediti">
-      <summary>Da dove vengono il volo e questa veduta</summary>
-      <p>Il volo ricostruisce Pizzo a partire da dati reali: le altezze dal rilievo laser del territorio, le piante degli edifici dalla mappa, i colori dalle fotografie. Le facciate che nessuna fotografia mostra sono ricostruite.</p>
-      <ul>
-        <li>Rilievo laser (LiDAR) e ortofoto del 2012: Ministero dell’Ambiente, Geoportale Nazionale.</li>
-        <li>Edifici e strade: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>, licenza ODbL.</li>
-        <li>Rilievi all’orizzonte: <span lang="en" translate="no">Copernicus DEM GLO-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved.</span></li>
-        <li>Castello dal mare e Marina dall’alto: <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Marina.jpg" target="_blank" rel="noopener">“Pizzo - Marina”</a> e <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_dalla_Piazza_della_Repubblica.jpg" target="_blank" rel="noopener">“Pizzo - Vista dalla Piazza della Repubblica”</a> di Benjamin Smith, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, ritagliate e ridimensionate.</li>
-        <li>Roccia dei versanti: ricavata da <a href="https://commons.wikimedia.org/wiki/File:Pizzo_-_Vista_della_citt%C3%A0_vecchia.jpg" target="_blank" rel="noopener">“Pizzo - Vista della città vecchia”</a> di Benjamin Smith; anche la versione adattata è CC BY-SA 4.0.</li>
-        <li>Veduta aerea, Residence e Palazzo Vacatello: fotografie fornite dalle due strutture.</li>
-      </ul>
-    </details>
   </div>
 </section>
-<script type="application/json" id="luoghi">[{"name": "Asterias Residence", "kind": "La nostra struttura", "text": "15 monolocali con piscina, giardino, bar e spa privata, a 50 metri dalla spiaggia.", "href": "residence.html", "cta": "Scopri il Residence", "src": "img/residence-piscina-768.webp", "srcset": "img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w", "w": 1000, "h": 687}, {"name": "Asterias Palace Suites", "kind": "La nostra struttura", "text": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina.", "href": "palace-suites.html", "cta": "Scopri le Palace Suites", "src": "img/palazzo-facciata-768.webp", "srcset": "img/palazzo-facciata-480.webp 480w, img/palazzo-facciata-768.webp 768w, img/palazzo-facciata-1024.webp 1024w", "w": 1024, "h": 767}, {"name": "La spiaggia", "kind": "A 50 m dal Residence", "text": "La spiaggia della Marina è a cinquanta metri dall’Asterias Residence. Ombrelloni e teli mare li offriamo noi.", "href": "servizi.html", "cta": "Tutti i servizi", "src": "img/camera-vista-mare-768.webp", "srcset": "img/camera-vista-mare-480.webp 480w, img/camera-vista-mare-768.webp 768w, img/camera-vista-mare-1024.webp 1024w", "w": 1024, "h": 577}, {"name": "Castello Murat", "kind": "Da vedere · 400 m", "text": "La fortezza a picco sul mare, simbolo di Pizzo, a pochi minuti a piedi dal Residence.", "href": "", "cta": "", "src": "img/castello-murat-tramonto-768.webp", "srcset": "img/castello-murat-tramonto-480.webp 480w, img/castello-murat-tramonto-768.webp 768w, img/castello-murat-tramonto-1020.webp 1020w", "w": 1020, "h": 533}, {"name": "Chiesa di Piedigrotta", "kind": "Da vedere · 3 km", "text": "La chiesetta scavata nella roccia, direttamente sulla spiaggia.", "href": "", "cta": "", "src": "img/chiesa-di-piedigrotta-768.webp", "srcset": "img/chiesa-di-piedigrotta-480.webp 480w, img/chiesa-di-piedigrotta-768.webp 768w, img/chiesa-di-piedigrotta-1024.webp 1024w", "w": 1024, "h": 768}, {"name": "Porto di Vibo Marina", "kind": "Esperienze", "text": "Da qui partono le escursioni in barca lungo la Costa degli Dei fino a Tropea.", "href": "escursioni.html", "cta": "Scopri l’escursione", "src": "img/pizzo-porto-dall-alto-768.webp", "srcset": "img/pizzo-porto-dall-alto-480.webp 480w, img/pizzo-porto-dall-alto-768.webp 768w, img/pizzo-porto-dall-alto-951.webp 951w", "w": 951, "h": 655}, {"name": "Stazione di Pizzo", "kind": "Come arrivare", "text": "Arrivi in treno? La navetta per il Residence è disponibile su richiesta, anche dalle stazioni di Vibo‑Pizzo e Lamezia Terme.", "href": "contatti.html", "cta": "Come arrivare"}, {"name": "Aeroporto di Lamezia", "kind": "Come arrivare · 25 km", "text": "L’aeroporto di Lamezia Terme è a 25 km. La navetta per il Residence è disponibile su richiesta.", "href": "contatti.html", "cta": "Come arrivare"}]</script>
+<script type="application/json" id="luoghi">[{"name": "Asterias Residence", "kind": "La nostra struttura", "text": "15 monolocali con piscina, giardino, bar e spa privata, a 50 metri dalla spiaggia.", "href": "residence.html", "cta": "Scopri il Residence", "src": "img/residence-piscina-768.webp", "srcset": "img/residence-piscina-480.webp 480w, img/residence-piscina-768.webp 768w, img/residence-piscina-1000.webp 1000w", "w": 1000, "h": 687}, {"name": "Asterias Palace Suites", "kind": "La nostra struttura", "text": "Dieci camere all’ultimo piano di Palazzo Vacatello, sulla Marina.", "href": "palace-suites.html", "cta": "Scopri le Palace Suites", "src": "img/palazzo-facciata-768.webp", "srcset": "img/palazzo-facciata-480.webp 480w, img/palazzo-facciata-768.webp 768w, img/palazzo-facciata-1024.webp 1024w, img/palazzo-facciata-1440.webp 1440w", "w": 1440, "h": 1079}, {"name": "La spiaggia", "kind": "A 50 m dal Residence", "text": "La spiaggia della Marina è a cinquanta metri dall’Asterias Residence. Ombrelloni e teli mare li offriamo noi.", "href": "servizi.html", "cta": "Tutti i servizi", "src": "img/palazzo-mare-3-768.webp", "srcset": "img/palazzo-mare-3-480.webp 480w, img/palazzo-mare-3-768.webp 768w, img/palazzo-mare-3-1024.webp 1024w, img/palazzo-mare-3-1440.webp 1440w", "w": 1440, "h": 1080}, {"name": "Castello Murat", "kind": "Da vedere · 400 m", "text": "La fortezza a picco sul mare, simbolo di Pizzo, a pochi minuti a piedi dal Residence.", "href": "", "cta": "", "src": "img/castello-murat-tramonto-768.webp", "srcset": "img/castello-murat-tramonto-480.webp 480w, img/castello-murat-tramonto-768.webp 768w, img/castello-murat-tramonto-1020.webp 1020w", "w": 1020, "h": 533}, {"name": "Chiesa di Piedigrotta", "kind": "Da vedere · 3 km", "text": "La chiesetta scavata nella roccia, direttamente sulla spiaggia.", "href": "", "cta": "", "src": "img/chiesa-di-piedigrotta-768.webp", "srcset": "img/chiesa-di-piedigrotta-480.webp 480w, img/chiesa-di-piedigrotta-768.webp 768w, img/chiesa-di-piedigrotta-1024.webp 1024w, img/chiesa-di-piedigrotta-1440.webp 1440w", "w": 1440, "h": 1080}, {"name": "Porto di Vibo Marina", "kind": "Esperienze", "text": "Da qui partono le escursioni in barca lungo la Costa degli Dei fino a Tropea.", "href": "escursioni.html", "cta": "Scopri l’escursione", "src": "img/barca-costa-degli-dei-768.webp", "srcset": "img/barca-costa-degli-dei-480.webp 480w, img/barca-costa-degli-dei-768.webp 768w, img/barca-costa-degli-dei-1024.webp 1024w, img/barca-costa-degli-dei-1440.webp 1440w", "w": 1440, "h": 576}, {"name": "Stazione di Pizzo", "kind": "Come arrivare", "text": "Arrivi in treno? La navetta per il Residence è disponibile su richiesta, anche dalle stazioni di Vibo‑Pizzo e Lamezia Terme.", "href": "contatti.html", "cta": "Come arrivare"}, {"name": "Aeroporto di Lamezia", "kind": "Come arrivare · 25 km", "text": "L’aeroporto di Lamezia Terme è a 25 km. La navetta per il Residence è disponibile su richiesta.", "href": "contatti.html", "cta": "Come arrivare"}]</script>
 <section class="perks" aria-labelledby="perks-titolo">
   <div class="perks__inner">
     <div class="perks__intro reveal">
@@ -572,7 +560,7 @@ try{var c=navigator.connection;if(window.WebGL2RenderingContext&&window.Decompre
 </section>
 </main>
 <section class="cta" aria-labelledby="cta-titolo">
-  <img src="img/pizzo-notte-1024.webp" srcset="img/pizzo-notte-480.webp 480w, img/pizzo-notte-768.webp 768w, img/pizzo-notte-1024.webp 1024w, img/pizzo-notte-1440.webp 1440w, img/pizzo-notte-1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" class="cta__img par" loading="lazy" decoding="async">
+  <picture><source media="(max-width: 600px)" srcset="img/mare-dal-residence-r080-480.webp 480w, img/mare-dal-residence-r080-800.webp 800w, img/mare-dal-residence-r080-1152.webp 1152w" sizes="100vw" width="1152" height="1440"><img src="img/mare-dal-residence-1024.webp" srcset="img/mare-dal-residence-480.webp 480w, img/mare-dal-residence-768.webp 768w, img/mare-dal-residence-1024.webp 1024w, img/mare-dal-residence-1440.webp 1440w, img/mare-dal-residence-1920.webp 1920w, img/mare-dal-residence-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="" class="cta__img par" loading="lazy" decoding="async"></picture>
   <div class="cta__inner reveal">
     <p class="eyebrow">Estate 2027 · prenotazioni aperte</p>
     <h2 id="cta-titolo">Il tuo posto sul mare <em class="nobr">ti aspetta</em></h2>

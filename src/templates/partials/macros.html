@@ -35,15 +35,15 @@
 {% endif %}
 {%- endmacro %}
 
-{# Testata con foto per le pagine interne. Il titolo arriva dal blocco "call". #}
+{# Testata con foto per le pagine interne. Il titolo arriva dal blocco "call".
+   Con page.volti sul telefono la foto comincia sotto le barre del menù, così i visi non restano coperti. #}
 {% macro hero(page, h=680, pb=80, pos=None, shade=None, mw=1050) -%}
-{% set f3 = page.get('foto3d') %}
-<section class="page-hero{% if f3 %} page-hero--3d{% endif %}"{% if f3 %} data-foto3d="{{ f3 }}" data-v="{{ volo_v }}"{% endif %} style="--hero-h:{{ h }}px;--hero-pb:{{ pb }}px;--hero-mw:{{ mw }}px{% if shade %};--hero-shade:{{ shade }}{% endif %}" aria-labelledby="titolo">
+{% set f3 = page.get('testata') %}
+<section class="page-hero{% if f3 %} page-hero--foto{% endif %}{% if page.get('volti') %} page-hero--volti{% endif %}" style="--hero-h:{{ h }}px;--hero-pb:{{ pb }}px;--hero-mw:{{ mw }}px{% if shade %};--hero-shade:{{ shade }}{% endif %}" aria-labelledby="titolo">
   {% if f3 %}
-  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/3d/{{ f3 }}-apertura-m.webp" width="1200" height="2000"><img class="page-hero__img" src="img/3d/{{ f3 }}-apertura.webp" width="2200" height="1146" alt="" fetchpriority="high"></picture>
-  <canvas class="page-hero__canvas" aria-hidden="true"></canvas>
+  <picture><source media="(max-aspect-ratio: 4/5)" srcset="img/volo/{{ f3 }}-apertura-m.webp" width="1200" height="2000"><img class="page-hero__img kb" src="img/volo/{{ f3 }}-apertura.webp" width="2200" height="1146" alt="" fetchpriority="high"></picture>
   {% else %}
-  {{ img(page.hero, alt='', cls='page-hero__img kb', priority=True, style=('object-position:' ~ pos) if pos else None) }}
+  {{ img(page.hero, alt='', cls='page-hero__img kb', priority=True, box=hero_box(page), style=('object-position:' ~ pos) if pos else None) }}
   {% endif %}
   <div class="page-hero__body">
     {{ crumbs(page) }}
@@ -79,7 +79,7 @@
       <p>{{ text }}</p>
     </div>
     <div class="vtour reveal" data-vtour="{{ t.embed }}">
-      {{ img(poster, alt='', cls='vtour__poster', sizes='(max-width: 1400px) 100vw, 1320px') }}
+      {{ img(poster, alt='', cls='vtour__poster', sizes='(max-width: 900px) 100vw, 1320px', box=(0.8, 1.78, 1.78)) }}
       <a class="vtour__play" href="{{ t.url }}" target="_blank" rel="noopener" data-vtour-play>
         <span class="vtour__icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9 5.5v17l14-8.5z" fill="#0F2A3A"/></svg></span>
         <span>Avvia il tour virtuale 3D</span>
